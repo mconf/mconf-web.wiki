@@ -1,3 +1,5 @@
+(full list of issues [here](http://dev.mconf.org/redmine/projects/mconf-web/issues?utf8=%E2%9C%93&set_filter=1&f%5B%5D=&c%5B%5D=tracker&c%5B%5D=status&c%5B%5D=priority&c%5B%5D=fixed_version&c%5B%5D=subject&c%5B%5D=assigned_to&c%5B%5D=updated_on&c%5B%5D=done_ratio&c%5B%5D=tags&group_by=))
+
 ## Current Development: Release 0.8
 
 Planned for: ?
@@ -5,6 +7,27 @@ Planned for: ?
 Planned features:
 
 * Support for recordings: the application will show the list of recordings for a webconf room (in the user's home and in the webconference section in a space), the user will be able to select if the meeting will be recorded or not (as well as the duration and title of it), and also the inclusion of administration pages to see all recordings, edit, delete, etc.
+
+In progress (as of [c452de569ef](https://github.com/mconf/mconf-web/commit/c452de569ef)):
+
+* Wiki moved to https://github.com/mconf/mconf-web/wiki/
+* [#812] Fix unclosed \<b\> tags in the user's home page
+* [#775] Fix error that sometimes the account page couldn't show the IdP name and user data from shibboleth.
+* [#724] Fix error when sending webconference invitations to multiple emails.
+* [#530] Add options to configure an external help page
+* [#728] Fix huge horizontal scroll bar when uploading profile picture
+* [#731] When a user tried to accept and invitation to join a space he was asked to create a new account, now he can only login or create an account in the default registration page.
+* [#726] Mark the required fields in the registration.
+* [#725] Split "Register / Login" links at the top menu in two separate links.
+* [#718] Rooms that belongs to disabled users or spaces cannot be accessed
+* [#737] Minimum length for user's login and room's param is now 1 char.
+* [#671] Add a default timezone for the website.
+* [#297 and others] Fix missing strings.
+* [#670] Fix emails to use the correct language (receiver's language, if available, or site language).
+* [#732] When a space is set as private/public the webconference room is set as well
+* [#734] [#735] `meetingID`s are now static and globally unique (won't be randomized anymore).
+* [#461] Support for recordings. Only available for admins for now. (Full list of issues [here](http://dev.mconf.org/redmine/projects/mconf-web/issues?fields%5B%5D=tags&operators%5Btags%5D=%3D&set_filter=1&values%5Btags%5D%5B%5D=recordings).)
+* Fix `invites/invite_room` to return the user id not the profile id.
 
 See also:
 
