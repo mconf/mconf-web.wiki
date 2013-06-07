@@ -23,7 +23,7 @@ Log in with this user and you will have access to the management area using a li
 
 ![Top bar management link](https://lh5.googleusercontent.com/-7gfOnBb2dEQ/TrQatPoox6I/AAAAAAAAAkw/xjfhbb9Kt1E/s428/manage-link.png "Top bar management link")
 
-Clicking in this link will take you to the page showing the site configurations. It will look something like the image below:
+Clicking in this link will take you to the page showing the site configurations. It will look like the page in the image below:
 
 ![Website configuration page](https://lh4.googleusercontent.com/-0fVt1zMy8yI/TrQavGKbZzI/AAAAAAAAAk4/H43eFgDFrCg/s657/site-show.png "Website configuration page")
 
@@ -33,6 +33,33 @@ Clicking in the "Edit" button you can edit all these parameters and also see too
 
 Some of the most important things to edit are the username and the password of an email account that will be used to send all emails generated in Mconf-Web (registration confirmations, password resets, webconference invitations, and others). You can configure any SMTP account (by default we use a Gmail account). Changing any property related to this require you to restart the server to take effect.
 
+The attributes currently available to be configured in this page are:
+
+* `Name`: The name of your website.
+* `Description`: A description for your website.
+* `Application Domain`: The domain of your server (e.g. `my-server.com`).
+* `SMTP login`: Login in your SMTP server (e.g. `my-email@gmail.com`).
+* `SMTP password`: Your SMTP password.
+* `SMTP server`: Your SMTP server (e.g. `smtp.gmail.com`).
+* `SMTP domain`: The domain of your SMTP server (e.g. `gmail.com`).
+* `SMTP port`: Port used for SMTP (e.g. `587`).
+* `Use TLS in SMTP`: Mark if your need to use TLS in SMTP.
+* `Auto start TLS in SMTP`: Mark if you need to use STARTTLS.
+* `SMTP authentication type`: Authentication type for SMTP (e.g. `login`).
+* `SMTP sender`: Email used to send the emails (e.g. `my-email-sender@gmail.com`).
+* `Language`: Default language for your website (e.g. `en`).
+* `Signature`: Signature used in emails sent from your website (e.g. `Mconf`).
+* `SSL`: Mark if you need to use SSL/HTTPS in your website.
+* `Analytics Code`: Code for Google Analytics (e.g. `UA-12345678-9`).
+* `Feedback URL`: URL that will be opened after a user logs out of a conference (e.g. a Google Drive doc such as `https://docs.google.com/spreadsheet/viewform?hl=en_US&pli=1&formkey=123456789123456789#gid=0`).
+* `Send email on error`: Mark if you want to receive emails when an exception occurs in your server.
+* `Debug emails recipients`: List of emails that should receive debug messages.
+* `Debug emails subject prefix`: Prefix used in the subject in debug messages (e.g. `[mconf-web error]`).
+* `Enable Shibboleth`: Mark if you want to allow shibboleth login in your website.
+* `Shibboleth environment variables`: Shibboleth variables that the application will read from the environment (e.g. `shib-.*`).
+* `Shibboleth field for email`: Shibboleth variable that will be used as the user's email (e.g. `Shib-inetOrgPerson-mail`).
+* `Shibboleth field for name`: Shibboleth variable that will be used as the user's name (e.g. `Shib-inetOrgPerson-sn`).
+* `Shibboleth field for login`: Shibboleth variable that will be used as the user's login (e.g. `Shib-inetOrgPerson-id`)
 
 Besides site-wide configurations, the management area tab shows link to manage spaces, users, spams, and your web conferences servers and rooms. The web conference page will look similar to:
 
