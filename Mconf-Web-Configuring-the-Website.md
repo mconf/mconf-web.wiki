@@ -44,7 +44,7 @@ The attributes currently available to be configured in this page are:
 * `SMTP domain`: The domain of your SMTP server (e.g. `gmail.com`).
 * `SMTP port`: Port used for SMTP (e.g. `587`).
 * `Use TLS in SMTP`: Mark if your need to use TLS in SMTP.
-* `Auto start TLS in SMTP`: Mark if you need to use STARTTLS.
+* `Auto start TLS in SMTP`:  When set to true, detects if STARTTLS is enabled in your SMTP server and starts to use it.
 * `SMTP authentication type`: Authentication type for SMTP (e.g. `login`).
 * `SMTP sender`: Email used to send the emails (e.g. `my-email-sender@gmail.com`).
 * `Language`: Default language for your website (e.g. `en`).
