@@ -76,8 +76,6 @@ rvm use 1.9.2-p290@mconf
 
 ### 3. Download the application
 
-*<font color=blue>Note about Capistrano: </font>This is not necessary if you want to use Capistrano, it will checkout the code for you in your production server. So you can skip this step if you'll use Capistrano. See [[this page|Mconf-Web-Deployment-With-Capistrano]] to know how to deploy with Capistrano.*
-
 Install git if you don't have it and clone Mconf-Web:
 
 ```bash
@@ -114,9 +112,6 @@ bundle install --without=development test
 ```
 
 ### 4. Edit the configuration files (manual configuration)
-
-*<font color=blue>Note about Capistrano: </font>If you'll use Capistrano, you should never edit the configuration files in you server. Edit them in your development machine and they will be uploaded to the server. See [[this page|Mconf-Web-Deployment-With-Capistrano]].*
-
 
 There are two files that need to be configured. At first, copy the example files:
 
@@ -156,9 +151,6 @@ FLUSH PRIVILEGES;
 
 
 ### 5. Application configurations
-
-*<font color=blue>Note about Capistrano: </font>If you'll use Capistrano this is not needed. See [[this page|Mconf-Web-Deployment-With-Capistrano]].*
-
 
 This step consists of everything that was not possible to be done at 3 because we needed the configuration files properly edited.
 
