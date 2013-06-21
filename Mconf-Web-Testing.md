@@ -18,7 +18,13 @@ Run the following command to set up a test database and populate it with the see
 RAILS_ENV=test bundle exec rake setup:db
 ```
 
-Then run the tests using the `rspec` command. The first argument you need to pass to this command is the folder that contains the test files or the files you want to run. You can also specify a single line in a file to run a single test or a block of tests inside a scope. 
+Then run the tests with:
+
+```bash
+bundle exec rake spec
+```
+
+Or use the `rspec` command. The first argument you need to pass to this command is the folder that contains the test files or the files you want to run. You can also specify a single line in a file to run a single test or a block of tests inside a scope. 
 
 ```bash
 bundle exec rspec spec/                            # run all spec inside the folder spec/
