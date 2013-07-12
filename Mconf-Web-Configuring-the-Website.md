@@ -48,6 +48,7 @@ The attributes currently available to be configured in this page are:
 * `SMTP authentication type`: Authentication type for SMTP (e.g. `login`).
 * `SMTP sender`: Email used to send the emails (e.g. `my-email-sender@gmail.com`).
 * `Language`: Default language for your website (e.g. `en`).
+* `Timezone`: Default timezone for the website.
 * `Signature`: Signature used in emails sent from your website (e.g. `Mconf`).
 * `SSL`: Mark if you need to use SSL/HTTPS in your website.
 * `Analytics Code`: Code for Google Analytics (e.g. `UA-12345678-9`).
@@ -60,8 +61,12 @@ The attributes currently available to be configured in this page are:
 * `Shibboleth field for email`: Shibboleth variable that will be used as the user's email (e.g. `Shib-inetOrgPerson-mail`).
 * `Shibboleth field for name`: Shibboleth variable that will be used as the user's name (e.g. `Shib-inetOrgPerson-sn`).
 * `Shibboleth field for login`: Shibboleth variable that will be used as the user's login (e.g. `Shib-inetOrgPerson-id`)
+* `Help page`: Address of any web page that will be linked in the "Help" link at the footer. Can be an external web site and has to include the entire URL with the protocol (e.g. `http://mywebsite.com/mconf-web-help`).
+* `Use reCaptcha`: Mark this if you want to use reCaptcha in your website. Currently it is only used in the registration form. If checked, you have to also set a public and a private reCaptcha key, that can be generated at http://www.google.com/recaptcha/whyrecaptcha (Click in "Sign up Now!").
+* `reCaptcha's Public Key`: The public key for reCaptcha.
+* `reCaptcha's Private Key`: The private key for reCaptcha.
 
-Besides site-wide configurations, the management area tab shows link to manage spaces, users, spams, and your web conferences servers and rooms. The web conference page will look similar to:
+Aside from site-wide configurations, the management area tab shows link to manage spaces, users, spams, and your web conferences servers and rooms. The web conference page will look similar to:
 
 ![Configuring the webconference server](https://lh3.googleusercontent.com/-phB83TCsOlc/TrQcUQJlXgI/AAAAAAAAAlk/TxFZWqbJR7o/s657/bbb-show.png "Configuring the webconference server")
 
