@@ -2,7 +2,7 @@
 * [[Development|Mconf-Web-Development]]
    * [[Configuration files|Mconf-Web-Configuration-Files]]
    * [[Testing|Mconf-Web-Testing]]
-   * [[Coding conventions|Style-Conventions]]
+   * [[Style conventions|Style-Conventions]]
    * [[Tips|Mconf-Web-Development-Tips]]
 * [[Deployment|Mconf-Web-Deployment]]
    * [[Deployment Guide|Mconf-Web-Deployment-Manual]]
