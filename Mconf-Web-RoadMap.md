@@ -1,16 +1,24 @@
 (full list of issues [here](http://dev.mconf.org/redmine/projects/mconf-web/issues?utf8=%E2%9C%93&set_filter=1&f%5B%5D=&c%5B%5D=tracker&c%5B%5D=status&c%5B%5D=priority&c%5B%5D=fixed_version&c%5B%5D=subject&c%5B%5D=assigned_to&c%5B%5D=updated_on&c%5B%5D=done_ratio&c%5B%5D=tags&group_by=))
 
-## Current Development: Release 0.8
+## Current Development: Release 0.9
 
 Planned for: ?
 
 Planned features:
 
-* Support for recordings: the application will show the list of recordings for a webconf room (in the user's home and in the webconference section in a space), the user will be able to select if the meeting will be recorded or not (as well as the duration and title of it), and also the inclusion of administration pages to see all recordings, edit, delete, etc.
+* _Not defined yet_
 
-In progress (as of [c452de569ef](https://github.com/mconf/mconf-web/commit/c452de569ef)):
+
+## Stable Versions
+
+
+### Release 0.8
+
+Released: July 12th, 2013.
 
 * Wiki moved to https://github.com/mconf/mconf-web/wiki/
+* [#461] Support for recordings: the application shows the list of recordings for a webconference room (in the user's home and in the webconference section in a space), the user is now be able to select if the meeting will be recorded or not (as well as a title and description), and were also included administration pages to see all recordings, edit, delete, and so on. The support for recordings is only enabled for administrators.
+  * Full list of related issues [here](http://dev.mconf.org/redmine/projects/mconf-web/issues?fields%5B%5D=tags&operators%5Btags%5D=%3D&set_filter=1&values%5Btags%5D%5B%5D=recordings).
 * [#812] Fix unclosed \<b\> tags in the user's home page
 * [#775] Fix error that sometimes the account page couldn't show the IdP name and user data from shibboleth.
 * [#724] Fix error when sending webconference invitations to multiple emails.
@@ -26,14 +34,39 @@ In progress (as of [c452de569ef](https://github.com/mconf/mconf-web/commit/c452d
 * [#670] Fix emails to use the correct language (receiver's language, if available, or site language).
 * [#732] When a space is set as private/public the webconference room is set as well
 * [#734] [#735] `meetingID`s are now static and globally unique (won't be randomized anymore).
-* [#461] Support for recordings. Only available for admins for now. (Full list of issues [here](http://dev.mconf.org/redmine/projects/mconf-web/issues?fields%5B%5D=tags&operators%5Btags%5D=%3D&set_filter=1&values%5Btags%5D%5B%5D=recordings).)
 * Fix `invites/invite_room` to return the user id not the profile id.
+* Remove scripts to deploy with capistrano. They can still be used, see https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-with-Capistrano
+* [#727] Replaced simple_captcha with reCaptcha in the registration form.
+  * **Important:** Requires a reCaptcha key to be generated for you domain on http://www.google.com/recaptcha/whyrecaptcha (Click in "Sign up Now!") and configured in the management page of Mconf-Web, otherwise the registration form will have no captcha validation.
+* [#822] When a private space is created the webconference room is also created as private.
+* [#813] Fix errors when editing the name of a space.
+* [#829] Added a button to force meetings to be closed.
+* [#817] When a user tries to access the page to send a join request to a space he's already a member of he is redirected to the space's home page.
+* [#837] Change the name of the room when a user changes his login (affects the welcome message shown in the webconference).
+* [#821] Translated user roles in spaces ("Admin", "Member", "Invited").
+* [#814] Redirect the user to the pages he was in when logging in (works when clicking in the "login" link in the top bar).
+* [#789] New pages to join the conference when invited, to make clear the separation between user login and user access to a room (that doesn't necessarily require a login but might require an access code).
+* [#807] Added information about Mconf-Mobile in the "join from mobile" page.
+* [#756] Use the correct locale to display success message when changing languages.
+* [#630] Mark private messages as read when user clicks to read them.
+* [#859] Fix missing translation when the list of attachments is empty.
+* [#854] Fix wrong tags in the list of attachments when seeing the page as an anonymous user.
+* [#816] All links in the list of spaces now point to the space's home (not to the page to ask to join the space).
+* [#815] Redirect to the page to ask permission to join a space when trying to access a private space you're not a member of.
+* [#809] Block invited users from creating a conference when accessing it using the moderator password.
+* [#763] Fix wrong error messages when a private message fails to be sent.
+* [#820] The role "invited" in spaces is now functional and explained in the interface.
+
+Update notes:
+
+* To use captcha in the registration page you need to generate reCaptcha keys for you domain on http://www.google.com/recaptcha/whyrecaptcha (Click in "Sign up Now!") and configure it in the management page of Mconf-Web, otherwise the registration form will have no captcha validation.
+
 
 See also:
 
 * [Issues for this release](http://dev.mconf.org/redmine/versions/20).
+* [Source code changes](https://github.com/mconf/mconf-web/compare/v0.7...v0.8).
 
-## Stable Versions
 
 ### Release 0.7
 
