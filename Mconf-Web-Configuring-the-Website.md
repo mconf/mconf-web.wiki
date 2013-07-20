@@ -50,7 +50,7 @@ The attributes currently available to be configured in this page are:
 * `Language`: Default language for your website (e.g. `en`).
 * `Timezone`: Default timezone for the website.
 * `Signature`: Signature used in emails sent from your website (e.g. `Mconf`).
-* `SSL`: Mark if you need to use SSL/HTTPS in your website.
+* `SSL`: Mark if you need to use SSL/HTTPS in your website. This is necessary so the application can generate links with HTTPS instead of HTTP when necessary (e.g. in emails that have links to the application).
 * `Analytics Code`: Code for Google Analytics (e.g. `UA-12345678-9`).
 * `Feedback URL`: URL that will be opened after a user logs out of a conference (e.g. a Google Drive doc such as `https://docs.google.com/spreadsheet/viewform?hl=en_US&pli=1&formkey=123456789123456789#gid=0`).
 * `Send email on error`: Mark if you want to receive emails when an exception occurs in your server.
