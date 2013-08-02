@@ -34,9 +34,9 @@ commonName_max = 64
 Generate the key with the commands below (replace `$HOSTNAME` by the name of your host, e.g. `myserver.com`):
 
 ```bash
-sudo openssl genrsa -out /etc/ssl/private/$HOSTNAME.key 2048 -config /tmp/openssl.conf
-sudo openssl req -new -key /etc/ssl/private/$HOSTNAME.key -out /etc/ssl/private/$HOSTNAME.csr -batch -config /tmp/openssl.conf
-sudo openssl x509 -req -days 730 -in /etc/ssl/private/$HOSTNAME.csr -signkey /etc/ssl/private/$HOSTNAME.key -out /etc/ssl/certs/$HOSTNAME.crt
+$ sudo openssl genrsa -out /etc/ssl/private/$HOSTNAME.key 2048 -config /tmp/openssl.conf
+$ sudo openssl req -new -key /etc/ssl/private/$HOSTNAME.key -out /etc/ssl/private/$HOSTNAME.csr -batch -config /tmp/openssl.conf
+$ sudo openssl x509 -req -days 730 -in /etc/ssl/private/$HOSTNAME.csr -signkey /etc/ssl/private/$HOSTNAME.key -out /etc/ssl/certs/$HOSTNAME.crt
 ```
 
 Your self-signed certificate will be at: `/etc/ssl/certs/$HOSTNAME.crt`.
@@ -44,7 +44,7 @@ Your self-signed certificate will be at: `/etc/ssl/certs/$HOSTNAME.crt`.
 And now you can remove the `/tmp/openssl.conf` file:
 
 ```bash
-rm /tmp/openssl.conf
+$ rm /tmp/openssl.conf
 ```
 
 ## Configuring Apache
@@ -52,8 +52,8 @@ rm /tmp/openssl.conf
 At first, enable some modules that will be needed:
 
 ```bash
-sudo a2enmod ssl
-sudo a2enmod rewrite
+$ sudo a2enmod ssl
+$ sudo a2enmod rewrite
 ```
 
 There will be a configuration file to listen to requests on port 80 and rewrite them all to port 443. If you already have Mconf-Web running, you will already have a configuration file that should be at `/etc/apache2/sites-enabled/mconf-web`. Edit this file to include the contents of: https://github.com/mconf/mconf-web/blob/latest/config/webserver/apache2_ssl_80.example (replace `YOUR_HOST` by your server's name or IP).
@@ -61,13 +61,13 @@ There will be a configuration file to listen to requests on port 80 and rewrite 
 You can also download the new file and replace the old one -- **be careful!** -- with:
 
 ```bash
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/webserver/apache2_ssl_80.example -o /etc/apache2/sites-available/mconf-web
+$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/webserver/apache2_ssl_80.example -o /etc/apache2/sites-available/mconf-web
 ```
 
 Then install the configuration file that will respond to requests on port 443:
 
 ```bash
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/webserver/apache2_ssl_443.example -o /etc/apache2/sites-available/mconf-web-ssl
+$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/webserver/apache2_ssl_443.example -o /etc/apache2/sites-available/mconf-web-ssl
 ```
 
 In this file (`/etc/apache2/sites-available/mconf-web-ssl`) you will have to edit all occurrences of `YOUR_IP`, `YOUR_HOST`, `YOUR_CERT` and `/somewhere/public` by the appropriate values.
@@ -76,13 +76,13 @@ In this file (`/etc/apache2/sites-available/mconf-web-ssl`) you will have to edi
 Enable the new configuration file:
 
 ```bash
-sudo a2ensite mconf-web-ssl
+$ sudo a2ensite mconf-web-ssl
 ```
 
 Restart Apache:
 
 ```bash
-sudo service apache2 restart
+$ sudo service apache2 restart
 ```
 
 ## Configuring the application
@@ -90,7 +90,7 @@ sudo service apache2 restart
 After enabling SSL in your server, you have to configure Mconf-Web to use it. You can either access the [[management page|Mconf-Web-Configuring-the-Website]] (that might not be accessible now) or do it from your terminal with:
 
 ```bash
-cd /home/mconf/mconf-web/current
+$ cd /home/mconf/mconf-web/current
 ./script/rails runner -e production "Site.current.update_attributes(:ssl => true)"
 ```
 
