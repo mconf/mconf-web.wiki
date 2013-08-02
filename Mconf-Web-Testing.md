@@ -5,7 +5,7 @@ Mconf-Web uses the [rspec framework](http://relishapp.com/rspec) for automated t
 To run the tests, first you need to set up your [[development environment|Mconf-Web-Development]]. Then you can run the tests with:
 
 ```bash
-bundle exec rake
+$ bundle exec rake
 ```
 
 This command will erase your entire test database, populate it with the seed data (see `db/seeds.rb`) and run *all* tests. It might take some time, but it runs the complete suite of tests to assure that everything is working properly.
@@ -15,16 +15,16 @@ Alternatively, you can set up the test database and run single tests to speed up
 Run the following command to set up a test database and populate it with the seed data:
 
 ```bash
-RAILS_ENV=test bundle exec rake setup:db
+$ RAILS_ENV=test bundle exec rake setup:db
 ```
 
 Then run the tests using the `rspec` command. The first argument you need to pass to this command is the folder that contains the test files or the files you want to run. You can also specify a single line in a file to run a single test or a block of tests inside a scope. 
 
 ```bash
-bundle exec rspec spec/                            # run all spec inside the folder spec/
-bundle exec rspec spec/controllers/                # run all spec inside the folder spec/controllers/
-bundle exec rspec spec/models/space_spec.rb        # run all specs in space_spec.rb
-bundle exec rspec spec/models/space_spec.rb -l 40  # run the spec in the line 40 of space_spec.rb
+$ bundle exec rspec spec/                            # run all spec inside the folder spec/
+$ bundle exec rspec spec/controllers/                # run all spec inside the folder spec/controllers/
+$ bundle exec rspec spec/models/space_spec.rb        # run all specs in space_spec.rb
+$ bundle exec rspec spec/models/space_spec.rb -l 40  # run the spec in the line 40 of space_spec.rb
 ```
 
 Run `rspec --help` for more details.
@@ -36,7 +36,7 @@ It is important to run `rspec` with `bundle exec` so that the tests will run usi
 When working on specific parts of the code you can save time by running only some tests pertinent to this part. You can run an specific test or an specific block with:
 
 ```bash
-bundle exec rspec -l 20 spec/models/user_spec.rb
+$ bundle exec rspec -l 20 spec/models/user_spec.rb
 ```
 
 This will run the test or block of tests at line 20 in `spec/models/user_spec.rb`.
@@ -53,7 +53,7 @@ end
 To run all tests tagged with `admin`, use:
 
 ```bash
-bundle exec rspec -t admin spec/
+$ bundle exec rspec -t admin spec/
 ```
 
 ## Speeding up tests with Spork
@@ -61,13 +61,13 @@ bundle exec rspec -t admin spec/
 You can speed up your tests using the `spork-rails` gem. After installing it with `bundle install` you should run, inside the project root:
 
 ```bash
-bundle exec spork
+$ bundle exec spork
 ```
 
 Leave this terminal be, and in another command prompt run the tests with the `-X` option, for example:
 
 ```bash
-bundle exec rspec -X spec/
+$ bundle exec rspec -X spec/
 ```
 
 Read the file `spec/spec_helper.rb` to learn in details how this gem works.
@@ -111,22 +111,22 @@ This is a normal workflow to test a migration named `20110101010022_my_migration
 
 ```bash
 # rollback to the previous version
-bundle exec rake db:migrate RAILS_ENV=test VERSION=20110101010011
+$ bundle exec rake db:migrate RAILS_ENV=test VERSION=20110101010011
 
 # dump the database and download it
 # then load the data in your test DB
-cap production db:pull
-bundle exec rake db:data:load RAILS_ENV=test
+$ cap production db:pull
+$ bundle exec rake db:data:load RAILS_ENV=test
 
 # if you need to edit your database to add data that should be tested, do it now
 # and then store the data so that you can load it later to run the test again
-bundle exec rake db:data:dump
+$ bundle exec rake db:data:dump
 
 # migrate to the target version, the migration tested
-bundle exec rake db:migrate RAILS_ENV=test VERSION=20110101010022
+$ bundle exec rake db:migrate RAILS_ENV=test VERSION=20110101010022
 
 # run the test that will check if the DB is consistent after being migrated
-bundle exec rspec spec/migrations/my_migration_spec.rb
+$ bundle exec rspec spec/migrations/my_migration_spec.rb
 ```
 
 Also, tag your test with `migration_real`:
