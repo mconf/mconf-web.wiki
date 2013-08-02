@@ -5,22 +5,22 @@ _This page is part of the Mconf-Web deployment guide described in [[this page|Mc
 Install God and create an RVM wrapper for it, so that it runs with the correct environment setup:
 
 ```bash
-cd ~/mconf-web/current
-gem install god -v 0.12.1               # this version is also defined in the Gemfile
-rvm wrapper 1.9.2-p290@mconf bootup god
+$ cd ~/mconf-web/current
+$ gem install god -v 0.12.1               # this version is also defined in the Gemfile
+$ rvm wrapper 1.9.2-p290@mconf bootup god
 ```
 
 Next, we'll create a configuration file for god at `/etc/god/config`. This file will simply load any other configuration file in the folder `/etc/god/conf.d/`, that will also be created.
 
 ```bash
-sudo mkdir -p /etc/god/conf.d/
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/god/config -o /etc/god/config
+$ sudo mkdir -p /etc/god/conf.d/
+$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/god/config -o /etc/god/config
 ```
 
 God is currently used to monitor the process `delayed_job` (used to deliver emails, mostly). So you need to install God's configuration file for delayed_job:
 
 ```bash
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/god/delayed_job.god -o /etc/god/conf.d/delayed_job.god
+$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/god/delayed_job.god -o /etc/god/conf.d/delayed_job.god
 ```
 
 This file has a line that points to Mconf-Web's path, so it should be edited to match the path where you will place Mconf-Web. If Mconf-Web is at `/home/mconf/mconf-web/current` you don't need to do anything!
@@ -28,10 +28,10 @@ This file has a line that points to Mconf-Web's path, so it should be edited to 
 Otherwise, edit the file with your favorite editor or use the following command to edit it (replace `%PATH%` with the actual path):
 
 ```bash
-sudo sed -i 's:^RAILS_ROOT =.*:RAILS_ROOT = "%PATH%":g' /etc/god/conf.d/delayed_job.god
+$ sudo sed -i 's:^RAILS_ROOT =.*:RAILS_ROOT = "%PATH%":g' /etc/god/conf.d/delayed_job.god
 
 # example:
-sudo sed -i 's:^RAILS_ROOT =.*:RAILS_ROOT = "/home/mconf/mconf-web/current":g' /etc/god/conf.d/delayed_job.god
+$ sudo sed -i 's:^RAILS_ROOT =.*:RAILS_ROOT = "/home/mconf/mconf-web/current":g' /etc/god/conf.d/delayed_job.god
 ```
 
 Read the next section to see how to start God.
@@ -41,9 +41,9 @@ Read the next section to see how to start God.
 To start and stop God, we'll install an init script in `/etc/init.d/`:
 
 ```bash
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/god/init_script -o /etc/init.d/god
-sudo chmod a+x /etc/init.d/god
-sudo update-rc.d god defaults
+$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/god/init_script -o /etc/init.d/god
+$ sudo chmod a+x /etc/init.d/god
+$ sudo update-rc.d god defaults
 ```
 
 This script is already configured to load the configuration file `/etc/god/config` and save the log at `/var/log/god.log`. The pid file will be at `GOD_PID=/var/run/god.pid`.
@@ -51,14 +51,14 @@ This script is already configured to load the configuration file `/etc/god/confi
 Then you can start/stop god with:
 
 ```bash
-sudo /etc/init.d/god {start|stop|terminate|restart|status}
+$ sudo /etc/init.d/god {start|stop|terminate|restart|status}
 ```
 
 Start it, check if it's running. If not, check the messages in the log file:
 
 ```bash
-sudo /etc/init.d/god start
-ps aux | grep god
+$ sudo /etc/init.d/god start
+$ ps aux | grep god
 ```
 
 The `ps` command above should show a process similar to:
@@ -75,8 +75,8 @@ It's also important to mention that God has two stop commands: `stop` and `termi
 First stop it and uninstall the old version:
 
 ```bash
-sudo /etc/init.d/god terminate
-gem uninstall god
+$ sudo /etc/init.d/god terminate
+$ gem uninstall god
 ```
 
 Then run the commands listed in the top of this section to install the new version of god and to create the rvm wrapper.
@@ -84,11 +84,11 @@ Then run the commands listed in the top of this section to install the new versi
 Make sure the new God is installed, checking the version with:
 
 ```bash
-bootup_god -v
+$ bootup_god -v
 ```
 
 Start it again
 
 ```bash
-sudo /etc/init.d/god start
+$ sudo /etc/init.d/god start
 ```
