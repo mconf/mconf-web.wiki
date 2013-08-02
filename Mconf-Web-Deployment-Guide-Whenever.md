@@ -6,18 +6,16 @@ The gem Whenever will already be installed with the other gems when you run `bun
 
 ## Updating the crontab
 
-*<font color=blue>Note about Capistrano: </font>Capistrano will do this automatically when you update the code of your application.*
-
 To update the crontab, go to your Mconf-Web directory and run the comman below. It will not override your crontab, only update it with Mconf-Web's entries.
 
 ```bash
-bundle exec whenever --update-crontab RAILS_ENV=production
+$ RAILS_ENV=production bundle exec whenever --update-crontab
 ```
 
 Then look at your crontab with the command below to check if was actually updated:
 
 ```bash
-crontab -l
+$ crontab -l
 ```
 
 ## Whenever with RVM
