@@ -7,38 +7,38 @@ The latest stable version of Mconf-web uses **Rails 3** and **Ruby 1.9.2-p290**.
 * First, you need to install some system packages used by Mconf-web (you can also see this list of packages [in this file](https://github.com/mconf/mconf-web/blob/master/config/packages.ubuntu) in our repository):
 
     ```bash
-sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxml2-dev \
-                     libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick \
-                     libmysqlclient-dev mysql-server zlib1g-dev build-essential \
-                     libreadline-dev libsqlite3-dev
+$ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxml2-dev \
+                       libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick \
+                       libmysqlclient-dev mysql-server zlib1g-dev build-essential \
+                       libreadline-dev libsqlite3-dev
     ```
 
 * Then install Ruby. We recommend the use of [RVM](http://rvm.beginrescueend.com/). See [this page](http://beginrescueend.com/rvm/install/) to now how to install it (use the single-user installation). After RVM is installed, install Ruby and create a gemset for mconf with:
 
     ```bash
-rvm install 1.9.2-p290
-rvm gemset create mconf
-rvm use --default 1.9.2-p290@mconf
+$ rvm install 1.9.2-p290
+$ rvm gemset create mconf
+$ rvm use --default 1.9.2-p290@mconf
     ```
 
 * Clone mconf-web:
 
     ```bash
-git clone git://github.com/mconf/mconf-web.git
+$ git clone git://github.com/mconf/mconf-web.git
     ```
 
 * Install gems and git submodules with:
 
     ```bash
-git submodule init
-git submodule update
-bundle install
+$ git submodule init
+$ git submodule update
+$ bundle install
     ```
 
 * Set up your system (it creates some configuration files and updates git submodules):
 
     ```bash
-rake setup:basic
+$ bundle exec rake setup:basic
     ```
 
 * Configuration files. The command above created some files that you need to configure to be able to run the application. They are already formatted with a standard structure, but some information is sensible and unique for each setup, so *you really need* to edit them. The files are:
@@ -49,13 +49,13 @@ rake setup:basic
 * Setup the database. It will drop and recreate your _development_ database, create basic data (<b>you need</b> this data to run the application) and populate the db with test data.
 
     ```bash
-rake setup:db
+$ bundle exec rake setup:db
     ```
 
 * Run the command below to start the server and open your browser and go to `localhost:3000`.
 
     ```bash
-rails server
+$ bundle exec rails server
     ```
 
 ## Fake test data
@@ -63,7 +63,7 @@ rails server
 You can create fake data in your development database using the following rake task:
 
 ```bash
-rake setup:populate
+$ bundle exec rake setup:populate
 ```
 
 It will create users, spaces, posts and everything you need to have a populated web site and test your modifications.
