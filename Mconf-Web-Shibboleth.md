@@ -31,13 +31,13 @@ This guide is strongly based on: http://wiki.rnp.br/pages/viewpage.action?pageId
 Install Apache's module for Shibboleth:
 
 ```bash
-sudo apt-get install libapache2-mod-shib2
+$ sudo apt-get install libapache2-mod-shib2
 ```
 
 Enable it:
 
 ```bash
-sudo a2enmod shib2
+$ sudo a2enmod shib2
 ```
 
 ### Configuration
