@@ -5,8 +5,8 @@ _This page is part of the Mconf-Web deployment guide described in [[this page|Mc
 Install Passenger (it's a ruby gem) and its module for Apache. Passenger has a nice installer that will compile the Apache module and install it for you. If some dependency is missing it will warn you and help you install it. Run the following commands:
 
 ```bash
-gem install passenger -v 3.0.11    # this version is also defined in the Gemfile
-passenger-install-apache2-module
+$ gem install passenger -v 3.0.11    # this version is also defined in the Gemfile
+$ passenger-install-apache2-module
 ```
 
 (In case `passenger-install-apache2-module` is not found, look for it at `/usr/local/rvm/gems/ruby-1.9.2-p290@mconf/bin/` and use its full path in the command above.)
@@ -29,7 +29,7 @@ You can add configuration files at `/etc/apache2/conf.d/` and sites at `/etc/apa
 At first, enable the Passenger module in Apache with:
 
 ```bash
-passenger-install-apache2-module --snippet | sudo tee /etc/apache2/conf.d/mconf-passenger
+$ passenger-install-apache2-module --snippet | sudo tee /etc/apache2/conf.d/mconf-passenger
 ```
 
 This will create a new configuration file with the Passenger module snippet, the same block Passenger showed you in the item 3 in the previous section.
@@ -37,14 +37,14 @@ This will create a new configuration file with the Passenger module snippet, the
 Next, we enable the rewrite module in Apache and remove any default site that might exist:
 
 ```bash
-sudo a2enmod rewrite
-sudo rm /etc/apache2/sites-enabled/*
+$ sudo a2enmod rewrite
+$ sudo rm /etc/apache2/sites-enabled/*
 ```
 
 Now you need to add a configuration file for Mconf-Web. You might just download our example and edit it:
 
 ```bash
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/webserver/apache2.example -o /etc/apache2/sites-available/mconf-web
+$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/webserver/apache2.example -o /etc/apache2/sites-available/mconf-web
 ```
 
 The file will be saved at `/etc/apache2/sites-available/mconf-web`. This is the content of this file:
@@ -74,13 +74,13 @@ You should change `YOUR_HOST` by your IP or domain and `/YOUR_MCONF_WEB/public` 
 After editing the file, enable it in Apache with:
 
 ```bash
-sudo a2ensite mconf-web
+$ sudo a2ensite mconf-web
 ```
 
 At last, restart Apache and it should be ready to serve Mconf-Web:
 
 ```bash
-sudo service apache2 restart
+$ sudo service apache2 restart
 ```
 
 
@@ -96,20 +96,20 @@ The instructions are still available [[in this page|Mconf-Web-Deployment-Install
 Stop Apache and uninstall the old Passenger gem:
 
 ```bash
-sudo service apache2 stop
-gem uninstall passenger
+$ sudo service apache2 stop
+$ gem uninstall passenger
 ```
 
 Install the new version of Passenger as described previously and install the Apache module again:
 
 ```bash
-passenger-install-apache2-module
+$ passenger-install-apache2-module
 ```
 
 Check Passenger's version with:
 
 ```bash
-gem list
+$ gem list
 ```
 
 Check the configuration files (for Apache you'll have to update the snippet) and restart the web server.
