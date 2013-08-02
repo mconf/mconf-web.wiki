@@ -13,10 +13,10 @@ Before starting, please read the recommended setup in [[this page|Mconf-Web-Depl
 You need to install some system packages before you can run Mconf-web in production:
 
 ```bash
-sudo apt-get update
-sudo apt-get install curl make git-core libruby aspell-es aspell-en libxml2-dev libxslt1-dev \
-                     libmagickcore-dev libmagickwand-dev imagemagick libmysqlclient-dev \
-                     mysql-server zlib1g-dev build-essential libreadline-dev nfs-common libcurl4-openssl-dev
+$ sudo apt-get update
+$ sudo apt-get install curl make git-core libruby aspell-es aspell-en libxml2-dev libxslt1-dev \
+                       libmagickcore-dev libmagickwand-dev imagemagick libmysqlclient-dev \
+                       mysql-server zlib1g-dev build-essential libreadline-dev nfs-common libcurl4-openssl-dev
 ```
 
 (You can also see this list of packages [in this file](https://github.com/mconf/mconf-web/blob/latest/config/packages.ubuntu) in our repository.)
@@ -38,7 +38,7 @@ From now on, we will assume you will install ruby with RVM, so if you decide for
 To install RVM run:
 
 ```bash
-curl -L https://get.rvm.io | sudo bash -s stable --without-gems="bundler"
+$ curl -L https://get.rvm.io | sudo bash -s stable --without-gems="bundler"
 ```
 
 This will install the latest version of RVM skipping the gem `bundler`. We skip it because we need to install an specific version later on. In case you have any problems refer to RVM's documentation at https://rvm.io/rvm/install/.
@@ -46,7 +46,7 @@ This will install the latest version of RVM skipping the gem `bundler`. We skip 
 The first thing after the installation is to add your user to the `rvm` group:
 
 ```bash
-sudo adduser mconf rvm # change "mconf" to your username
+$ sudo adduser mconf rvm # change "mconf" to your username
 ```
 
 After that, <font color=red>**restart your terminal!**</font> If you don't do that, RVM won't be found and your user's permissions won't be updated.
@@ -54,23 +54,23 @@ After that, <font color=red>**restart your terminal!**</font> If you don't do th
 Before installing ruby, run the command below to see the dependencies RVM requires you to install before ruby. It will show you a `apt-get` command right below the header "For Ruby / Ruby HEAD (MRI, Rubinius, & REE)". Install the packages listed there before proceeding.
 
 ```bash
-rvm requirements
+$ rvm requirements
 ```
 
 Install ruby and create a gemset for Mconf-web:
 
 ```bash
-rvm install 1.9.2-p290
-rvm gemset create mconf
-rvm use --default 1.9.2-p290@mconf
+$ rvm install 1.9.2-p290
+$ rvm gemset create mconf
+$ rvm use --default 1.9.2-p290@mconf
 ```
 
 Then install `bundler` in the gemset `global` to be available to all other gemsets:
 
 ```bash
-rvm use 1.9.2-p290@global
-gem install bundler -v 1.0.18
-rvm use 1.9.2-p290@mconf
+$ rvm use 1.9.2-p290@global
+$ gem install bundler -v 1.0.18
+$ rvm use 1.9.2-p290@mconf
 ```
 
 
@@ -79,8 +79,8 @@ rvm use 1.9.2-p290@mconf
 Install git if you don't have it and clone Mconf-Web:
 
 ```bash
-mkdir -p ~/mconf-web/current/
-git clone git://github.com/mconf/mconf-web.git ~/mconf-web/current/
+$ mkdir -p ~/mconf-web/current/
+$ git clone git://github.com/mconf/mconf-web.git ~/mconf-web/current/
 ```
 
 Your application will be deployed at `~/mconf-web/current/`, but you can change it if you need to. It is the default path, so it should require less configurations if you don't change it.
@@ -88,14 +88,14 @@ Your application will be deployed at `~/mconf-web/current/`, but you can change 
 The first thing is to mark the `.rvmrc` as trusted (you can read more about [here](https://rvm.io/workflow/rvmrc/)). This is specially useful later on when other processes are executed (`god` and `delayed_job`) and **needs** this to be done:
 
 ```bash
-rvm rvmrc trust ~/mconf-web/current/.rvmrc
+$ rvm rvmrc trust ~/mconf-web/current/.rvmrc
 ```
 
 Next, change your repository to the version you want to deploy. If you don't do this, you'll be deploying the master branch, and it is not recommended.
 
 ```bash
-cd ~/mconf-web/current
-git checkout latest     # go to the branch that points to the latest version
+$ cd ~/mconf-web/current
+$ git checkout latest     # go to the branch that points to the latest version
 
 # You can also pick a specific version if you need to. For example:
 # git checkout v0.7     # go to version 0.7
@@ -106,9 +106,9 @@ The versions available are the tags available. To see all versions, go to [this 
 With the repository you can now install the dependencies. All dependencies are either gems (and are listed in the Gemfile) or submodules. Run the commands below:
 
 ```bash
-git submodule init
-git submodule update
-bundle install --without=development test
+$ git submodule init
+$ git submodule update
+$ bundle install --without=development test
 ```
 
 ### 4. Edit the configuration files (manual configuration)
@@ -116,8 +116,8 @@ bundle install --without=development test
 There are two files that need to be configured. At first, copy the example files:
 
 ```bash
-cp ~/mconf-web/current/config/setup_conf.yml.example ~/mconf-web/current/config/setup_conf.yml
-cp ~/mconf-web/current/config/database.yml.example ~/mconf-web/current/config/database.yml
+$ cp ~/mconf-web/current/config/setup_conf.yml.example ~/mconf-web/current/config/setup_conf.yml
+$ cp ~/mconf-web/current/config/database.yml.example ~/mconf-web/current/config/database.yml
 ```
 
 See below what you have to edit in `setup_conf.yml` and `database.yml`:
@@ -136,7 +136,7 @@ This section explains how to create a database user named `mconf` and give him a
 First open MySQL's console (you will have to enter the password for the `root` user):
 
 ```bash
-mysql -u root -p
+$ mysql -u root -p
 ```
 
 (If you're having trouble with the root password in MySQL, see [this FAQ entry](https://github.com/mconf/wiki/wiki/FAQ#wrong-username-andor-password-for-mysql).)
@@ -157,9 +157,9 @@ This step consists of everything that was not possible to be done at 3 because w
 We'll setup the database and generate a new [secret key](http://www.railsrocket.com/rake-secret) for rails:
 
 ```bash
-cd ~/mconf-web/current
-bundle exec rake setup:db RAILS_ENV=production
-bundle exec rake secret RAILS_ENV=production
+$ cd ~/mconf-web/current
+$ RAILS_ENV=production bundle exec rake setup:db
+$ RAILS_ENV=production bundle exec rake secret
 ```
 
 ### 6. Web server
@@ -190,9 +190,9 @@ At this point you finished installing Mconf-Web. The first thing you might want 
 To restart the application you need to restart the web server and `god`:
 
 ```bash
-sudo service apache2 restart
-sudo /etc/init.d/god terminate
-sudo /etc/init.d/god start
+$ sudo service apache2 restart
+$ sudo /etc/init.d/god terminate
+$ sudo /etc/init.d/god start
 ```
 
 The web server you'll need to restart every time you change anything in the application (source code) or configuration files.
@@ -205,35 +205,35 @@ You don't always need to restart `god`, only if you changed anything in its conf
 At first, update your repository and checkout the version you want:
 
 ```bash
-cd ~/mconf-web/current
-git pull
-git checkout v0.7  # go to version 0.7
+$ cd ~/mconf-web/current
+$ git pull
+$ git checkout v0.7  # go to version 0.7
 ```
 
 You can use the branch `latest` that will always point to the latest version:
 
 ```bash
-git checkout latest
-git pull origin latest
+$ git checkout latest
+$ git pull origin latest
 ```
 
 Update the dependencies:
 
 ```bash
-git submodule update
-bundle install --without=development test
+$ git submodule update
+$ bundle install --without=development test
 ```
 
 Migrate the database:
 
 ```bash
-bundle exec rake db:migrate RAILS_ENV=production
+$ RAILS_ENV=production bundle exec rake db:migrate
 ```
 
 Update the crontab:
 
 ```bash
-bundle exec whenever --update-crontab RAILS_ENV=production
+$ RAILS_ENV=production bundle exec whenever --update-crontab
 ```
 
 There are also other files that might need to be updated, such as the configuration files for `god`, that will not be configured with the commands above. To check if you need to do any extra work, check the update notes in the [[changelog page|Mconf-Web-RoadMap]].
@@ -247,10 +247,10 @@ The most important backup you need is your database. If you're using MySQL, you 
 
 ```bash
 # backup
-mysqldump -u root -p mconf_production > mconf_production-`date +%F`.sql
+$ mysqldump -u root -p mconf_production > mconf_production-`date +%F`.sql
 
 # restore
-mysql -u root -p mconf_production < mconf_production-2011-06-21.sql
+$ mysql -u root -p mconf_production < mconf_production-2011-06-21.sql
 ```
 
 There are also files that are not stored in the database, such as user images and attachments. And you also might want to backup your log files.
