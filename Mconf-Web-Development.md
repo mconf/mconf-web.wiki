@@ -10,7 +10,7 @@ The latest stable version of Mconf-web uses **Rails 3** and **Ruby 1.9.2-p290**.
 $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxml2-dev \
                        libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick \
                        libmysqlclient-dev mysql-server zlib1g-dev build-essential \
-                       libreadline-dev libsqlite3-dev
+                       libreadline-dev libsqlite3-dev libssl-dev
     ```
 
 * Then install Ruby. We recommend the use of [RVM](http://rvm.beginrescueend.com/). See [this page](http://beginrescueend.com/rvm/install/) to now how to install it (use the single-user installation). After RVM is installed, install Ruby and create a gemset for mconf with:
