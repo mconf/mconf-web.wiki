@@ -1,3 +1,5 @@
+_<font color=gray>If you're working on the new version of Mconf-Web, use the instructions on [this page](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Development-v2).</font>_
+
 The latest stable version of Mconf-web uses **Rails 3** and **Ruby 1.9.2-p290**.
 
 ## Setting up the development environment
