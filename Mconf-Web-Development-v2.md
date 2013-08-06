@@ -49,29 +49,20 @@ gem install bundler
 $ git clone git://github.com/mconf/mconf-web.git
     ```
 
-* Install gems and git submodules with:
+* Install the dependencies:
 
     ```bash
-$ git submodule init
-$ git submodule update
 $ bundle install
     ```
 
-* Set up your system (it creates some configuration files and updates git submodules):
-
-    ```bash
-$ bundle exec rake setup:basic
-    ```
-
-* Configuration files. The command above created some files that you need to configure to be able to run the application. They are already formatted with a standard structure, but some information is sensible and unique for each setup, so *you really need* to edit them. The files are:
+* Configuration files. You need to create and edit the files below. They don't exist yet in your repository, but they all have example files in the same directory that can be copied and used. The files are:
   * `config/database.yml`: configures the database. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about this file.
   * `config/setup_conf.yml` contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about this file.
-  * `config/deploy/conf.yml` configurations for deployment with Capistrano.
 
 * Setup the database. It will drop and recreate your _development_ database, create basic data (<b>you need</b> this data to run the application) and populate the db with test data.
 
     ```bash
-$ bundle exec rake setup:db
+$ bundle exec rake db:setup
     ```
 
 * Run the command below to start the server and open your browser and go to `localhost:3000`.
@@ -85,7 +76,7 @@ $ bundle exec rails server
 You can create fake data in your development database using the following rake task:
 
 ```bash
-$ bundle exec rake setup:populate
+$ bundle exec rake db:populate
 ```
 
 It will create users, spaces, posts and everything you need to have a populated web site and test your modifications.
