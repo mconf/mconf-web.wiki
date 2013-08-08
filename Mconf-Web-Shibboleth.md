@@ -13,7 +13,7 @@ Mconf-Web is ready to be used as a Shibboleth service provider using the shibbol
 
 Once the shibboleth module is installed and configured, when a user is redirected to the url `/secure` in your Mconf-Web server, the shibboleth module will redirect the user to the identity provider configured. After the authentication the identity provider redirects the user back to Mconf-Web.
 
-Mconf-Web will have access only to the information the identity provider returns. With this information a new account will be created automatically in Mconf-Web for the user. This happens only in the first access: in subsequent accesses the user will just access his account that is already created.
+Mconf-Web will have access only to the information the identity provider returns. With this information a new account will be created automatically in Mconf-Web for the user. This happens only in the first access: in subsequent accesses the user will just access his account that is already created. On the first access the user has also the option to associate his federated account with an account on Mconf-Web, in case the user already had an account created on Mconf-Web.
 
 ## Install and configure Apache's Shibboleth module
 
