@@ -42,24 +42,31 @@ $ sudo a2enmod shib2
 
 ### Configuration
 
-We need to configure our site in Apache to trigger the Shibboleth authentication when a user accesses the path `/secure`. To do that, add the contents of the [**this file**](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_shibboleth.example) to the bottom of your `/etc/apache2/sites-available/mconf-web-ssl`, just before the closing `</VirtualHost>` tag.
+You need to configure your site in Apache to trigger the Shibboleth authentication when a user accesses the path `/secure`. To do that, add the contents of the file [`config/webserver/apache2_shibboleth.example`](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_shibboleth.example) to the bottom of your `/etc/apache2/sites-available/mconf-web-ssl`, just before the closing `</VirtualHost>` tag.
 
-Then we configure how the Shibboleth module will communicate with the identity provider. **This step will probably be different for other federations!** We will create 3 files (if they already exist, replace their contents):
+Then configure how the Shibboleth module will communicate with the identity provider. **This step will probably be different for other federations**, this is just and example of what has to be configured.
 
-* `/etc/shibboleth/shibboleth2.xml` with the contents from **step 8** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305).
-* `/etc/shibboleth/attribute-map.xml` with the contents from **step 9** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305).
-* `/etc/shibboleth/attribute-policy.xml` with the contents from **step 10** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305).
+Create these 3 files (if they already exist, replace their contents):
 
-The last step is to create a metadata with information about your server. This metadata has to be added to the identity provider for your application to be able to access it.
+* `/etc/shibboleth/shibboleth2.xml` with the contents from **step 8** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305) (in Portuguese).
+* `/etc/shibboleth/attribute-map.xml` with the contents from **step 9** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305) (in Portuguese).
+* `/etc/shibboleth/attribute-policy.xml` with the contents from **step 10** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305) (in Portuguese).
 
-* See an example of the metadata in the **step 11** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305).
+In the files created, you will have to replace the following variables:
+
+* `$HOSTNAME`: the host name of your server, e.g. `server.institution.com`.
+
+The last step is to create a metadata file with information about your server. This file has to be added in the metadata used by the identity provider for your application to be able to access it. The format of this file might change depending on the target federation. You can see an example of the metadata in the **step 11** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305) (in Portuguese). In this examples that are several things that should be replaced, including the variables:
+  * `$HOSTNAME`: the host name of your server, e.g. `server.my-institution.com`;
+  * `$INSTITUICAO`: the name of your institution, e.g. `My Institution`;
+  * `$DOMINIO_INST`: the domain of your institution, e.g. `my-institution.com`.
 
 
 ## Enable and configure Shibboleth inside Mconf-Web
 
 Having your server configured, you now have to enable and configure Shibboleth inside Mconf-Web.
 
-Go to the [[management area|Mconf-Web-Configuring-the-Website#management-area]] and you will see some parameters to configure Shibboleth. They are:
+Go to the [[management area|Mconf-Web-Configuring-the-Website#management-area]] and you will see some parameters used to configure Shibboleth. They are:
 
 * Enable Shibboleth: If checked it will enable the login via Shibboleth and add information in the interface for the user to select it.
 * Shibboleth environment variables: When the identity provider returns the user's information to Mconf-Web, they will be stored in environment variables. You can define in this field the name of the variables that will be read and stored within the session. If left empty, all variables that start with `shib-` will be fetched.
@@ -67,7 +74,7 @@ Go to the [[management area|Mconf-Web-Configuring-the-Website#management-area]] 
 * Shibboleth field for name: The name of the variable that will be used as the user's full name.
 * Shibboleth field for login: The name of the variable that will be used as the user's login.
 
-You can see in the picture below an example of how this fields can be configured.
+You can see in the picture below an example of how these fields can be configured:
 
 ![Shibboleth configurations in the user interface](https://lh6.googleusercontent.com/-yY5ZML_4PiA/UOct-3UPQ8I/AAAAAAAAAy8/h6NI44wKzyQ/s554/Mconf-Web-Shibboleth-Configs.pn "Shibboleth configurations in the user interface")
 
