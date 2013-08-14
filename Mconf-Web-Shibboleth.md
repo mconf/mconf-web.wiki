@@ -56,7 +56,7 @@ In the files created, you will have to replace the following variables:
 
 * `$HOSTNAME`: the host name of your server, e.g. `server.institution.com`.
 
-The last step is to create a metadata file with information about your server. This file has to be added in the metadata used by the identity provider for your application to be able to access it. The format of this file might change depending on the target federation. You can see an example of the metadata in the **step 11** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305) (in Portuguese). In this examples that are several things that should be replaced, including the variables:
+The last step is to create a metadata file with information about your server. This file has to be added in the metadata used by the identity provider for your application to be able to access it. The format of this file might change depending on the target federation. You can see an example of the metadata in the **step 11** in [this guide](http://wiki.rnp.br/pages/viewpage.action?pageId=41616305) (in Portuguese). In this example that are several things that should be replaced, including the variables:
   * `$HOSTNAME`: the host name of your server, e.g. `server.my-institution.com`;
   * `$INSTITUICAO`: the name of your institution, e.g. `My Institution`;
   * `$DOMINIO_INST`: the domain of your institution, e.g. `my-institution.com`.
