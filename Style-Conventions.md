@@ -88,6 +88,10 @@ en:
 
 Things to watch out before submitting code.
 
+## Indentation
+
+Use 2 spaces for *all* files: ruby, html, sass, coffeescript, etc.
+
 ## Class names (in ruby)
 
 In English, camel case. For example: `SpaceMember`
