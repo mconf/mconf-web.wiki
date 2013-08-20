@@ -90,12 +90,22 @@ Things to watch out before submitting code.
 
 ## Class names (in ruby)
 
-In english, camel case. For example: `SpaceMember`
+In English, camel case. For example: `SpaceMember`
+
+## Variable and method names (in ruby)
+
+In English, lower-case, separating words with `_`. For example: `my_variable`
 
 ## Classes in CSS
 
-Use lowercase names separated by `-`. For example: `new-space-list`.
+Use lower-case names separated by `-`. For example: `new-space-list`.
+
+CSS classes should describe the content, not the look. For example: `.user-list` is a good name, while `.margin-top` is bad.
+
+Good resources to follow:
+
+* https://github.com/stevekwan/best-practices/blob/master/css/best-practices.md
 
 ## IDs in HTML
 
-Use lowercase names separated by `-`. For example: `#user-spaces`.
+Use lower-case names separated by `-`. For example: `#user-spaces`.
