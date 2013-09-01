@@ -1,13 +1,13 @@
 _<font color=red>Note: this is a currently draft</font>_
 
-This instructions are targeted for the new version of Mconf-Web currently in the branch [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2).
+These instructions are targeted for the new version of Mconf-Web currently in the branch [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2).
 It uses **Rails 3.2** and **Ruby 1.9.3-p194**.
 
 ## Setting up the development environment
 
 ### Manual setup
 
-* First, you need to install some system packages used by Mconf-web:
+* First, you need to install some system packages used by Mconf-Web:
 
     ```bash
 $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxml2-dev \
@@ -16,7 +16,7 @@ $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxm
                        libreadline-dev libsqlite3-dev libssl-dev
     ```
 
-* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). See [their README file](https://github.com/sstephenson/rbenv/blob/master/README.md) for instructions on how to install it. Install also the [ruby-build plugin](https://github.com/sstephenson/ruby-build). Once rbenv and ruby-build are installed, install the target ruby, ruby 1.9.3-p194. At last, install `bundler` using `gem bundle install`.
+* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). See [their README file](https://github.com/sstephenson/rbenv/blob/master/README.md) for instructions on how to install it. Install also the [ruby-build plugin](https://github.com/sstephenson/ruby-build). Once rbenv and ruby-build are installed, install the target ruby, ruby `1.9.3-p194`. At last, install `bundler` using `gem bundle install`.
 
     See below the commands you can run to do all those things. But first please look at the instructions pointed above and learn what those tools are used for.
 
@@ -56,20 +56,22 @@ $ bundle install
     ```
 
 * Configuration files. You need to create and edit the files below. They don't exist yet in your repository, but they all have example files in the same directory that can be copied and used. The files are:
-  * `config/database.yml`: configures the database. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about this file.
-  * `config/setup_conf.yml` contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about this file.
+  * `config/database.yml`: configures the database. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about it.
+  * `config/setup_conf.yml` contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about it.
 
-* Setup the database. It will drop and recreate your _development_ database, create basic data (<b>you need</b> this data to run the application) and populate the db with test data.
+* Setup the database. It will drop and recreate your **development** database and create the seeding data that you need to run the application.
 
     ```bash
 $ bundle exec rake db:setup
     ```
 
-* Run the command below to start the server and open your browser and go to `localhost:3000`.
+* Run the command below to start the server:
 
     ```bash
 $ bundle exec rails server
     ```
+
+* Open your browser and go to `localhost:3000` to access the application. Log in with the admin user you configured on you `setup_conf.yml`.
 
 ## Fake test data
 
@@ -79,7 +81,16 @@ You can create fake data in your development database using the following rake t
 $ bundle exec rake db:populate
 ```
 
-It will create users, spaces, posts and everything you need to have a populated web site and test your modifications.
+## Re-creating the database
+
+The easiest way to empty your database and start over again is running the tasks below:
+
+```bash
+$ bundle exec rake db:reset db:seed
+```
+
+If you get an error saying that your database is at the wrong version, just run `db:migrate` once and then try the commands above once again and they should work.
+
 
 ## Testing
 
