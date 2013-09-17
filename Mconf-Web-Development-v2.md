@@ -59,11 +59,13 @@ $ bundle install
   * `config/database.yml`: configures the database. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about it.
   * `config/setup_conf.yml` contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about it.
 
-* Setup the database. It will drop and recreate your **development** database and create the seeding data that you need to run the application.
+* Setup the database. It will drop and recreate your **development** database and create the seeding data you need to run the application.
 
     ```bash
 $ bundle exec rake db:setup
     ```
+
+    This command might fail in some cases during `db:seed`. If so, just try again and it should work.
 
 * Run the command below to start the server:
 
@@ -86,7 +88,7 @@ $ bundle exec rake db:populate
 The easiest way to empty your database and start over again is running the tasks below:
 
 ```bash
-$ bundle exec rake db:reset db:seed
+$ bundle exec rake db:reset
 ```
 
 If you get an error saying that your database is at the wrong version, just run `db:migrate` once and then try the commands above once again and they should work.
