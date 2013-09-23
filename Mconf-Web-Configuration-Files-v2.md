@@ -13,10 +13,10 @@ You can also take a look at the examples in our repository:
 
 ## Configuring the application (`setup_conf.yml`)
 
-This file contains configurations that are used to populate the database the first time you set up your application. Most of the attributes you can set in it are **optional**: if you don't configure it default values will be used and you will be able to edit them using [[Mconf-Web's management page|Mconf-Web-Configuring-the-Website]].
+This file contains configurations that are used to populate the database the first time you setup your application. Practically everything that you configure in it can be changed later on using [[Mconf-Web's management page|Mconf-Web-Configuring-the-Website]]. But you need this file anyway! Some of the parameters in it are mandatory for the application to behave properly.
 
 Remember to keep the file indented and formatted as it is. Its format and structure have semantic meaning, so you shouldn't change them.
 
-Read the comments in the file. If you don't understand what some of the attributes are used for, don't set them. Setting only the attributes for the **admin user** is enough, you can then use this user to log into the application and change the rest of the configurations.
+Read the comments in the [example file](https://github.com/mconf/mconf-web/blob/master/config/setup_conf.yml.example). If you don't understand what some of the attributes are used for, don't set them. Setting only the attributes defined in the example file is enough, you can then edit the rest of the configurations in the website interface.
 
 For more information about the available configuration attributes, see [[Mconf-Web's management page|Mconf-Web-Configuring-the-Website]].
