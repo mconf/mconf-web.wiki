@@ -167,7 +167,25 @@ Good resources to follow:
 Use lower-case names separated by `-`. For example: `#user-spaces`.
 
 
+## Tests
 
+### General
+
+* Read about [RSpec](http://rspec.info/) and best practices. Good resources:
+  * http://betterspecs.org/
+* **Always** add tests to every code you write. If for some reason you can't, **add [pending examples](https://github.com/dchelimsky/rspec/wiki/Pending-Examples) for everything you've done**, they will at least remind us later of what has to be tested.
+
+### Models
+
+Use the tests for the model Space as an example: https://github.com/mconf/mconf-web/blob/branch-v2/spec/models/space_spec.rb
+
+### Controllers
+
+Use the tests for the controller SpacesController as an example: https://github.com/mconf/mconf-web/blob/branch-v2/spec/controllers/spaces_controller_spec.rb
+
+### Views / Integration tests
+
+Currently not being tested :(
 
 
 # Design Conventions
