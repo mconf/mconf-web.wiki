@@ -1,44 +1,13 @@
 This page is mostly intended for developers, even though users can report deviations from these rules as bugs.
 
-# Design Conventions
-
-These are basic guidelines about the design, look 'n feel and the behavior of the web interface of the Mconf Web Portal.
-
-## Tooltips
-
-Helpful text should be placed in tooltips in the elements where they're attached or using icons (see the Icons section below). The function [`options_for_tooltip`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/application_helper.rb#L147) can be used to create them without worrying too much with the HTML syntax (see an example [here](https://github.com/mconf/mconf-web/blob/branch-v2/app/views/spaces/index.html.haml#L44)).
-
-## Icons
-
-Icons are created using functions inside [`app/helpers/icons_helper.rb`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/icons_helper.rb). There's icons for the likes of help, more info, comments, news, etc.
-
-Before using new icons by means of an image tag or standalone css style, consider creating a new function for it inside this file.
-
-All icons use images from [font-awesome](http://fortawesome.github.io/Font-Awesome/icons/) and [boostrap](http://getbootstrap.com/2.3.2/base-css.html#icons).
-
-## Forms
-
-We're using the [`simple_form`](https://github.com/plataformatec/simple_form) gem for the new forms. Consider using it when creating a new form or editing an old one which isn't using it yet.  
-
-### Fields
-
-_TODO_
-
-### Format
-
-_TODO_
-
-
-
 
 
 
 # Coding Conventions
 
-Things to watch out before submitting code.
+Includes a collection of best-practices and coding conventions to be followed while writing code for Mconf-Web.
 
-
-## General (for all languages in the project)
+## General
 
 ### Indentation
 
@@ -55,6 +24,10 @@ In English, camel case. For example: `SpaceMember`
 
 In English, lower-case, separating words with `_`. For example: `my_variable`
 
+### Views
+
+Write all views using [HAML](http://haml.info/).
+
 
 ### Internationalization
 
@@ -64,9 +37,9 @@ Start by reading the [general guide for internationalization on Rails](http://ed
 
 #### Model names and attributes
 
-Translate only the fields that are used in the application (some attributes might never appear in any form, for example). The translation don't need to be literal, but should describe the attribute the best way possible.
+Translate only the fields that are used in the application (some attributes might never appear in any form, for example). The translation doesn't need to be literal, but should describe the attribute the best way possible.
 
-Using the default keys Rails looks up for in the locales, model names and attributes should be defined as this example:
+Using the default keys Rails looks for in the locales, model names and attributes should be defined as this example:
 
 ```yaml
 en:
@@ -75,7 +48,7 @@ en:
       user: "User"
     attributes:
       user:
-        can_read: "Can read?"
+        full_name: "Full name"
 ```
 
 See [this guide](http://edgeguides.rubyonrails.org/i18n.html#translations-for-active-record-models) for more details. 
@@ -92,7 +65,26 @@ activerecord.errors.messages.blank
 
 See [this guide](http://edgeguides.rubyonrails.org/i18n.html#error-message-scopes) for more details. 
 
-#### Other
+#### Strings for Simple Form
+
+* Attribute names should be defined as commented above in [[#model-names-and-attributes|Style-Conventions#model-names-and-attributes]]
+* Errors should be defined as commented above in [[#errors-on-models|Style-Conventions#errors-on-models]]
+* Hints are defined in `_simple_form.yml`:
+
+    ```yaml
+en:
+  simple_form:
+    hints:
+      space:
+        public: "I'm a hint for the attribute public"
+    ```
+
+If you need something else follow [Simple Form's definitions for I18n](https://github.com/plataformatec/simple_form#i18n).
+
+See more about Simple Form on Mconf-Web at [[#forms|Style-Conventions#forms]].
+
+
+#### Lazy lookup
 
 For other strings, **always use [lazy lookup](http://edgeguides.rubyonrails.org/i18n.html#lazy-lookup) inside views**. Lazy lookup will force the keys to be organized the way the application is organized.
 
@@ -107,6 +99,16 @@ en:
 
 If you can't use lazy lookup, try to organize the keys the same way lazy lookup would organize them. For a string `definition` inside the method `retry` in the controller `SpacesController`, use:
 
+```ruby
+class SpacesController < ApplicationController
+  def retry
+    ...
+    message = t('spaces.retry.definition')
+    ...
+  end
+end
+```
+
 ```yaml
 en:
   spaces:
@@ -114,9 +116,38 @@ en:
       definition: "Definition of a space"
 ```
 
+
+### Forms
+
+We're using [Simple Form](https://github.com/plataformatec/simple_form) for all forms. You should **always use it** when creating a new form or editing an old one which isn't using it yet.  
+
+Follow the example below:
+
+```haml
+  = simple_form_for @space, :html => { :method => :put, :class => 'single-column' } do |f|
+    = f.input :name
+    = f.input :description, :as => :text, :input_html => { :rows => 5 }
+    = f.input :repository
+    = f.input :public, :label => t('.public')
+    = f.simple_fields_for :bigbluebutton_room do |bbb_room|
+      = bbb_room.input :attendee_password, :as => :showable_password
+      = bbb_room.input :moderator_password, :as => :showable_password
+```
+
+Things to watch out for in the example:
+
+* The less code you have, the better.
+* Most of the times you don't need to specify an URL in the form, only `simple_form_for @space` or `simple_form_for [@space, @event]` will be enough.
+* The labels, hints and errors are all set automatically if you define them in the right place in the locale files (see [[#internationalization|Style-conventions#internationalization]]). So you can use just `f.input :name` and everything will be set automatically.
+* You can set your own strings if necessary, e.g. `f.input :public, :label => t('.public')`.
+* There are css classes for different types of forms (e.g. `single-column`) and custom input types (e.g. `showable_password`) already defined in the application. Look for other forms as examples before doing your own.
+
+
+
 ## Coffeescript
 
 Use this guide: https://github.com/polarmobile/coffeescript-style-guide
+
 
 
 ## Stylesheets (CSS)
@@ -129,6 +160,8 @@ Good resources to follow:
 
 * https://github.com/stevekwan/best-practices/blob/master/css/best-practices.md
 
+
+
 ## HTML
 
 Use lower-case names separated by `-`. For example: `#user-spaces`.
@@ -137,6 +170,21 @@ Use lower-case names separated by `-`. For example: `#user-spaces`.
 
 
 
+# Design Conventions
+
+These are basic guidelines about the design, look 'n feel and the behavior of the web interface of the Mconf Web Portal.
+
+## Tooltips
+
+Helpful text should be placed in tooltips in the elements where they're attached or using icons (see the Icons section below). The function [`options_for_tooltip`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/application_helper.rb#L147) can be used to create them without worrying too much with the HTML syntax (see an example [here](https://github.com/mconf/mconf-web/blob/branch-v2/app/views/spaces/index.html.haml#L44)).
+
+## Icons
+
+Icons are created using functions inside [`app/helpers/icons_helper.rb`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/icons_helper.rb). There's icons for the likes of help, more info, comments, news, etc.
+
+Before using new icons by means of an image tag or standalone css style, consider creating a new function for it inside this file.
+
+All icons use images from [font-awesome](http://fortawesome.github.io/Font-Awesome/icons/) and [boostrap](http://getbootstrap.com/2.3.2/base-css.html#icons).
 
 
 
