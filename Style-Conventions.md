@@ -9,24 +9,14 @@ Includes a collection of best-practices and coding conventions to be followed wh
 
 ## General
 
-### Indentation
-
-Use 2 spaces for *all* files: ruby, html, sass, coffeescript, etc.
+* Indentation: use 2 spaces for *all* files: ruby, html, sass, coffeescript, etc.
 
 
 ## Ruby / Rails
 
-### Class names
-
-In English, camel case. For example: `SpaceMember`
-
-### Variable and method names
-
-In English, lower-case, separating words with `_`. For example: `my_variable`
-
-### Views
-
-Write all views using [HAML](http://haml.info/).
+* Class names: In English, camel case. For example: `SpaceMember`
+* Variable and method names: In English, lower-case, separating words with `_`. For example: `my_variable`
+* Views: Write all views using [HAML](http://haml.info/).
 
 
 ### Internationalization
@@ -201,17 +191,14 @@ Use the class `webconf-join-link`, it will make the conference be opened in a pr
 ```
 
 
-
-
 ## Coffeescript
 
-Use this guide: https://github.com/polarmobile/coffeescript-style-guide
-
+* Use this guide: https://github.com/polarmobile/coffeescript-style-guide
 
 
 ## Stylesheets (CSS)
 
-* Use lower-case names separated by `-`. For example: `new-space-list`.
+* Use lower-case names separated by `-` for classes names. For example: `new-space-list`.
 * CSS classes should describe the content, not the look. For example: `.user-list` is a good name, while `.margin-top` is bad.
 * Good resources to follow:
   * https://github.com/stevekwan/best-practices/blob/master/css/best-practices.md
@@ -220,7 +207,7 @@ Use this guide: https://github.com/polarmobile/coffeescript-style-guide
 
 ## HTML
 
-Use lower-case names separated by `-`. For example: `#user-spaces`.
+* Use lower-case names separated by `-` for IDs. For example: `#user-spaces`.
 
 
 ## Tests
