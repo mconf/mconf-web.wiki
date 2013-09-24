@@ -31,9 +31,8 @@ Write all views using [HAML](http://haml.info/).
 
 ### Internationalization
 
-Start by reading the [general guide for internationalization on Rails](http://edgeguides.rubyonrails.org/i18n.html#how-to-store-your-custom-translations).
-
-**Try not to use randomly picked translation keys in the locales!** Try always to use the default key hierarchy Rails uses to look up for strings. You can find examples in the subsections below.
+* Start by reading the [general guide for internationalization on Rails](http://edgeguides.rubyonrails.org/i18n.html#how-to-store-your-custom-translations).
+* **Try not to use randomly picked translation keys in the locales!** Try always to use the default key hierarchy Rails uses to look up for strings. You can find examples in the subsections below.
 
 #### Model names and attributes
 
@@ -79,7 +78,7 @@ en:
         public: "I'm a hint for the attribute public"
     ```
 
-If you need something else follow [Simple Form's definitions for I18n](https://github.com/plataformatec/simple_form#i18n).
+If you need something else that doesn't fit the items above, follow [Simple Form's definitions for I18n](https://github.com/plataformatec/simple_form#i18n).
 
 See more about Simple Form on Mconf-Web at [[#forms|Style-Conventions#forms]].
 
@@ -136,10 +135,10 @@ Follow the example below:
 
 Things to watch out for in the example:
 
-* The less code you have, the better.
-* Most of the times you don't need to specify an URL in the form, only `simple_form_for @space` or `simple_form_for [@space, @event]` will be enough.
-* The labels, hints and errors are all set automatically if you define them in the right place in the locale files (see [[#internationalization|Style-conventions#internationalization]]). So you can use just `f.input :name` and everything will be set automatically.
-* You can set your own strings if necessary, e.g. `f.input :public, :label => t('.public')`.
+* The less code you have, the better. Knowing how Simple Form works will help you dry the code.
+* Most of the times you don't need to explicitly specify an URL for the form, only something like `simple_form_for @space` or `simple_form_for [@space, @event]` will be enough.
+* The labels, hints and errors are all set automatically if you define them in the right place in the locale files (see [[#internationalization|Style-conventions#internationalization]]). So you can use `f.input :name` and everything will be set automatically.
+* You can set your own strings if necessary, e.g. `f.input :public, :label => t('.public')`. In this case it is there because we want a better description of the attribute specifically in this form.
 * There are css classes for different types of forms (e.g. `single-column`) and custom input types (e.g. `showable_password`) already defined in the application. Look for other forms as examples before doing your own.
 
 
@@ -152,13 +151,10 @@ Use this guide: https://github.com/polarmobile/coffeescript-style-guide
 
 ## Stylesheets (CSS)
 
-Use lower-case names separated by `-`. For example: `new-space-list`.
-
-CSS classes should describe the content, not the look. For example: `.user-list` is a good name, while `.margin-top` is bad.
-
-Good resources to follow:
-
-* https://github.com/stevekwan/best-practices/blob/master/css/best-practices.md
+* Use lower-case names separated by `-`. For example: `new-space-list`.
+* CSS classes should describe the content, not the look. For example: `.user-list` is a good name, while `.margin-top` is bad.
+* Good resources to follow:
+  * https://github.com/stevekwan/best-practices/blob/master/css/best-practices.md
 
 
 
@@ -198,9 +194,9 @@ Helpful text should be placed in tooltips in the elements where they're attached
 
 ## Icons
 
-Icons are created using functions inside [`app/helpers/icons_helper.rb`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/icons_helper.rb). There's icons for the likes of help, more info, comments, news, etc.
+Icons are created using functions inside [`app/helpers/icons_helper.rb`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/icons_helper.rb). There's icons for help, more info, comments, news, etc.
 
-Before using new icons by means of an image tag or standalone css style, consider creating a new function for it inside this file.
+You shouldn't never need to define a new icon directly in your view. Always define the icon in the helper and then use it in the view. Check the various methods that are already implemented before creating your own.
 
 All icons use images from [font-awesome](http://fortawesome.github.io/Font-Awesome/icons/) and [boostrap](http://getbootstrap.com/2.3.2/base-css.html#icons).
 
