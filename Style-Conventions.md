@@ -115,6 +115,34 @@ en:
       definition: "Definition of a space"
 ```
 
+#### Generic strings
+
+There are a few very generic strings that can be set only once in the locales, so it doesn't need to be redefined all the time. For these strings, use the block `_other`. Examples:
+
+```yaml
+en:
+  _other:
+    create: "Create"
+    destroy: "Destroy"
+    details: "Details"
+    edit: "Edit"
+```
+
+#### Strings in javascript files
+
+Place in the block `_js`. Examples:
+
+```yaml
+en:
+  _js:
+    confirmation_dialog:
+      cancel: "Cancel"
+      confirm: "OK"
+      title: "Confirmation"
+```
+
+
+
 
 ### Forms
 
@@ -140,6 +168,38 @@ Things to watch out for in the example:
 * The labels, hints and errors are all set automatically if you define them in the right place in the locale files (see [[#internationalization|Style-conventions#internationalization]]). So you can use `f.input :name` and everything will be set automatically.
 * You can set your own strings if necessary, e.g. `f.input :public, :label => t('.public')`. In this case it is there because we want a better description of the attribute specifically in this form.
 * There are css classes for different types of forms (e.g. `single-column`) and custom input types (e.g. `showable_password`) already defined in the application. Look for other forms as examples before doing your own.
+
+### Modals
+
+We use [bootstrap modals](http://getbootstrap.com/2.3.2/javascript.html#modals) improved by the lib [bootstrap-modal](https://github.com/jschr/bootstrap-modal). Don't use them directly, always use the wrapper class [`mconf.Modal`](https://github.com/mconf/mconf-web/blob/branch-v2/app/assets/javascripts/app/application/modal.js.coffee).
+
+To make a link be opened in a modal window all you need is to set the class `open-modal`. Example:
+
+```haml
+= link_to t('.start'), join_options_bigbluebutton_room_path(room),
+   :class => "btn btn-primary open-modal", :'data-modal-width' => 'small'
+```
+
+You can also see the option `data-modal-width` that forces a different width on the modal. See the comments on `mconf.Modal` for more information.
+
+This class can opened remote links (like the example above), content already on the page or even receive content via javascript. See [`mconf.Crop`](https://github.com/mconf/mconf-web/blob/branch-v2/app/assets/javascripts/app/application/crop.js.coffee) for an example of how it is called from javascript.
+
+If you need anything that is not provided by `mconf.Modal`, don't do it on your view/js only, do it on `mconf.Modal` so it can be used again later if needed!
+
+
+### Cropping images
+
+_TODO_
+
+
+### Links to join webconferencse
+
+Use the class `webconf-join-link`, it will make the conference be opened in a proper window. Example:
+
+```haml
+= link_to t('.join'), invite_bigbluebutton_room_path(room), :class => "btn btn-success webconf-join-link"
+```
+
 
 
 
