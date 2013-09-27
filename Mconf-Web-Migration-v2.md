@@ -6,3 +6,5 @@ Notes on the migration to version 2:
 * All logos will be moved to a new folder, but the old folder will still be there at `/public/logos/`.
 * Move the application from `~/mconf-web/` to `/var/www/mconf-web/`.
   * _TODO: what has to be updated? config files? apache, god, delayed job, etc._
+* New version of ruby: `1.9.3-p194`
+* Rbenv to replace RVM
