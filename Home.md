@@ -1,6 +1,6 @@
 ## Mconf-Web
 
-Mconf-Web is the social network in the Mconf webconferencing system. It is (currently) a fork of VCC, and open source system that can be found [here](https://github.com/ging/vcc) (read more about it in the end of this page). There are tons of improvements made in Mconf-Web if compared to VCC, you can see some of these improvements below.
+Mconf-Web is web portal that provides access to Mconf. It is a fork of VCC, and open source system that can be found [here](https://github.com/ging/vcc) (read more about it in the end of this page). There are tons of changes and improvements made in Mconf-Web if compared to VCC, you can see some of these improvements below.
 
 Mconf-web is a web application that connects to a Mconf-Live/BigBlueButton (works with both applications) server instance and allows the users to create and participate in webconferences. It provides functionalities that are (by design) not implemented in the core of Mconf-Live/BigBlueButton, such as:
 
