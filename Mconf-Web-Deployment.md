@@ -1,4 +1,4 @@
-Mconf is developed in and targeted to Ubuntu systems. We recommend the use of an specific version of Ubuntu (see below), but it has been tested in newer versions and should work as well (however you might have to adapt some of the instructions).
+Mconf-Web is developed in and targeted to Ubuntu systems. We recommend the use of an specific version of Ubuntu (see below), but it has been tested in newer versions and should work as well (however some instructions might have to be adapted).
 
 The recommended setup for the latest version of Mconf-Web is:
 
@@ -11,7 +11,7 @@ The recommended setup for the latest version of Mconf-Web is:
 
 The following guides will instruct you on how to setup this environment.
 
-You can of course adapt it to your needs. Mconf-web is a Rails application, so the deployment process is very similar to the deployment of any other Rails application. It should work on any operating system that has Ruby available (and most of them do have Ruby). Changing any of these items will probably require modifications in the configuration files and scripts (and maybe even some code changes).
+Mconf-Web can also be adapted to your needs. It is a Ruby on Rails application, so the deployment process is very similar to the deployment of any other Rails application. It should work on any operating system that has Ruby available (and most of them do). But be aware that changing any of these componentes will probably require modifications in the configuration files and scripts (and maybe even some code changes).
 
 Also make sure you read the [general recommendations](Mconf-Web-Deployment#general-recommendations) section below.
 
