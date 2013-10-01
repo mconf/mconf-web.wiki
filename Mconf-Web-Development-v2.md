@@ -20,13 +20,14 @@ $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxm
 
     See below the commands you can run to do all those things. But first please look at the instructions pointed above and learn what those tools are used for.
 
-    ```bash
-# If you have RVM installed, remove it first!
+    (Note that if you have RVM installed, **you should remove it first!**)
 
+    ```bash
 # Install rbenv
 $ git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 $ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+$ source ~/.bashrc
 
 # install ruby build
 $ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
@@ -35,12 +36,13 @@ $ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-bu
 $ rbenv install 1.9.3-p194
 $ rbenv rehash
 
-# check that you have the correct version of ruby set
+# set this version of ruby as the default (optional) and check it is correct
+$ rbenv global 1.9.3-p194
 $ rbenv version
-> 1.9.3-p194 (set by ~/mconf-web/.ruby-version)
+> 1.9.3-p194 (set by /home/mconf/.rbenv/version)
 
 # install bundler
-gem install bundler
+gem install bundler -v '1.3.5'
     ```
 
 * Clone mconf-web:
