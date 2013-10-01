@@ -8,3 +8,4 @@ Notes on the migration to version 2:
   * _TODO: what has to be updated? config files? apache, god, delayed job, etc._
 * New version of ruby: `1.9.3-p194`
 * Rbenv to replace RVM
+  * Set specific versions for bundler **and** rubygems
