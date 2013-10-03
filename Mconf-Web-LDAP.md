@@ -1,0 +1,6 @@
+These instructions are targeted for the new version of Mconf-Web currently in the branch [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2).
+
+_<font color=red>Note: this is a currently draft</font>_
+
+* ...
+* ...
