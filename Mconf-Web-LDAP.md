@@ -24,15 +24,7 @@ For now this is all that is necessary to be done to successfully connect to a LD
 
 To be able to use LDAP authentication you must set some variables that are going to define the correct usage of the LDAP server and its data. To set these variables you must first log in as an administrator, and then go to the page "Manage" at the top of the screen. From there you choose the tab "Site" and click on the button "Edit" at the right bottom corner to edit the variables. The variables are:
 
-Enable LDAP authentication (checkbox)
 
-IP/NAME from LDAP server (textbox)
-
-PORT from LDAP server (textbox)
-
-Full DN for LDAP user (textbox)
-
-...
 
 
 
