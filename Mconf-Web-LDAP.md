@@ -1,6 +1,6 @@
 These instructions are targeted for the new version of Mconf-Web currently in the branch [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2).
 
-_<font color=red>Note: this is a currently draft</font>_
+_<font color=red>Note: this is currently a draft</font>_
 
 To successfully enable LDAP authentication on the Mconf Web, you must follow these two main tutorials, the Server configuration and Website configuration:
 
