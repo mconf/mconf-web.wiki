@@ -158,7 +158,7 @@ We'll setup the database and generate a new [secret key](http://www.railsrocket.
 
 ```bash
 $ cd ~/mconf-web/current
-$ RAILS_ENV=production bundle exec rake setup:db
+$ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
 $ RAILS_ENV=production bundle exec rake secret
 ```
 
