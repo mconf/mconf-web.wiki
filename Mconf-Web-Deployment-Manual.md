@@ -71,7 +71,7 @@ Then install `bundler` in the gemset `global` to be available to all other gemse
 
 ```bash
 $ rvm use 1.9.2-p290@global
-$ gem install bundler -v 1.0.18
+$ gem install bundler -v 1.3.4
 $ rvm use 1.9.2-p290@mconf
 ```
 
@@ -160,7 +160,7 @@ We'll setup the database and generate a new [secret key](http://www.railsrocket.
 
 ```bash
 $ cd ~/mconf-web/current
-$ RAILS_ENV=production bundle exec rake setup:db
+$ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
 $ RAILS_ENV=production bundle exec rake secret
 ```
 
