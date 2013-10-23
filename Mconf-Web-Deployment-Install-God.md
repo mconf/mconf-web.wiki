@@ -6,7 +6,7 @@ Install God and create an RVM wrapper for it, so that it runs with the correct e
 
 ```bash
 $ cd ~/mconf-web/current
-$ gem install god -v 0.12.1               # this version is also defined in the Gemfile
+$ gem install god -v 0.12.1 # this version is also defined in the Gemfile
 $ rvm wrapper 1.9.2-p290@mconf bootup god
 ```
 
