@@ -14,6 +14,9 @@ Notes on the migration to version 2:
 * Update passenger:
   * `gem install passenger -v '4.0.19'`
   * _TODO_: Update it in the gemfile or remove it from there
+* New dependencies for BigbluebuttonRails (have to consider what has to be updated in Mconf-Web):
+  * strong_parameters
+  * resque and redis
 
 ### Replace RVM with rbenv
 
