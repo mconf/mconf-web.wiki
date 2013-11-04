@@ -18,7 +18,7 @@ Notes on the migration to version 2:
   * strong_parameters
   * resque and redis
     * Have to run resque workers in development and production
-    * God has to monitor resque now
+    * God has to monitor resque now (example: https://gist.github.com/thbar/568773#file-resque-god)
     * Update https://github.com/mconf/mconf-web-caphub scripts
 
 ### Replace RVM with rbenv
