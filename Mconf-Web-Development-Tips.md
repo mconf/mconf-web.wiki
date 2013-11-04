@@ -8,6 +8,21 @@ $ script/delayed_job start        # start 1 daemon
 $ script/delayed_job stop         # to stop the daemon later
 ```
 
+## Updating the list of meetings:
+
+_<font color=red>Note: only for the new version of Mconf-Web, see [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2)</font>_
+
+Meetings in Mconf-Web are instances of the model `BigbluebuttonMeeting`.
+
+BigbluebuttonRails uses [resque](https://github.com/defunkt/resque) to schedule workers that will created meetings when a user joins a room. These workers run in background, and need resque to be triggered for then to actually work:
+
+```bash
+$ rake resque:work QUEUE='*'
+```
+
+Read more at [BigbluebuttonRails README](https://github.com/mconf/bigbluebutton_rails/blob/master/README.rdoc#updating-the-list-of-meetings).
+
+
 ## Using ruby with rbenv
 
 You can easily replace RVM by [rbenv](https://github.com/sstephenson/rbenv).
