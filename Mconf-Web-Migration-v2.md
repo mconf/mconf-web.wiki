@@ -17,6 +17,9 @@ Notes on the migration to version 2:
 * New dependencies for BigbluebuttonRails (have to consider what has to be updated in Mconf-Web):
   * strong_parameters
   * resque and redis
+    * Have to run resque workers in development and production
+    * God has to monitor resque now
+    * Update https://github.com/mconf/mconf-web-caphub scripts
 
 ### Replace RVM with rbenv
 
