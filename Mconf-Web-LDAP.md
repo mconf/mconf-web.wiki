@@ -31,6 +31,8 @@ To be able to use LDAP authentication you must set some variables that are going
 
 Once all options are set, the users will have an option to log in via LDAP, as seen in the image below:
 
-The user will only be authenticated via LDAP if this checkbox is checked! Otherwise the application will not try to authenticate via LDAP.
+![Checkbox option to login via LDAP](https://github.com/mconf/mconf-web/wiki/images/login-ldap-option.png "Checkbox option to login via LDAP")
+
+The user will only be authenticated via LDAP if this checkbox is checked! Otherwise the application *will not* try to authenticate via LDAP.
 
 If you have problems, check your log for messages starting with `LDAP:`. They are added by the authentication class, that can be found [here](https://github.com/mconf/mconf-web/blob/master/lib/devise/strategies/ldap_authenticatable.rb).
