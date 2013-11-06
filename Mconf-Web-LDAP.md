@@ -1,6 +1,6 @@
-
-
 These instructions are targeted for the new version of Mconf-Web currently in the branch [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2).
+
+_<font color=red>Note: this is a currently draft</font>_
 
 # Server configuration
 
@@ -33,4 +33,4 @@ Once all options are set, the users will have an option to log in via LDAP, as s
 
 The user will only be authenticated via LDAP if this checkbox is checked! Otherwise the application will not try to authenticate via LDAP.
 
-If you have problems, check your log for messages starting with `LDAP:`. They are added by the authentication class, that can be found [here](https://github.com/mconf/mconf-web/blob/feat246-rebased/lib/devise/strategies/ldap_authenticatable.rb).
+If you have problems, check your log for messages starting with `LDAP:`. They are added by the authentication class, that can be found [here](https://github.com/mconf/mconf-web/blob/master/lib/devise/strategies/ldap_authenticatable.rb).
