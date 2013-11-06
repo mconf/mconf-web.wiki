@@ -23,15 +23,15 @@ When you first setup Mconf-Web, an administrator user will be created. The defau
 
 Log in with this user and you will have access to the management area using a link in the top bar:
 
-![Top bar management link](https://lh5.googleusercontent.com/-7gfOnBb2dEQ/TrQatPoox6I/AAAAAAAAAkw/xjfhbb9Kt1E/s428/manage-link.png "Top bar management link")
+![Top bar management link](https://github.com/mconf/mconf-web/wiki/images/manage-link.png "Top bar management link")
 
 Clicking on this link will take you to the page showing you website's configurations. It will look similar to the page in the image below:
 
-![Website configuration page](https://lh4.googleusercontent.com/-0fVt1zMy8yI/TrQavGKbZzI/AAAAAAAAAk4/H43eFgDFrCg/s657/site-show.png "Website configuration page")
+![Website configuration page](https://github.com/mconf/mconf-web/wiki/images/site-show.png "Website configuration page")
 
 Clicking in the "Edit" button you can edit all these parameters and also see tooltips explaining how they work:
 
-![Tips on the configuration page](https://lh4.googleusercontent.com/-3oPK_rfPY9Y/TrQb0DLzOdI/AAAAAAAAAlM/gEOwAAtarMs/s418/site-edit-tooltip.png "Tips on the configuration page")
+![Tips on the configuration page](https://github.com/mconf/mconf-web/wiki/images/site-edit-tooltip.png "Tips on the configuration page")
 
 Some of the most important things to edit are the username and the password of an email account that will be used to send all emails generated in Mconf-Web (registration confirmations, password resets, webconference invitations, and others). You can configure any SMTP account (by default we use a Gmail account). Changing any property related to this require you to restart the server to take effect.
 
@@ -73,7 +73,7 @@ The attributes currently available to be configured in this page are:
 
 Aside from site-wide configurations, the management area tab shows link to manage spaces, users, spams, and your web conferences servers and rooms. The web conference page will look similar to:
 
-![Configuring the webconference server](https://lh3.googleusercontent.com/-phB83TCsOlc/TrQcUQJlXgI/AAAAAAAAAlk/TxFZWqbJR7o/s657/bbb-show.png "Configuring the webconference server")
+![Configuring the webconference server](https://github.com/mconf/mconf-web/wiki/images/bbb-show.png "Configuring the webconference server")
 
 In this page you can alter your web conference server's information, manage its rooms and also see the current activity in the server. **Note:** currently only one web conference server can be used. Even if you add more servers, all rooms will be created in the first one.
 
@@ -89,11 +89,11 @@ The attributes you can configure in a server are:
 
 Another important feature is to be able to make any user in the website an administrator. To do that, go to the user management page, find the target user and click in the "edit" icon near his/her name:
 
-![Editing a user](https://lh5.googleusercontent.com/-OMUgrUfDgvM/TrQe_qX-Y6I/AAAAAAAAAl8/35q41gZKOTQ/s657/user-edit.png "Editing a user")
+![Editing a user](https://github.com/mconf/mconf-web/wiki/images/user-edit.png "Editing a user")
 
 You will see a page where you can edit the information about the user and, in the bottom, you can mark a checkbox that turns the user into an administrator (he/she will have full control of the website!):
 
-![Page to edit a user](https://lh4.googleusercontent.com/-3Q5-VZCunew/TrQfATp-VCI/AAAAAAAAAmE/BkEp8VbR76g/s659/user-edit2.png "Page to edit a user")
+![Page to edit a user](https://github.com/mconf/mconf-web/wiki/images/user-edit2.png "Page to edit a user")
 
 ## Restarting the server
 
