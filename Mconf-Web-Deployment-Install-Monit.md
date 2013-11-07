@@ -22,14 +22,15 @@ Change the monitoring interval to 1 minute (it usually defaults to 2 minutes):
 set daemon 60
 ```
 
-Then add the following lines at the bottom of the file:
+Then add the configuration files:
 
-```
-include /var/www/mconf-web/current/config/monit/delayed_job.monitrc
-include /var/www/mconf-web/current/config/monit/resque.monitrc
+```bash
+sudo curl https://raw.github.com/mconf/mconf-web/latest/config/monit/delayed_job.monitrc -o /etc/monit/conf.d/delayed_job.monitrc
+sudo curl https://raw.github.com/mconf/mconf-web/latest/config/monit/resque_workers.monitrc -o /etc/monit/conf.d/resque_workers.monitrc
 ```
 
-Notice that these files, `delayed_job.monitrc` and `resque.monitrc`, contain the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!
+Notice that these files contain the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!
+
 
 ## Managing Monit: start, stop, log files
 
@@ -40,11 +41,29 @@ $ sudo /etc/init.d/monit stop
 $ sudo /etc/init.d/monit start
 ```
 
+Be aware that stopping Monit will *not* stop the processes it monitors. You have to stop them individually before or after stopping Monit. When you start Monit, however, all processes are started. Monit is also started automatically when your server is started, so all processes will automatically be started.
+
 You can check if the processes it monitors are running with:
 
 ```bash
 $ ps aux | grep delayed_job
 $ ps aux | grep resque
+```
+
+To start or stop the processes individually, use:
+
+```bash
+# for resque workers: all of them
+$ sudo monit -g resque_workers start
+$ sudo monit -g resque_workers stop
+
+# for delayed job
+$ sudo monit start delayed_job
+$ sudo monit stop delayed_job
+
+# for all services
+$ sudo monit start all
+$ sudo monit stop all
 ```
 
 Monit's log file is located at `/var/log/monit.log`. The log files for the processes it monitors are at:
