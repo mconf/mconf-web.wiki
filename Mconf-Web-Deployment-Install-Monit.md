@@ -2,13 +2,15 @@ _This page is part of the Mconf-Web deployment guide described in [[this page|Mc
 
 _<font color=red>Note: this is a currently draft</font>_
 
-[Monit](http://mmonit.com/monit/) is a tool for managing and monitoring processes in UNIX systems. It is installed as packages in your server and configured to monitor some processes needed by Mconf-Web. Monit will make sure all processes related to Mconf-Web are running, and you should make sure monit is always running.
+[Monit](http://mmonit.com/monit/) is a tool for managing and monitoring processes in UNIX systems. It is installed as packages in your server and configured to monitor some processes needed by Mconf-Web. Monit will make sure all processes related to Mconf-Web are running, and it's your job to make sure that Monit is always running.
 
 Install monit:
 
 ```bash
 $ sudo apt-get install monit
 ```
+
+You shouldn't have problems regarding the version of Monit being used, but, for a reference, these instructions have been tested with Monit 5.3.2.
 
 The configuration files Mconf-Web uses for Monit are found in the application's folder `config/monit/`. We will simply include these files in Monit's configuration file, so they are loaded when monit starts. First, open the configuration file with an editor:
 
@@ -43,11 +45,10 @@ $ sudo /etc/init.d/monit start
 
 Be aware that stopping Monit will *not* stop the processes it monitors. You have to stop them individually before or after stopping Monit. When you start Monit, however, all processes are started. Monit is also started automatically when your server is started, so all processes will automatically be started.
 
-You can check if the processes it monitors are running with:
+You can check if the processes being monitored are running with:
 
 ```bash
-$ ps aux | grep delayed_job
-$ ps aux | grep resque
+$ ps aux | grep -e delayed_job -e resque
 ```
 
 To start or stop the processes individually, use:
@@ -75,8 +76,4 @@ Monit's log file is located at `/var/log/monit.log`. The log files for the proce
 /var/www/mconf-web/current/log/resque_worker_*.log
 ```
 
-
-## TODO:
-
 * Specify Monit's version
-* start/stop specific services
