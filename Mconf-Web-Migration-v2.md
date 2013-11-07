@@ -18,12 +18,11 @@ Notes on the migration to version 2:
   * strong_parameters
   * resque and redis
     * Have to run resque workers in development and production
-    * God has to monitor resque now (example: https://gist.github.com/thbar/568773#file-resque-god)
     * Update https://github.com/mconf/mconf-web-caphub scripts
 
 ### Replace RVM with rbenv
 
-```rvm implode``` -- remove anything that could not be removed, RVM might show warnings
+`rvm implode` -- remove anything that could not be removed, RVM might show warnings
 
 Restart your terminal
 
@@ -37,9 +36,23 @@ Install rbenv, ruby and bundler (see Mconf-Web-Development-v2)
 * Apache:
   * `/etc/apache2/sites-available/mconf-web`
   * `/etc/apache2/sites-available/mconf-web-ssl`
-* God?
 * Whenever?
 * Logrotate?
+
+
+### Replace God by Monit
+
+Remove God:
+
+```bash
+$ gem uninstall god -v 0.12.1
+$ sudo rm -r /etc/god/conf.d/
+$ sudo rm /etc/god/config
+$ sudo update-rc.d -f god remove
+$ sudo rm /etc/init.d/god
+```
+
+[[Install and configure Monit|Mconf-Web-Deployment-Install-Monit]].
 
 ### Capistrano
 
