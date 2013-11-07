@@ -42,12 +42,11 @@ Install rbenv, ruby and bundler (see Mconf-Web-Development-v2)
 
 ### Replace God by Monit
 
-Remove God:
+Remove God (**be carefull, it will remove all files associated with God!**):
 
 ```bash
 $ gem uninstall god -v 0.12.1
-$ sudo rm -r /etc/god/conf.d/
-$ sudo rm /etc/god/config
+$ sudo rm -r /etc/god/
 $ sudo update-rc.d -f god remove
 $ sudo rm /etc/init.d/god
 ```
