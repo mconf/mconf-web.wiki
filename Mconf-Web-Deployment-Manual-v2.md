@@ -18,13 +18,13 @@ You need to install some system packages before you can run Mconf-web in product
 $ sudo apt-get update
 $ sudo apt-get install curl make git-core libruby aspell-es aspell-en \
     libxml2-dev libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick \
-    libmysqlclient-dev mysql-server zlib1g-dev build-essential libreadline-dev \
-    nfs-common libcurl4-openssl-dev redis-server
+    libmysqlclient-dev zlib1g-dev build-essential libreadline-dev \
+    nfs-common libcurl4-openssl-dev mysql-server redis-server
 ```
 
-(You can also see this list of packages [in this file](https://github.com/mconf/mconf-web/blob/latest/config/packages.ubuntu) in our repository.)
+This will install several libraries and a few applications and tools needed by Mconf-Web.
 
-You will be prompted to type a password for MySQL's root user in case you don't MySQL installed yet.
+You will be prompted to type a password for MySQL's root user in case you don't have MySQL server installed yet.
 
 
 ### 2. Ruby
@@ -34,21 +34,19 @@ Mconf-web uses Ruby **1.9.3** (p194). To install Ruby, we suggest the use of [rb
 But you have other options:
 
 * Using RVM: see [this page](https://rvm.io/rvm/install/).
-* Using apt packages
-* From source: you can also download and install ruby manually, similarly to what's done in the script used by BigBlueButton but skipping the packaging.
+* Using apt packages.
+* From source.
 
 From now on, we will assume you will use rbenv, so if you decide for another method you might have to adapt some of commands in the rest of this guide.
 
-The commands below will show you how to install rbenv, but, in short, this is what you will be doing:
+The commands below will show you how to install rbenv. In short, this is what you will be doing:
 
 * Install rbenv
-* Install the plugin [ruby-build plugin](https://github.com/sstephenson/ruby-build)
+* Install the plugin [ruby-build plugin](https://github.com/sstephenson/ruby-build), that will actually be used to install ruby
 * Install the target ruby
 * Install bundler
 
 (Note that if you have RVM installed, **you should remove it first!**)
-
-_<font color=red>TODO: maybe there are dependencies (apt packages) we have to install before ruby</font>_
 
 ```bash
 # If you have RVM installed, remove it first!
@@ -75,30 +73,27 @@ $ rbenv version
 gem install bundler -v '1.3.5'
 ```
 
+<font color=red>TODO: maybe there are dependencies (apt packages) we have to install before ruby</font>
+
 ### 3. Download the application
+
+We'll assume the application is going to be installed at `/var/www/mconf-web/current`. You can change this, but be aware that you might have to adapt several configuration files during the rest of the installation. We'll also assume your user is named `mconf`.
 
 Install git if you don't have it and clone Mconf-Web:
 
 ```bash
-$ mkdir -p ~/mconf-web/current/
-$ git clone git://github.com/mconf/mconf-web.git ~/mconf-web/current/
+$ sudo mkdir -p /var/www/mconf-web/current
+$ sudo chown mconf:mconf /var/www/mconf-web/current
+$ git clone git://github.com/mconf/mconf-web.git /var/www/mconf-web/current
 ```
 
-Your application will be deployed at `~/mconf-web/current/`, but you can change it if you need to. It is the default path, so it should require less configurations if you don't change it.
-
-The first thing is to mark the `.rvmrc` as trusted (you can read more about [here](https://rvm.io/workflow/rvmrc/)). This is specially useful later on when other processes are executed (`god` and `delayed_job`) and **needs** this to be done:
+Next, change your repository to the version you want to deploy. If you don't do this, you'll be deploying the master branch, **and it is not recommended**.
 
 ```bash
-$ rvm rvmrc trust ~/mconf-web/current/.rvmrc
-```
-
-Next, change your repository to the version you want to deploy. If you don't do this, you'll be deploying the master branch, and it is not recommended.
-
-```bash
-$ cd ~/mconf-web/current
+$ cd /var/www/mconf-web/current
 $ git checkout latest     # go to the branch that points to the latest version
 
-# You can also pick a specific version if you need to. For example:
+# You can also pick a specific version if you want to. For example:
 # git checkout v0.7     # go to version 0.7
 ```
 
@@ -112,20 +107,22 @@ $ git submodule update
 $ bundle install --without=development test
 ```
 
-### 4. Edit the configuration files (manual configuration)
+<font color=red>TODO: bundle the entire application and dependencies in a single file and make it available in the [releases page](https://github.com/mconf/mconf-web/releases)?</font>
+
+### 4. Edit the configuration files
 
 There are two files that need to be configured. At first, copy the example files:
 
 ```bash
-$ cp ~/mconf-web/current/config/setup_conf.yml.example ~/mconf-web/current/config/setup_conf.yml
-$ cp ~/mconf-web/current/config/database.yml.example ~/mconf-web/current/config/database.yml
+$ cp /var/www/mconf-web/current/config/setup_conf.yml.example /var/www/mconf-web/current/config/setup_conf.yml
+$ cp /var/www/mconf-web/current/config/database.yml.example /var/www/mconf-web/current/config/database.yml
 ```
 
 See below what you have to edit in `setup_conf.yml` and `database.yml`:
 
-* `database.yml` configures the database and **it must be configured now**. By default, MySQL will be used. You only need to set the variables `username` and `password` (for all environments) with the user that will be used to access MySQL and his password. We recommend a user other than `root` (usually `mconf`). See the section 4.1. below how to create this user.
+* `database.yml` configures the database and **it must be configured now**. By default, MySQL will be used. You only need to set the variables `username` and `password` (for all environments) with the user that will be used to access MySQL and his password. We recommend a user other than `root` (usually `mconf`). See in the section 4.1. below how to create this user.
 
-* `setup_conf.yml` has general configurations for the web application and **it's optional right now**: if you don't edit it now you can edit its properties from Mconf-Web's interface (see [[this page|Mconf-Web-Configuring-the-Website]]). Note: if you don't edit this file, by default the administrator account will use the email `admin@default.com`, login `admin` and password `admin`.
+* `setup_conf.yml` has general configurations for the web application and **it's optional right now**: if you don't edit it now you can later use Mconf-Web's management interface (see [[this page|Mconf-Web-Configuring-the-Website]]). Note: if you don't edit this file, by default the administrator account will use the email `admin@default.com`, login `admin` and password `admin`.
 
 To learn more about the other options in these files, see [[this page|Mconf-Web-Configuration-Files]].
 
@@ -142,7 +139,7 @@ $ mysql -u root -p
 
 (If you're having trouble with the root password in MySQL, see [this FAQ entry](https://github.com/mconf/wiki/wiki/FAQ#wrong-username-andor-password-for-mysql).)
 
-Then create the user (**change all occurrences of `password` by the actual password that should be used**):
+Then create the user (**change all occurrences of `password` below by the actual password**):
 
 ```sql
 CREATE USER "mconf"@"localhost" IDENTIFIED BY "password";
@@ -153,21 +150,17 @@ FLUSH PRIVILEGES;
 
 ### 5. Application configurations
 
-This step consists of everything that was not possible to be done at 3 because we needed the configuration files properly edited.
-
-We'll setup the database and generate a new [secret key](http://www.railsrocket.com/rake-secret) for rails:
+With the configuration files properly set, we'll now set up the database and generate a new [secret key](http://www.railsrocket.com/rake-secret) for the application:
 
 ```bash
-$ cd ~/mconf-web/current
+$ cd /var/www/mconf-web/current
 $ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
 $ RAILS_ENV=production bundle exec rake secret
 ```
 
 ### 6. Web server
 
-The web server we use to host Mconf-Web is *Apache*.
-
-Mconf-Web uses [Passenger](http://www.modrails.com/) to server the application together with Apache. So you'll have to install Passenger and use it in the configurations of the web server. See the guide below for a how to:
+The web server we use to host Mconf-Web is Apache. We also use [Passenger](http://www.modrails.com/) to server the application together with Apache. So you'll have to install Passenger and use it in the configurations of Apache. See the guide below how to do it:
 
 * [[Guide to install Passenger|Mconf-Web-Deployment-Install-Passenger]]
 
@@ -175,38 +168,39 @@ At this point you should already be able to access your application in your brow
 
 ### 7. System-wide configurations
 
-This contains the extra configurations you need to do on your server to run Mconf-Web.
+This contains the extra configurations you need to do on your server to properly run Mconf-Web.
 
-* God: a process monitoring tool, see: [[Guide to install God|Mconf-Web-Deployment-Install-God]]
+* Monit: a process monitoring tool, see: [[Guide to install Monit|Mconf-Web-Deployment-Install-Monit]]
 * Whenever: a gem used to set up the crontab with tasks for Mconf-Web, see: [[Guide to use Whenever|Mconf-Web-Deployment-Guide-Whenever]]
 * Logrotate: a tool to reduce the size of logfiles, see: [[Guide to use Logrotate|Mconf-Web-Deployment-Install-Logrotate]]
 
-At this point you finished installing Mconf-Web. The first thing you might want to do is [[configure the application|Mconf-Web-Configuring-the-Website]].
+At this point you finished installing Mconf-Web. The first thing you might want to do is [[access the application and configure it|Mconf-Web-Configuring-the-Website]].
 
 
 ## Maintenance tasks
 
 ### Restart
 
-To restart the application you need to restart the web server and `god`:
+To restart the application you need to restart the web server and all processes being monitored:
 
 ```bash
 $ sudo service apache2 restart
-$ sudo /etc/init.d/god terminate
-$ sudo /etc/init.d/god start
+$ sudo /etc/init.d/monit stop
+$ sudo monit restart all
+$ sudo /etc/init.d/monit start
 ```
 
-The web server you'll need to restart every time you change anything in the application (source code) or configuration files.
+(Note: The reason we stop Monit's daemon before stopping the services is because, when using the default configuration files set by Ubuntu for Monit, if the daemon is running the command to stop the services would fail. This won't happen [if your Monit is configured to have HTTP support](http://mmonit.com/monit/documentation/monit.html#monit_httpd).)
 
-You don't always need to restart `god`, only if you changed anything in its configuration files or in files that the monitored processes use (for example, if you change the Gmail account settings used to send emails). If you're not sure, restart it. Also, we use the action "terminate" so that `god` will also stop all monitored processes before stopping itself. It will, for instance, stop `delayed_job`  (a gem used to send emails) and then, when `god` is restarted, `delayed_job` will also be restarted (and so your new configurations will be applied).
+The web server you'll need to restart every time you change anything in the application (source code) or configuration files. You don't always need to restart Monit, only if you changed anything in its configuration files or in files that the monitored processes use (for example, if you change the Gmail account settings used to send emails). If you're not sure, restart it.
 
 
 ### Update
 
-At first, update your repository and checkout the version you want:
+At first, update your repository and get the version you want:
 
 ```bash
-$ cd ~/mconf-web/current
+$ cd /var/www/mconf-web/current
 $ git pull
 $ git checkout v0.7  # go to version 0.7
 ```
@@ -237,7 +231,7 @@ Update the crontab:
 $ RAILS_ENV=production bundle exec whenever --update-crontab
 ```
 
-There are also other files that might need to be updated, such as the configuration files for `god`, that will not be configured with the commands above. To check if you need to do any extra work, check the update notes in the [[changelog page|Mconf-Web-RoadMap]].
+There are also other files that might need to be updated, such as the configuration files for Monit, that will not be configured with the commands above. To check if you need to do any extra work, look at the update notes in the [[changelog page|Mconf-Web-RoadMap]].
 
 Restart the web server as described in the previous section.
 
@@ -247,19 +241,17 @@ Restart the web server as described in the previous section.
 The most important backup you need is your database. If you're using MySQL, you can use the following commands to backup (and restore) the database used by Mconf-Web:
 
 ```bash
-# backup
+# backup: dump the database to a .sql file
 $ mysqldump -u root -p mconf_production > mconf_production-`date +%F`.sql
 
-# restore
+# restore: load the .sql file
 $ mysql -u root -p mconf_production < mconf_production-2011-06-21.sql
 ```
 
-There are also files that are not stored in the database, such as user images and attachments. And you also might want to backup your log files.
-
-So make sure you backup the files in the following folders:
+There are also files that are not stored in the database, such as user avatars and attachments. And you also might want to backup your log files. So make sure you back up the files in the following folders:
 
 ```bash
-(...)/mconf-web/attachments/
-(...)/mconf-web/public/logos/
-(...)/mconf-web/log/
+/var/www/mconf-web/current/attachments/
+/var/www/mconf-web/current/public/uploads/
+/var/www/mconf-web/current/log/
 ```
