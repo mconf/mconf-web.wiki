@@ -64,9 +64,16 @@ The attributes currently available to be configured in this page are:
 * `Shibboleth field for name`: Shibboleth variable that will be used as the user's name (e.g. `Shib-inetOrgPerson-sn`).
 * `Shibboleth field for login`: Shibboleth variable that will be used as the user's login (e.g. `Shib-inetOrgPerson-id`)
 * `Help page`: Address of any web page that will be linked in the "Help" link at the footer. Can be an external web site and has to include the entire URL with the protocol (e.g. `http://mywebsite.com/mconf-web-help`).
-* `Use reCaptcha`: Mark this if you want to use reCaptcha in your website. Currently it is only used in the registration form. If checked, you have to also set a public and a private reCaptcha key, that can be generated at http://www.google.com/recaptcha/whyrecaptcha (Click in "Sign up Now!").
-* `reCaptcha's Public Key`: The public key for reCaptcha.
-* `reCaptcha's Private Key`: The private key for reCaptcha.
+* `LDAP: Enable authentication:` Mark if you want to allow login via LDAP in your website.
+* `LDAP: Server IP or domain:` Insert the IP or domain of the LDAP server (e.g. '192.111.22.33' or 'ldapserver.any.com')
+* `LDAP: Server port:` Insert the port which will be used to connect to the LDAP server (for LDAPS connection use 636)
+* `LDAP: Full DN for the user:` Insert the full DN (Distinguished Name) of the user to be used to connect to the LDAP server
+* `LDAP: User password:` Insert the password for the user that is going to access the LDAP server
+* `LDAP: Full DN for UsersTreebase:` This specifies the LDAP branch (DN) where the users that need to authenticate are located
+* `LDAP: Field to obtain the username:` Specifies which attribute returned by LDAP will be used to obtain the username of a user (e.g.: 'uid')
+* `LDAP: Field to obtain the user's email:` Specifies which attribute returned by LDAP will be used to obtain the email of a user (e.g.: 'mail')
+* `LDAP: Field to obtain the user's full name:` Specifies which attribute returned by LDAP will be used to obtain the full name of a user (e.g.: 'cn')
+* `Require admins to approve new registrations`: When checked, users will be able to register new accounts, but they will only be allowed to access the site once an administrator approves his account. Otherwise the users can freely access the website after registration. Be aware that if there are pending approvals and you uncheck this flag, these users will not be automatically approved!
 
 
 ### Web conference configurations
