@@ -6,7 +6,7 @@ Planned for: ?
 
 Planned features:
 
-This release is a completely new version of Mconf-Web, still using the same base and concepts of the 0.x versions, but with countless changes, improvements and optimizations in the code and also in the site's design, usability and consistency. Also, the application is in general more configurable, better structured and more optimized than before. As major features, it includes:
+This release is a completely new version of Mconf-Web, still using the same base and concepts of the 0.x versions, but with countless changes, improvements and optimizations in the code and also in the site's design, usability and consistency. Also, the application is in general more configurable, better structured and more optimized than before. It also includes some new features, that are specified below. As major features, it includes:
 
 * Updated Rails from 3.0 to 3.2
   * One of the major changes in this version is the [asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html). Now the javascript and stylesheet files are better organized in the application and written in the languages [coffeescript](http://coffeescript.org/) (instead of plain javascript) and [sass](http://sass-lang.com/) (instead of plain css).
@@ -23,7 +23,8 @@ Other changes (not all, only the most remarkable after the ones in the list abov
 * [#906] The feature to create the recent acvitiy was completely reimplemented. In the previous versions this was done by [station](https://github.com/mconf/station), but now is done mostly by a library called [PublicActivity](https://github.com/pokonski/public_activity).
 * [#333, #877, and others] New pages for the list of spaces, now with more information and pagination.
 * [#866, and others] Better buttons and messages in the interface to start, join and finish web conferences.
-* [#986] Users don't have to set the "record" flag, a title and description before creating a conference anymore. The flag is now set automatically and the title and description can be edited after the recording is made available.
+* [#986] Users don't have to set the "record" flag, a title and description before creating a conference anymore. The flag is now set automatically and the title and description can be edited after the recording is made available. It was designed to work with versions of Mconf-Live/BigBlueButton that have the record button inside the session. This feature is optional: if disabled, the user will be prompted to set the record flag before opening a new session.
+* [#953] Added option to require administrators to accept new accounts. With this option enabled, users can register new accounts but have to wait until an administrator accepts their accounts to be able to log in. It is optional and disabled by default.
 
 See also:
 
