@@ -83,7 +83,7 @@ Install git if you don't have it and clone Mconf-Web:
 
 ```bash
 $ sudo mkdir -p /var/www/mconf-web/current
-$ sudo chown mconf:mconf /var/www/mconf-web/current
+$ sudo chown mconf:www-data /var/www/mconf-web/current # www-data is for Apache
 $ git clone git://github.com/mconf/mconf-web.git /var/www/mconf-web/current
 ```
 
