@@ -63,6 +63,9 @@ Install ruby and create a gemset for Mconf-web:
 
 ```bash
 $ rvm install 1.9.2-p290
+# if you get a "checksum error", run this command again with:
+#   rvm reinstall 1.9.2-p290 --verify-downloads 1
+
 $ rvm gemset create mconf
 $ rvm use --default 1.9.2-p290@mconf
 ```
