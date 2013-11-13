@@ -1,12 +1,51 @@
 (full list of issues [here](http://dev.mconf.org/redmine/projects/mconf-web/issues?utf8=%E2%9C%93&set_filter=1&f%5B%5D=&c%5B%5D=tracker&c%5B%5D=status&c%5B%5D=priority&c%5B%5D=fixed_version&c%5B%5D=subject&c%5B%5D=assigned_to&c%5B%5D=updated_on&c%5B%5D=done_ratio&c%5B%5D=tags&group_by=))
 
-## Current Development: Release 0.9
+## Current Development: Release 2.0
 
 Planned for: ?
 
 Planned features:
 
-* _Not defined yet_
+This release is a completely new version of Mconf-Web, still using the same base and concepts of the 0.x versions, but with countless changes, improvements and optimizations in the code and also in the site's design, usability and consistency. Also, the application is in general more configurable, better structured and more optimized than before. As major features, it includes:
+
+* Updated Rails from 3.0 to 3.2
+  * One of the major changes in this version is the [asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html). Now the javascript and stylesheet files are better organized in the application and written in the languages [coffeescript](http://coffeescript.org/) (instead of plain javascript) and [sass](http://sass-lang.com/) (instead of plain css).
+* Recommended way to install ruby is now with [rbenv](https://github.com/sstephenson/rbenv).
+* The library [station](https://github.com/mconf/station) was replaced by several other libraries that are better, are actively maintained and have bigger communities behind them, such as [devise](https://github.com/plataformatec/devise) and [cancan](https://github.com/ryanb/cancan).
+* A new design, that is cleaner and should also be easier to be modified to apply custom visual identities to the website. Uses [Twitter's Bootstrap 2](http://getbootstrap.com/2.3.2/) and [Font Awesome](http://fontawesome.io/).
+
+Other changes (not all, only the most remarkable after the ones in the list above):
+
+* [#370] God, used for monitoring, replaced by [Monit](http://mmonit.com/monit/).
+* [#246] Integration with LDAP for user authentication
+* [#412] Upload and crop of logos (user avatars, logos in spaces) was completely reimplemented. Includes the removal of the default logos available in the past version, as a way to simplify the feature (for both users and developers) and make the website cleaner (spaces will use a default logo unless one is uploaded, so there won't be random images that give no information of what the space really is).
+* [#457] The feature to control invitations to spaces and requests to join spaces was completely reimplemented. In the previous versions this was done by [station](https://github.com/mconf/station), but now is done internally by Mconf-Web with another method that's a lot simpler.
+* [#906] The feature to create the recent acvitiy was completely reimplemented. In the previous versions this was done by [station](https://github.com/mconf/station), but now is done mostly by a library called [PublicActivity](https://github.com/pokonski/public_activity).
+* [#333, #877, and others] New pages for the list of spaces, now with more information and pagination.
+* [#866, and others] Better buttons and messages in the interface to start, join and finish web conferences.
+* [#986] Users don't have to set the "record" flag, a title and description before creating a conference anymore. The flag is now set automatically and the title and description can be edited after the recording is made available.
+
+See also:
+
+* [Issues for this release](http://dev.mconf.org/redmine/versions/1).
+
+
+## Current Development: Release 0.8.1
+
+Planned for: ?
+
+Planned features:
+
+* [#908] Users had no permission to update their list of recordings
+* [#972] Login via shibboleth failed when a user's name had accents
+* [#918] The button "send" when cropping a logo was not clickable
+* [#973] Fix wrong name for some users when logging in via shibboleth
+* [#984] Fix wrong translations in the subject of some emails
+* [#1020] Inviting a user to a webconference via private message wasn't sending the message added by the user
+
+See also:
+
+* [Issues for this release](http://dev.mconf.org/redmine/versions/33).
 
 
 ## Stable Versions
