@@ -37,6 +37,10 @@ $ sudo service apache2 stop
 
 Execute the steps below in the order they appear in this guide.
 
+### Install new packages
+
+Install all packages needed by the new version of Mconf-Web [[following this section of the installation manual|Mconf-Web-Deployment-Manual-v2#1-system-packages]].
+
 ### Replace RVM by rbenv
 
 Mconf-Web now recommends the use of [rbenv](https://github.com/sstephenson/rbenv) instead of RVM to install ruby.
@@ -51,9 +55,7 @@ The command above might show a few warnings that some files could not be removed
 
 **Restart your terminal!**
 
-Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown [in this page](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual-v2#2-ruby).
-
-<font color=red>TODO: Set specific versions for bundler **and** rubygems</font>
+Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown [in this section of the installation manual](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual-v2#2-ruby).
 
 ### Update the code to the new version
 
@@ -150,7 +152,18 @@ We recommend [[you backup your database first|Mconf-Web-Deployment-Manual-v2#bac
 $ RAILS_ENV=production bundle exec rake db:migrate
 ```
 
-### Update Apache's configurations
+### Update Passenger and Apache's configurations
+
+First remove the old version of Passenger:
+
+```bash
+# if you removed RVM you don't need this next command, all gems have already been removed
+$ gem uninstall passenger
+```
+
+Then install Passenger and its module for Apache again, following [[this section of the installation guide|Mconf-Web-Deployment-Install-Passenger-v2#passenger-with-apache]].
+
+With the new version of Passenger installed, you just have to check Apache's configuration files.
 
 Edit the file `/etc/apache2/sites-available/mconf-web` and, if you enabled HTTPS, the file `/etc/apache2/sites-available/mconf-web-ssl`. The references to the old application path should be updated to `/var/www/mconf-web/current`.
 
@@ -200,7 +213,7 @@ Remove God (**be carefull, it will remove all files associated with God!**):
 
 ```bash
 # if you removed RVM you don't need this next command, all gems have already been removed
-$ gem uninstall god -v 0.12.1
+$ gem uninstall god
 
 $ sudo rm -r /etc/god/
 $ sudo update-rc.d -f god remove
@@ -209,10 +222,10 @@ $ sudo rm /etc/init.d/god
 
 [[Install and configure Monit|Mconf-Web-Deployment-Install-Monit]].
 
-### Capistrano
 
-* Update mconf/mconf-web-caphub
-* mconf-web:production setup:migrate_v2
+## Restart and test it
+
+Either restart your server or restart the application using [[this guide|Mconf-Web-Deployment-Manual-v2#restart]] and test it!
 
 
 ## ToDo list
@@ -222,13 +235,6 @@ Notes on the migration to version 2:
 * All logos will be moved to a new folder, but the old folder will still be there at `/public/logos/`.
 * Add `public/uploads` to the repository by default.
 * Attachments are still under `attachments/`, but should be at some other place, maybe `public/uploads/attachments`.
-* Update passenger:
-  * `gem install passenger -v '4.0.19'`
-  * _TODO_: Update it in the gemfile or remove it from there
-* New dependencies for BigbluebuttonRails (have to consider what has to be updated in Mconf-Web):
-  * strong_parameters
-  * resque and redis
-    * Have to run resque workers in development and production
-    * Update https://github.com/mconf/mconf-web-caphub scripts
+* Update https://github.com/mconf/mconf-web-caphub scripts for resque/redis
 * Update all old wiki pages to use "-v1" at the end. Recheck all links. Add a header notice saying they are instructions for versions `0.x`.
 * Update all new wiki pages to be the default pages. Remove header notices, wip warnings. Recheck all links to remove "-v2". Review all links that point to "branch-v2" to point to (latest?, master?)
