@@ -55,6 +55,16 @@ Once RVM is properly removed, proceed to the standard installation of rbenv, rub
 
 <font color=red>TODO: Set specific versions for bundler **and** rubygems</font>
 
+### Update the code to the new version
+
+**Warning:** The commands below will remove any local changes you might have done in your application files. If you did change anything, backup your changes first!
+
+```bash
+$ cd /var/www/mconf-web/current
+$ git fetch --all
+$ git reset --hard origin/branch-v2
+```
+
 ### Move the application to `/var/www/mconf-web/`
 
 Previously Mconf-Web was by default installed at `~/mconf-web/current/`. Now this path changed to `/var/www/mconf-web/current/`. We still assume you are deploying using a user named `mconf`.
@@ -92,13 +102,97 @@ $ sudo chmod -R g+w /var/www/mconf-web/current/public/logos
 $ sudo chmod -R g+w /var/www/mconf-web/current/public/uploads
 ```
 
-Update the configurations of Apache. Edit the file `/etc/apache2/sites-available/mconf-web` and, if you enabled HTTPS, the file `/etc/apache2/sites-available/mconf-web-ssl`. The references to the old application path should be updated to `/var/www/mconf-web/current`
+There are still several configurations that have to be updated to point to this new application path. This will be done in the following sections.
 
-<font color=red>TODO: For whenever need to have all gems and new version of the application already installed</font>
+### Update all dependencies
 
-<font color=red>TODO: For logrotate have to update the example files in the repository. Then remove the old ones and install again.</font>
+First remove a git submodule that is now installed as a gem:
 
-<font color=red>TODO: Edit permissions on the folders that should be editable</font>
+```bash
+$ cd /var/www/mconf-web/current
+$ rm -fr .git/modules/vendor/
+$ rm -fr vendor/plugins/station/
+```
+
+Remove the following lines from the file `.git/config`:
+
+```
+[submodule "vendor/plugins/station"]
+    url = git://github.com/mconf/station.git
+```
+
+Then update the gems. First open at the following file to check if it has an entry pointing to the old application path:
+
+```bash
+.bundle/config
+```
+
+If it does, change it to the new path `/var/www/mconf-web/current`.
+
+Then install the gems:
+
+```bash
+$ bundle install --without=development test
+```
+
+### Update your configuration files
+
+The format of the `config/setup_conf.yml` file has changed. Open your file and the [new example file](https://github.com/mconf/mconf-web/blob/branch-v2/config/setup_conf.yml.example) and compare them. Change the structure of your file to be like the new example file.
+
+You can find more information about it [[in this page|Mconf-Web-Configuration-Files-v2#configuring-the-application-setup_confyml]].
+
+
+### Update the database
+
+We recommend [[you backup your database first|Mconf-Web-Deployment-Manual-v2#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
+
+```bash
+$ RAILS_ENV=production bundle exec rake db:migrate
+```
+
+### Update Apache's configurations
+
+Edit the file `/etc/apache2/sites-available/mconf-web` and, if you enabled HTTPS, the file `/etc/apache2/sites-available/mconf-web-ssl`. The references to the old application path should be updated to `/var/www/mconf-web/current`.
+
+Also verify if your configuration files are similar to the examples we have for Mconf-Web:
+
+* If using Mconf-Web on port 80, without SSL: [this file](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2.example)
+* If using Mconf-Web on port 443, with SSL: [this file for port 80](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2_ssl_80.example), [this file for port 443](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2_ssl_443.example)
+* If using Mconf-Web with Shibboleth: [this file](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2_shibboleth.example)
+
+### Update Logrotate
+
+Remove the old configuration file:
+
+```bash
+$ sudo rm /etc/logrotate.d/mconf-web
+```
+
+Install it again [[following the updated guide|Mconf-Web-Deployment-Install-Logrotate-v2]].
+
+### Update Whenever (crontab)
+
+Whenever will update your crontab. First look at your current crontab with:
+
+```bash
+$ crontab -l
+```
+
+Then update it:
+
+```bash
+$ cd /var/www/mconf-web/current
+$ RAILS_ENV=production bundle exec whenever --update-crontab
+```
+
+Check the results. You might have duplicated entries for Mconf-Web, some for the old version and some for the new version. If it happens, you can simply edit your crontab to remove the old enties.
+
+```bash
+$ crontab -l
+
+# to edit the crontab, if necessary:
+$ crontab -e
+```
 
 ### Replace God by Monit
 
@@ -125,11 +219,9 @@ $ sudo rm /etc/init.d/god
 
 Notes on the migration to version 2:
 
-* The format of `setup_conf.yml` changed, it has to be adjusted locally or the migration will fail.
 * All logos will be moved to a new folder, but the old folder will still be there at `/public/logos/`.
 * Add `public/uploads` to the repository by default.
 * Attachments are still under `attachments/`, but should be at some other place, maybe `public/uploads/attachments`.
-* Permissions in the shared folders
 * Update passenger:
   * `gem install passenger -v '4.0.19'`
   * _TODO_: Update it in the gemfile or remove it from there
@@ -138,4 +230,5 @@ Notes on the migration to version 2:
   * resque and redis
     * Have to run resque workers in development and production
     * Update https://github.com/mconf/mconf-web-caphub scripts
-* Remove vendor/plugins/station and download again
+* Update all old wiki pages to use "-v1" at the end. Recheck all links. Add a header notice saying they are instructions for versions `0.x`.
+* Update all new wiki pages to be the default pages. Remove header notices, wip warnings. Recheck all links to remove "-v2". Review all links that point to "branch-v2" to point to (latest?, master?)
