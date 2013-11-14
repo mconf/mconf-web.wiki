@@ -27,8 +27,8 @@ set daemon 60
 Then add the configuration files:
 
 ```bash
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/monit/delayed_job.monitrc -o /etc/monit/conf.d/delayed_job.monitrc
-sudo curl https://raw.github.com/mconf/mconf-web/latest/config/monit/resque_workers.monitrc -o /etc/monit/conf.d/resque_workers.monitrc
+sudo curl https://raw.github.com/mconf/mconf-web/branch-v2/config/monit/delayed_job.monitrc -o /etc/monit/conf.d/delayed_job.monitrc
+sudo curl https://raw.github.com/mconf/mconf-web/branch-v2/config/monit/resque_workers.monitrc -o /etc/monit/conf.d/resque_workers.monitrc
 ```
 
 Notice that these files contain the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!
