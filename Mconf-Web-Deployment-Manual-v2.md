@@ -70,7 +70,8 @@ $ rbenv version
 > 1.9.3-p194 (set by /home/mconf/.rbenv/version)
 
 # install bundler
-gem install bundler -v '1.3.5'
+$ gem install bundler -v '1.3.5'
+$ rbenv rehash
 ```
 
 <font color=red>TODO: maybe there are dependencies (apt packages) we have to install before ruby</font>
