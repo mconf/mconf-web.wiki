@@ -100,11 +100,9 @@ $ git checkout latest     # go to the branch that points to the latest version
 
 The versions available are the tags available. To see all versions, go to [this page](https://github.com/mconf/mconf-web/tags). You can also deploy the branch "latest", it will always point to the latest version available.
 
-With the repository you can now install the dependencies. All dependencies are either gems (and are listed in the Gemfile) or submodules. Run the commands below:
+With the repository you can now install the dependencies. Run the commands below:
 
 ```bash
-$ git submodule init
-$ git submodule update
 $ bundle install --without=development test
 ```
 
@@ -216,7 +214,6 @@ $ git pull origin latest
 Update the dependencies:
 
 ```bash
-$ git submodule update
 $ bundle install --without=development test
 ```
 
