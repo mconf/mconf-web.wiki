@@ -18,23 +18,22 @@ The application `passenger-install-apache2-module` is interactive and has the fo
 3. It will show you some lines that must be added the you Apache configuration file. Ignore this for now, the next step of this guide will show you how to configure it.
 4. In the last step it will give you an example of how to deploy an application. Ignore the example for now, the next step of this guide will show you the specific configurations for Mconf-web.
 
-See more about Passenger at [their website](https://www.phusionpassenger.com/) and [read this guide](http://www.modrails.com/documentation/Users%20guide%20Apache.html) to see more about how it can be used with Apache.
+Once Passenger has finished installing, enable its module in Apache with:
 
+```bash
+$ passenger-install-apache2-module --snippet | sudo tee /etc/apache2/conf.d/mconf-passenger
+```
+
+This will create a new configuration file with the Passenger module snippet, the same block Passenger showed you in the last item after the installation.
+
+See more about Passenger at [their website](https://www.phusionpassenger.com/) and [read this guide](http://www.modrails.com/documentation/Users%20guide%20Apache.html) to see more about how it can be used with Apache.
 
 ### Apache configurations
 
 By default Apache is installed at `/etc/apache2/` and it's configuration file will be at `/etc/apache2/apache2.conf`.
 You can add configuration files at `/etc/apache2/conf.d/` and sites at `/etc/apache2/sites-available/`.
 
-At first, enable the Passenger module in Apache with:
-
-```bash
-$ passenger-install-apache2-module --snippet | sudo tee /etc/apache2/conf.d/mconf-passenger
-```
-
-This will create a new configuration file with the Passenger module snippet, the same block Passenger showed you in the last item during installtion.
-
-Next, we enable the rewrite module in Apache and remove any default site that might exist:
+At first we enable the rewrite module in Apache and remove any default site that might exist:
 
 ```bash
 $ sudo a2enmod rewrite
