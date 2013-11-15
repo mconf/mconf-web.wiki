@@ -50,10 +50,11 @@ describe "#admin", :admin => true do
 end
 ```
 
-To run all tests tagged with `admin`, use:
+To filter the tests that are executed using tags:
 
 ```bash
-$ bundle exec rspec -t admin spec/
+$ bundle exec rspec spec/ --tag @admin      # run all tests with the tag 'admin'
+$ bundle exec rspec spec/ --tag ~@abilities # run all except the ones with the tag 'abilities'
 ```
 
 ## Speeding up tests with Spork
