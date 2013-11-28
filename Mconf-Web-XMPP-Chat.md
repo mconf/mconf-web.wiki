@@ -133,6 +133,23 @@ domain_suffix="@my-server.com"
 auth_url="http://my-server.com/xmpp/me"
 ```
 
+## Log and configuration files
+
+The log files can be found at:
+
+```bash
+/var/log/ejabberd/ejabberd.log     # ejabberd default log
+/var/log/ejabberd/extauth.log      # authentication log
+/var/log/ejabberd/extauth_err.log  # authentication errors
+```
+
+The configuration clients can be found at:
+
+```bash
+/etc/ejabberd/ejabberd.cfg         # ejabberd's configuration file
+/var/lib/ejabberd/JabberAuth.py    # external authentication script
+```
+
 
 ## Enabling chat history
 
