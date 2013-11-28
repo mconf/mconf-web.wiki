@@ -150,6 +150,8 @@ The configuration clients can be found at:
 /var/lib/ejabberd/JabberAuth.py    # external authentication script
 ```
 
+<font color=red>TODO: The server with the MySQL database should have it configured to allow external connections. Add instructions on how to do it and how to test if external connections are allowed (everything's already in the "Development" section below.).</font>
+
 
 ## Enabling chat history
 
