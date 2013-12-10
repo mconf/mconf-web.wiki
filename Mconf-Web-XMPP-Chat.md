@@ -236,6 +236,12 @@ language        = /usr/share/mysql/English
 # skip-external-locking
 ```
 
+Restart MySQL after changing its configurations
+
+```bash
+sudo service mysql restart
+```
+
 The db user should be able to access the database even from another host:
 
 ```sql
