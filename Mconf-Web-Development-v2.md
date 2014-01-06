@@ -16,7 +16,7 @@ $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxm
                        libreadline-dev libsqlite3-dev libssl-dev
     ```
 
-* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). See [their README file](https://github.com/sstephenson/rbenv/blob/master/README.md) for instructions on how to install it. Install also the [ruby-build plugin](https://github.com/sstephenson/ruby-build). Once rbenv and ruby-build are installed, install the target ruby, ruby `1.9.3-p194`. At last, install `bundler` using `gem bundle install`.
+* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). See [their README file](https://github.com/sstephenson/rbenv/blob/master/README.md) for instructions on how to install it. Install also the [ruby-build plugin](https://github.com/sstephenson/ruby-build). Once rbenv and ruby-build are installed, install the target ruby and the gem `bundler`.
 
     See below the commands you can run to do all those things. But first please look at the instructions pointed above and learn what those tools are used for.
 
@@ -42,7 +42,8 @@ $ rbenv version
 > 1.9.3-p194 (set by /home/mconf/.rbenv/version)
 
 # install bundler
-gem install bundler -v '1.3.5'
+$ gem install bundler -v '1.3.5'
+$ rbenv rehash
     ```
 
 * Clone mconf-web:
@@ -61,13 +62,19 @@ $ bundle install
   * `config/database.yml`: configures the database. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about it.
   * `config/setup_conf.yml` contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about it.
 
-* Setup the database. It will drop and recreate your **development** database and create the seeding data you need to run the application.
+* Setup the database. It will drop and recreate your **development** database and create the seeding data you need to run the application. But first you might have to create a database user `mconf`:
+
+    ```sql
+# change the passwords in the commands below!
+CREATE USER "mconf"@"localhost" IDENTIFIED BY "password";
+GRANT ALL PRIVILEGES ON mconf_development.* TO "mconf"@"localhost" IDENTIFIED BY "password";
+GRANT ALL PRIVILEGES ON mconf_test.* TO "mconf"@"localhost" IDENTIFIED BY "password";
+FLUSH PRIVILEGES;
+    ```
 
     ```bash
 $ bundle exec rake db:setup
     ```
-
-    This command might fail in some cases during `db:seed`. If so, just try again and it should work.
 
 * Run the command below to start the server:
 
