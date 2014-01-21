@@ -126,9 +126,9 @@ See below what you have to edit in `setup_conf.yml` and `database.yml`:
 To learn more about the other options in these files, see [[this page|Mconf-Web-Configuration-Files]].
 
 
-#### 4.1. Database user
+#### 4.1. Database and user
 
-This section explains how to create a database user named `mconf` and give him access to the databases used by Mconf-Web.
+This section explains how to create a database for Mconf-Web with a user named `mconf` and give him access to it.
 
 First open MySQL's console (you will have to enter the password for the `root` user):
 
@@ -137,6 +137,12 @@ $ mysql -u root -p
 ```
 
 (If you're having trouble with the root password in MySQL, see [this FAQ entry](https://github.com/mconf/wiki/wiki/FAQ#wrong-username-andor-password-for-mysql).)
+
+To create the database run:
+
+```sql
+CREATE DATABASE mconf_production;
+```
 
 Then create the user (**change all occurrences of `password` below by the actual password**):
 
