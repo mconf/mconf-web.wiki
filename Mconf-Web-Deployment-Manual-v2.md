@@ -163,6 +163,8 @@ $ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
 $ RAILS_ENV=production bundle exec rake secret
 ```
 
+<font color=red>TODO: precompile assets</font>
+
 ### 6. Web server
 
 The web server we use to host Mconf-Web is Apache. We also use [Passenger](http://www.modrails.com/) to server the application together with Apache. So you'll have to install Passenger and use it in the configurations of Apache. See the guide below how to do it:
