@@ -2,6 +2,12 @@ These instructions are targeted for the new version of Mconf-Web currently in th
 
 _<font color=red>Note: this is a currently draft</font>_
 
+# Basics
+
+LDAP is treated as a module in Mconf-Web. It can be easily disabled and enabled by an administrator. If enabled LDAP will **always** be used as the first authentication mechanism. If the login fails via LDAP, it falls back to the local authentication, so it is transparent to the user. If the user is signed in via LDAP, he can see a message telling him of that in his account page.
+
+Internally, Mconf-Web automatically creates a user account for the user in his first connection via LDAP. This account has a random password that should not be used to log in using the local authentication (even though it could be used).
+
 # Server configuration
 
 If you do not want to connect to LDAP using LDAPS (secure connection) you can skip this section and move to the "Website configuration" section.
@@ -17,9 +23,9 @@ For now this is all that is necessary to be done to successfully connect to a LD
 
 # Website configuration
 
-To be able to use LDAP authentication you must set some variables that are going to define the correct usage of the LDAP server and its data. To set these variables you have to go to the management page ([read more about it here](Mconf-Web-Configuring-the-Website)). The variables are:
+To be able to use authentication via LDAP you must set some variables that are going to define the correct usage of the LDAP server and its data. To set these variables, go to the management page ([read more about it here](Mconf-Web-Configuring-the-Website)). The variables are:
 
-* `LDAP: Enable authentication`: Check it to enable authentication via LDAP.
+* `LDAP: Enable authentication`: Check it to enable authentication via LDAP. If checked, LDAP will **always** be used as the first authentication mechanism. If the login fails via LDAP, it falls back to the local authentication.
 * `LDAP: Server IP or domain`: Insert the IP or domain of the LDAP server (e.g. '192.111.22.33' or 'ldapserver.any.com').
 * `LDAP: Server port`: Insert the port which will be used to connect to the LDAP server (for LDAPS connection use 636).
 * `LDAP: Full DN for the user`: Insert the full DN (Distinguished Name) of the user to be used to connect to the LDAP server.
@@ -29,10 +35,6 @@ To be able to use LDAP authentication you must set some variables that are going
 * `LDAP: Field to obtain the user's email`: Specifies which attribute returned by LDAP will be used to obtain the email of a user (e.g.: 'mail').
 * `LDAP: Field to obtain the user's full name`: Specifies which attribute returned by LDAP will be used to obtain the full name of a user (e.g.: 'cn').
 
-Once all options are set, the users will have an option to log in via LDAP, as seen in the image below:
-
-![Checkbox option to login via LDAP](https://github.com/mconf/mconf-web/wiki/images/login-ldap-option.png "Checkbox option to login via LDAP")
-
-The user will only be authenticated via LDAP if this checkbox is checked! Otherwise the application *will not* try to authenticate via LDAP.
+Once all options are set, the authentication via LDAP will be enabled. Every time a user tries to log in, the application will first try to authenticate him against the LDAP server. If it fails for some reason, it falls back to the local authentication.
 
 If you have problems, check your log for messages starting with `LDAP:`. They are added by the authentication class, that can be found [here](https://github.com/mconf/mconf-web/blob/master/lib/devise/strategies/ldap_authenticatable.rb).
