@@ -16,9 +16,10 @@ $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxm
                        libreadline-dev libsqlite3-dev libssl-dev
     ```
 
-* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). See [their README file](https://github.com/sstephenson/rbenv/blob/master/README.md) for instructions on how to install it. Install also the [ruby-build plugin](https://github.com/sstephenson/ruby-build). Once rbenv and ruby-build are installed, install the target ruby and the gem `bundler`.
+* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). You can see below the commands to install everything you need, but first please look at the links pointed below to learn what those tools are used for and how they work:
 
-    See below the commands you can run to do all those things. But first please look at the instructions pointed above and learn what those tools are used for.
+    * rbenv's [README file](https://github.com/sstephenson/rbenv#readme) describes what it is and has instructions on how to install it
+    * [ruby-build](https://github.com/sstephenson/ruby-build) is a plugin for rbenv used to install rubies. 
 
     (Note that if you have RVM installed, **you should remove it first!**)
 
@@ -54,11 +55,7 @@ $ git clone git://github.com/mconf/mconf-web.git
 $ bundle install
     ```
 
-* Configuration files. You need to create and edit the files below. They don't exist yet in your repository, but they all have example files in the same directory that can be copied and used. The files are:
-  * `config/database.yml`: configures the database. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about it.
-  * `config/setup_conf.yml` contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about it.
-
-* Setup the database. It will drop and recreate your **development** database and create the seeding data you need to run the application. But first you might have to create a database user `mconf`:
+* Setup your MySQL user and password:
 
     ```sql
 # change the passwords in the commands below!
@@ -67,6 +64,12 @@ GRANT ALL PRIVILEGES ON mconf_development.* TO "mconf"@"localhost" IDENTIFIED BY
 GRANT ALL PRIVILEGES ON mconf_test.* TO "mconf"@"localhost" IDENTIFIED BY "password";
 FLUSH PRIVILEGES;
     ```
+
+* Configuration files. You need to create and edit the files below. They don't exist yet in your repository, but they all have example files in the same directory that can be copied and used. The files are:
+  * `config/database.yml`: Configures the database. Use the user `mconf` and the password you configured on MySQL in the step below. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about it.
+  * `config/setup_conf.yml`: Contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about it.
+
+* Setup the database. It will drop and recreate your **development** database and create the seeding data you need to run the application.
 
     ```bash
 $ bundle exec rake db:setup
