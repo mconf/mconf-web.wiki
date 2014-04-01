@@ -1,7 +1,7 @@
 _<font color=red>Note: this is a currently draft</font>_
 
 These instructions are targeted for the new version of Mconf-Web currently in the branch [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2).
-It uses **Rails 3.2** and **Ruby 1.9.3-p194**.
+It uses **Rails 3.2** and **Ruby 1.9.3-p484**.
 
 ## Setting up the development environment
 
@@ -32,12 +32,12 @@ $ source ~/.bashrc
 # install ruby build
 $ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 # install ruby
-$ rbenv install 1.9.3-p194
+$ rbenv install 1.9.3-p484
 $ rbenv rehash
 # set this version of ruby as the default (optional) and check it is correct
-$ rbenv global 1.9.3-p194
+$ rbenv global 1.9.3-p484
 $ rbenv version
-> 1.9.3-p194 (set by /home/mconf/.rbenv/version)
+> 1.9.3-p484 (set by /home/mconf/.rbenv/version)
 # install bundler
 $ gem install bundler -v '1.3.5'
 $ rbenv rehash
