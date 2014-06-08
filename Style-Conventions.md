@@ -172,9 +172,30 @@ To make a link be opened in a modal window all you need is to set the class `ope
 
 You can also see the option `data-modal-width` that forces a different width on the modal. See the comments on `mconf.Modal` for more information.
 
-This class can opened remote links (like the example above), content already on the page or even receive content via javascript. See [`mconf.Crop`](https://github.com/mconf/mconf-web/blob/branch-v2/app/assets/javascripts/app/application/crop.js.coffee) for an example of how it is called from javascript.
+This class can open remote links (like the example above), content already on the page or even receive content via javascript. See [`mconf.Crop`](https://github.com/mconf/mconf-web/blob/branch-v2/app/assets/javascripts/app/application/crop.js.coffee) for an example of how it is called from javascript.
 
 If you need anything that is not provided by `mconf.Modal`, don't do it on your view/js only, do it on `mconf.Modal` so it can be used again later if needed!
+
+
+### Conventions for views that open as modals
+
+If a view will open in a modal window, it should always be a **partial**. If you want a modal to create a new post, for example, create a view called `posts/_new_post` and add the following to your controller:
+
+```ruby
+def new
+  respond_to do |format|
+    format.html {
+      if request.xhr?
+        render :partial => "new_post"
+      else
+        render :new
+      end
+    }
+  end
+end
+```
+
+The view `posts/new` should render `posts/_new_post` properly adapted to a page that is not a modal. This second view is optional, but it's a nice idea to always have it so the view is properly rendered either inside or outside a modal.
 
 
 ### Cropping images
