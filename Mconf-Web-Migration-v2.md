@@ -235,6 +235,7 @@ Notes on the migration to version 2:
 * All logos will be moved to a new folder, but the old folder will still be there at `/public/logos/`.
 * Add `public/uploads` to the repository by default.
 * Attachments are still under `attachments/`, but should be at some other place, maybe `public/uploads/attachments`.
+  * They are still in `/attachments`, but in a new format, and there's a migration to migrate from the old files to the new ones. It will make the database consistent, but will not remove obsolete attachments from the disk. The migration has a lot of output to indicate attachments that are being removed. Search for the string "attachment being removed from the database (but not from the disk!)" when migrating the database if you want to know the files that can be removed.
 * Update https://github.com/mconf/mconf-web-caphub scripts for resque/redis
 * Update all old wiki pages to use "-v1" at the end. Recheck all links. Add a header notice saying they are instructions for versions `0.x`.
 * Update all new wiki pages to be the default pages. Remove header notices, wip warnings. Recheck all links to remove "-v2". Review all links that point to "branch-v2" to point to (latest?, master?)
