@@ -13,7 +13,7 @@ It uses **Rails 3.2** and **Ruby 1.9.3-p484**.
 $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxml2-dev \
                        libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick \
                        libmysqlclient-dev mysql-server zlib1g-dev build-essential \
-                       libreadline-dev libsqlite3-dev libssl-dev
+                       libreadline-dev libsqlite3-dev libssl-dev redis-server
     ```
 
 * Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). You can see below the commands to install everything you need, but first please look at the links pointed below to learn what those tools are used for and how they work:
