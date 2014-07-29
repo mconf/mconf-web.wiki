@@ -39,8 +39,6 @@ This is a minor update over 0.8 that was developed in parallel with 2.0.
 
 Released: July 28th, 2014.
 
-Planned features:
-
 * [#908] Users had no permission to update their list of recordings
 * [#972] Login via shibboleth failed when a user's name had accents
 * [#918] The button "send" when cropping a logo was not clickable
