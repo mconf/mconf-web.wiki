@@ -33,9 +33,11 @@ See also:
 * [Issues for this release](http://dev.mconf.org/redmine/versions/1).
 
 
-## Current Development: Release 0.8.1
+## Release 0.8.1
 
-Planned for: ?
+This is a minor update over 0.8 that was developed in parallel with 2.0.
+
+Released: July 28th, 2014.
 
 Planned features:
 
@@ -44,7 +46,9 @@ Planned features:
 * [#918] The button "send" when cropping a logo was not clickable
 * [#973] Fix wrong name for some users when logging in via shibboleth
 * [#984] Fix wrong translations in the subject of some emails
-* [#1020] Inviting a user to a webconference via private message wasn't sending the message added by the user
+* [#1020] Inviting a user to a web conference via private message wasn't sending the message added by the user
+* Removed the option to invite people to spaces using just an email, now only registered users can be invited.
+* [#1246] Updated the URL to download the mobile client and removed the QR code that doesn't work in the new mobile client.
 
 See also:
 
