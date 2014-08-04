@@ -29,7 +29,7 @@ You will be prompted to type a password for MySQL's root user in case you don't 
 
 ### 2. Ruby
 
-Mconf-web uses Ruby **1.9.3** (p194). To install Ruby, we suggest the use of [rbenv](https://github.com/sstephenson/rbenv).
+Mconf-web uses Ruby **2.1.2**. To install Ruby, we suggest the use of [rbenv](https://github.com/sstephenson/rbenv).
 
 But you have other options:
 
@@ -61,16 +61,16 @@ $ source ~/.bashrc
 $ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 
 # install ruby
-$ rbenv install 1.9.3-p194
+$ rbenv install 2.1.2
 $ rbenv rehash
 
 # set this version of ruby as the default (optional) and check it is correct
-$ rbenv global 1.9.3-p194
+$ rbenv global 2.1.2
 $ rbenv version
-> 1.9.3-p194 (set by /home/mconf/.rbenv/version)
+> 2.1.2 (set by /home/mconf/.rbenv/version)
 
 # install bundler
-$ gem install bundler -v '1.3.5'
+$ gem install bundler -v '1.6.5'
 $ rbenv rehash
 ```
 
@@ -95,7 +95,7 @@ $ cd /var/www/mconf-web/current
 $ git checkout latest     # go to the branch that points to the latest version
 
 # You can also pick a specific version if you want to. For example:
-# git checkout v0.7     # go to version 0.7
+# git checkout v0.8
 ```
 
 The versions available are the tags available. To see all versions, go to [this page](https://github.com/mconf/mconf-web/tags). You can also deploy the branch "latest", it will always point to the latest version available.
@@ -209,7 +209,7 @@ At first, update your repository and get the version you want:
 ```bash
 $ cd /var/www/mconf-web/current
 $ git pull
-$ git checkout v0.7  # go to version 0.7
+$ git checkout v0.8  # go to version 0.8
 ```
 
 You can use the branch `latest` that will always point to the latest version:
@@ -242,6 +242,8 @@ There are also other files that might need to be updated, such as the configurat
 Restart the web server as described in the previous section.
 
 
+**TODO:** compile assets
+
 ### Backup
 
 The most important backup you need is your database. If you're using MySQL, you can use the following commands to backup (and restore) the database used by Mconf-Web:
@@ -257,7 +259,7 @@ $ mysql -u root -p mconf_production < mconf_production-2011-06-21.sql
 There are also files that are not stored in the database, such as user avatars and attachments. And you also might want to backup your log files. So make sure you back up the files in the following folders:
 
 ```bash
-/var/www/mconf-web/current/attachments/
+/var/www/mconf-web/current/private/attachments/
 /var/www/mconf-web/current/public/uploads/
 /var/www/mconf-web/current/log/
 ```
