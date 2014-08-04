@@ -39,11 +39,11 @@ Execute the steps below in the order they appear in this guide.
 
 ### Install new packages
 
-Install all packages needed by the new version of Mconf-Web [[following this section of the installation manual|Mconf-Web-Deployment-Manual-v2#1-system-packages]].
+Install all packages needed by the new version of Mconf-Web following the section "[[1. System Packages|Mconf-Web-Deployment-Manual-v2#1-system-packages]]" of the installation manual.
 
 ### Replace RVM by rbenv
 
-Mconf-Web now recommends the use of [rbenv](https://github.com/sstephenson/rbenv) instead of RVM to install ruby.
+Mconf-Web now recommends the use of [rbenv](https://github.com/sstephenson/rbenv) instead of RVM to install and use ruby.
 
 At first, remove RVM and everything related to it:
 
@@ -53,9 +53,15 @@ rvm implode
 
 The command above might show a few warnings that some files could not be removed. If it does, **remove these files yourself**.
 
-**Restart your terminal!**
+If you need more help to remove RVM, there is plenty of information in the Internet. Here are some examples of pages that can help you:
 
-Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown [in this section of the installation manual](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual-v2#2-ruby).
+* https://coderwall.com/p/kzlweq
+* http://stackoverflow.com/questions/3558656/how-can-i-remove-rvm-ruby-version-manager-from-my-system
+* http://stackoverflow.com/questions/3950260/howto-uninstall-rvm
+
+After removing RVM, **restart your terminal!**
+
+Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown in the section "[2. Ruby](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual-v2#2-ruby)" of the installation manual.
 
 ### Update the code to the new version
 
@@ -232,7 +238,7 @@ Either restart your server or restart the application using [[this guide|Mconf-W
 
 Notes on the migration to version 2:
 
-* Install ruby 2.x.x.
+* Compile assets
 * All logos will be moved to a new folder, but the old folder will still be there at `/public/logos/`.
 * Add `public/uploads` to the repository by default.
 * Attachments were moved from `attachments/` to `/private/uploads/attachments/`. There's a migration to migrate from the old files to the new ones that will make the database consistent, but will not remove obsolete attachments from the disk. The migration has a lot of output messages to indicate attachments that are being removed. Search for the string "attachment being removed from the database (but not from the disk!)" when migrating the database if you want to know the files that can be removed.
