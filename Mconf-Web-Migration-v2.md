@@ -2,7 +2,9 @@ _<font color=red>Note: this is a currently draft</font>_
 
 ## Notes
 
-This guide shows how to migrate from Mconf-Web 0.8 to Mconf-Web 2.0. **A lot** was modified in the application and in the server setup and configurations, so read the instructions carefully and be aware that it might take some time to finish all the steps necessary.
+This guide shows how to migrate from Mconf-Web 0.8.1 to Mconf-Web 2.0. **A lot** was modified in the application and in the server setup and configurations, so read the instructions carefully and be aware that it might take some time to finish all the steps necessary.
+
+If you run into any issue during the migration, first take a look at the "migration notes" at the end of this page, you might find the help you need there.
 
 ## Preparation
 
@@ -152,10 +154,22 @@ You can find more information about it [[in this page|Mconf-Web-Configuration-Fi
 
 ### Update the database
 
-We recommend [[you backup your database first|Mconf-Web-Deployment-Manual-v2#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
+This is a very important and delicate step in the migration. We recommend [[you backup your database first|Mconf-Web-Deployment-Manual-v2#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
+
+We will also store the output of this migration into `db-migration.txt`, so you can look at it later on if needed. The command will also output what is happening in your console, so keep an eye open to possible errors in the migration.
 
 ```bash
-$ RAILS_ENV=production bundle exec rake db:migrate
+$ RAILS_ENV=production bundle exec rake db:migrate | tee db-migration.txt
+```
+
+This migration was tested with different databases with a lot of data in them. But it is always possible that your database will have something unexpected that can break the migration or generate inconsistent data. So keep the `db-migration.txt` for as long as you can, so you can look at it later if needed.
+
+### Compile the assets
+
+This will compile all assets (javascripts and stylesheets) that are used by the clients. It usually takes a few minutes to complete.
+
+```bash
+RAILS_ENV=production bundle exec rake assets:precompile
 ```
 
 ### Update Passenger and Apache's configurations
@@ -229,19 +243,32 @@ $ sudo rm /etc/init.d/god
 [[Install and configure Monit|Mconf-Web-Deployment-Install-Monit]].
 
 
+## Final cleanup
+
+When you migrated the database, logos, avatars and attachments were moved to new directories, but the old ones were left where they were. You can now remove them or move them somewhere else:
+
+```bash
+$ rm -r /var/www/mconf-web/current/attachments
+$ rm -r /var/www/mconf-web/current/public/logos
+```
+
 ## Restart and test it
 
 Either restart your server or restart the application using [[this guide|Mconf-Web-Deployment-Manual-v2#restart]] and test it!
 
 
-## ToDo list
+## Migration notes
 
-Notes on the migration to version 2:
+More information that might help you with the migration:
 
-* Compile assets
-* All logos will be moved to a new folder, but the old folder will still be there at `/public/logos/`.
-* Add `public/uploads` to the repository by default.
+* All logos will be moved to a new folder: `public/uploads/`, but the old folder will still be there at `/public/logos/`.
 * Attachments were moved from `attachments/` to `/private/uploads/attachments/`. There's a migration to migrate from the old files to the new ones that will make the database consistent, but will not remove obsolete attachments from the disk. The migration has a lot of output messages to indicate attachments that are being removed. Search for the string "attachment being removed from the database (but not from the disk!)" when migrating the database if you want to know the files that can be removed.
+* To find possible errors when migrating the logos, search for the string: `error saving the target:`. You shouldn't worry about the warnings `WARN: Migration found a logo without a proper owner, logo will be lost` they are normal (the same logos were stored in several files, one for each resolution; most of them are ignored in the migration, generating this warning).
+* The database migration might take some long minutes to finish, depending on how big is your database. The slowest steps are usually the ones called `GenerateNewLogos`, `RemoveMetadataFromRooms`
+
+# ToDo
+
+* Add `public/uploads` to the repository by default.
 * Update https://github.com/mconf/mconf-web-caphub scripts for resque/redis
 * Update all old wiki pages to use "-v1" at the end. Recheck all links. Add a header notice saying they are instructions for versions `0.x`.
 * Update all new wiki pages to be the default pages. Remove header notices, wip warnings. Recheck all links to remove "-v2". Review all links that point to "branch-v2" to point to (latest?, master?)
