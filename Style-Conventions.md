@@ -159,7 +159,30 @@ def up
 end
 ```
 
+If you really, really need to use models, another options is to create fake dummy models inside the migration that include only what is needed of that model. In a migration that generates new logos for profiles, you could have a fake `Profile` model with something like:
 
+```ruby
+class Profile < ActiveRecord::Base
+  attr_accessor :crop_x, :crop_y, :crop_w, :crop_h
+  mount_uploader :logo_image, LogoImageUploader
+
+  after_create :crop_avatar
+  after_update :crop_avatar
+
+  def crop_avatar
+    logo_image.recreate_versions! if crop_x.present?
+  end
+end
+```
+
+Then you can set `logo_image` and save your profile model accordingly:
+
+```ruby
+def up
+   profile.logo_image = File.open("image.jpg")
+   profile.save
+end
+```
 
 ### Forms
 
