@@ -131,6 +131,33 @@ en:
       title: "Confirmation"
 ```
 
+### Migrations
+
+Do **not** use rails models and their methods in migrations! Avoid this whenever possible. Instead, use the method `execute` to execute raw SQL.
+
+Using rails models in migrations is a time bomb: it will work when the migration is developed, but will most likely fail some day in the future (when models are changed or rails is upgraded, for instance). Moreover, raw SQLs will make the migrations a lot faster, specially for big databases.
+
+Example for simple SQLs:
+
+```ruby
+def up
+  execute "DELETE FROM bigbluebutton_metadata WHERE owner_type='BigbluebuttonRoom' AND name='mconfweb-title';"
+  execute "DELETE FROM bigbluebutton_metadata WHERE owner_type='BigbluebuttonRoom' AND name='mconfweb-description';"
+end
+```
+
+Example for selects:
+
+```ruby
+def up
+  logos = ActiveRecord::Base.connection.execute("SELECT * FROM logos")
+  logos.each do |logo|
+    # logo will be an array, indexed according to how the columns are ordered in the db
+    id = logo[0]
+    name = logo[2]
+    ...
+end
+```
 
 
 
