@@ -189,6 +189,7 @@ end
 More info about it:
 
 * http://complicated-simplicity.com/2010/05/using-models-in-rails-migrations/
+* https://coderwall.com/p/zav1dg
 
 
 ### Forms
