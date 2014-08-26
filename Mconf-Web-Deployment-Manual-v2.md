@@ -62,13 +62,13 @@ $ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-bu
 $ rbenv install 2.1.2
 $ rbenv rehash
 
-# set this version of ruby as the default (optional) and check it is correct
+# set this version of ruby as the default and check it is correct
 $ rbenv global 2.1.2
 $ rbenv version
 > 2.1.2 (set by /home/mconf/.rbenv/version)
 
 # install bundler
-$ gem install bundler -v '1.6.5'
+$ gem install bundler -v '1.7.2'
 $ rbenv rehash
 ```
 
