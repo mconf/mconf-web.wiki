@@ -46,11 +46,9 @@ The commands below will show you how to install rbenv. In short, this is what yo
 * Install the target ruby
 * Install bundler
 
-(Note that if you have RVM installed, **you should remove it first!**)
+**Important: if you have RVM installed, you should remove it first!**
 
 ```bash
-# If you have RVM installed, remove it first!
-
 # Install rbenv
 $ git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
