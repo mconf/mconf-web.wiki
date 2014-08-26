@@ -18,7 +18,7 @@ $ sudo apt-get install logrotate
 The configuration file for logrotate can be copied from Mconf-Web's repository with:
 
 ```bash
-$ sudo curl https://raw.github.com/mconf/mconf-web/branch-v2/config/logrotate/mconf-web -o /etc/logrotate.d/mconf-web
+$ sudo wget https://raw.github.com/mconf/mconf-web/branch-v2/config/logrotate/mconf-web -O /etc/logrotate.d/mconf-web
 ```
 
 If you have Mconf-Web installed in a path other than `/var/www/mconf-web/current`, you will have to edit the  application path in the configuration file above.
