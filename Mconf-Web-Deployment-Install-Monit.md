@@ -24,14 +24,13 @@ Change the monitoring interval to 1 minute (it usually defaults to 2 minutes):
 set daemon 60
 ```
 
-Then add the configuration files:
+Then add the configuration file:
 
 ```bash
-sudo curl https://raw.github.com/mconf/mconf-web/branch-v2/config/monit/delayed_job.monitrc -o /etc/monit/conf.d/delayed_job.monitrc
-sudo curl https://raw.github.com/mconf/mconf-web/branch-v2/config/monit/resque_workers.monitrc -o /etc/monit/conf.d/resque_workers.monitrc
+sudo wget https://raw.github.com/mconf/mconf-web/branch-v2/config/monit/resque_workers.monitrc -O /etc/monit/conf.d/resque_workers.monitrc
 ```
 
-Notice that these files contain the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!
+Notice that this file contains the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!
 
 
 ## Managing Monit: start, stop, log files
@@ -48,14 +47,13 @@ Be aware that stopping Monit will *not* stop the processes it monitors. You have
 You can check if the processes being monitored are running with:
 
 ```bash
-$ ps aux | grep -e delayed_job -e resque
+$ ps aux | grep -e resque
 ```
 
 The response you get should include the processes in the example output below:
 
 ```
-mconf  13082  0.0 10.5 944220 106708 ?  Sl  Nov08  1:06 resque-1.25.1: Waiting for bigbluebutton_rails
-mconf  13291  0.0 11.3 952356 115136 ?  Sl  Nov08  1:46 delayed_job
+mconf  13082  0.0 10.5 944220 106708 ?  Sl  Nov08  1:06 resque-1.25.1: Waiting for all
 ```
 
 To start or stop the processes individually, use:
@@ -64,10 +62,6 @@ To start or stop the processes individually, use:
 # for resque workers: all of them
 $ sudo monit -g resque_workers start
 $ sudo monit -g resque_workers stop
-
-# for delayed job
-$ sudo monit start delayed_job
-$ sudo monit stop delayed_job
 
 # for all services
 $ sudo monit start all
