@@ -94,14 +94,18 @@ If you have any symbolic links inside the folder `mconf-web`, you will have to r
 $ cd /var/www/mconf-web
 $ rm current
 $ ln -s "/var/www/mconf-web/releases/`ls /var/www/mconf-web/releases/ | sort -n -r | head -1`" current
+
 $ cd current
 $ rm attachments log
-$ ln -s /var/www/mconf-web/shared/attachments attachments
 $ ln -s /var/www/mconf-web/shared/log log
-$ rm assets logos system
+$ ln -s /var/www/mconf-web/shared/attachments attachments
+
+$ cd public
+$ rm assets logos system uploads
 $ ln -s /var/www/mconf-web/shared/assets assets
-$ ln -s /var/www/mconf-web/shared/public/logos logos
 $ ln -s /var/www/mconf-web/shared/system system
+$ ln -s /var/www/mconf-web/shared/public/logos logos
+$ ln -s /var/www/mconf-web/shared/public/uploads uploads
 ```
 
 Make sure the folders that are used to upload content have permissions that allow it:
