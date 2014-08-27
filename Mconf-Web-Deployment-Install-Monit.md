@@ -81,8 +81,6 @@ set httpd port 2812 and
 Monit's log file is located at `/var/log/monit.log`. The log files for the processes it monitors are at:
 
 ```bash
-/var/www/mconf-web/current/log/delayed_job.log
-
-# there might be more than one file for resque, one for each queue Mconf-Web uses, hence the '*'
-/var/www/mconf-web/current/log/resque_worker_*.log
+/var/www/mconf-web/current/log/resque_workers_all.log
+/var/www/mconf-web/current/log/resque_scheduler.log
 ```
