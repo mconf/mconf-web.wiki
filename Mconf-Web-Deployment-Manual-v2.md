@@ -101,7 +101,7 @@ The versions available are the tags available. To see all versions, go to [this 
 With the repository you can now install the dependencies. Run the commands below:
 
 ```bash
-$ bundle install --without=development test
+$ bundle install --path vendor/bundle --without=development test
 ```
 
 <font color=red>TODO: bundle the entire application and dependencies in a single file and make it available in the [releases page](https://github.com/mconf/mconf-web/releases)?</font>
@@ -236,6 +236,12 @@ Migrate the database:
 $ RAILS_ENV=production bundle exec rake db:migrate
 ```
 
+Recompile the assets:
+
+```bash
+$ bundle exec rake RAILS_ENV=production RAILS_GROUPS=assets assets:precompile
+```
+
 Update the crontab:
 
 ```bash
@@ -246,8 +252,6 @@ There are also other files that might need to be updated, such as the configurat
 
 Restart the web server as described in the previous section.
 
-
-**TODO:** compile assets
 
 ### Backup
 
