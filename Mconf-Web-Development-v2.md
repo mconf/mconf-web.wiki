@@ -29,15 +29,14 @@ git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
 echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 source ~/.bashrc
-install ruby build
+# install ruby build
 git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
-install ruby
+# install ruby
 rbenv install 2.1.2
 rbenv rehash
-set this version of ruby as the default (optional) and check it is correct
+# set this version of ruby as the default (optional) and check it is correct
 rbenv global 2.1.2
-rbenv version
-# > 2.1.2 (set by /home/mconf/.rbenv/version)
+rbenv version # > 2.1.2 (set by /home/mconf/.rbenv/version)
 # install bundler
 gem install bundler -v '1.3.5'
 rbenv rehash
