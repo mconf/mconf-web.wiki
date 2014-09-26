@@ -1,7 +1,6 @@
 * [[Road Map and changelog|RoadMap]]
 * Latest stable version (0.8)
    * [[Deployment|Deployment-v0.8]]
-      * [[Deployment Guide|Deployment-Manual-v0.8]]
       * [[Configuration files|Configuration-Files-v0.8]]
       * [[Configuring the website|Configuring-the-Website-v0.8]]
       * [[Use SSL/HTTPS|SSL-v0.8]]
