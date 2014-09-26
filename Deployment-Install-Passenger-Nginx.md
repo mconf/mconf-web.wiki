@@ -1,6 +1,4 @@
-<font color=red>Note: Mconf-Web with Nginx is not being tested/maintained anymore. This page is here to help whoever needs to use Mconf-Web with Nginx, but the instructions might be outdated.</font>
-
-_This page is part of the Mconf-Web deployment described in [[this page|Deployment-Manual]]._
+&rarr; _Note: This is kept here for internal documentation only, but it is not recommended to be used and is probably outdated!_
 
 ## Passenger with Nginx
 
