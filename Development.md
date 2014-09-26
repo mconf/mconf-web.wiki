@@ -1,7 +1,7 @@
-_<font color=red>Note: this is a currently draft</font>_
+&rarr; _For the development version of Mconf-Web from the branch `master`._
 
-These instructions are targeted for the new version of Mconf-Web in the branch [`master`](https://github.com/mconf/mconf-web/tree/master).
-It uses **Rails 4** and **Ruby 2.1.2**.
+&rarr; _This version uses uses **Rails 4** and **Ruby 2.1.2**._
+
 
 ## Setting up the development environment
 
@@ -25,21 +25,21 @@ $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxm
 
     ```bash
 # Install rbenv
-git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
-echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
-echo 'eval "$(rbenv init -)"' >> ~/.bashrc
-source ~/.bashrc
+$ git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
+$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+$ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+$ source ~/.bashrc
 # install ruby build
-git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+$ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 # install ruby
-rbenv install 2.1.2
-rbenv rehash
+$ rbenv install 2.1.2
+$ rbenv rehash
 # set this version of ruby as the default (optional) and check it is correct
-rbenv global 2.1.2
-rbenv version # > 2.1.2 (set by /home/mconf/.rbenv/version)
+$ rbenv global 2.1.2
+$ rbenv version # > 2.1.2 (set by /home/mconf/.rbenv/version)
 # install bundler
-gem install bundler -v '1.3.5'
-rbenv rehash
+$ gem install bundler -v '1.3.5'
+$ rbenv rehash
     ```
 
 * Clone mconf-web:
