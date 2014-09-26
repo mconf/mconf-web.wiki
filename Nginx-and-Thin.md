@@ -1,4 +1,4 @@
-<font color=red>Note: This is kept here for internal documentation only, but it is not recommended to be used and is probably outdated!</font>
+&rarr; _Note: This is kept here for internal documentation only, but it is not recommended to be used and is probably outdated!_
 
 This is a draft with tips on how to serve Mconf-Web using [Thin](http://code.macournoyer.com/thin/) and Nginx. If you have a better solution of if you found any errors please contact us.
 
