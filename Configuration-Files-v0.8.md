@@ -6,8 +6,8 @@ The database is configured in the file `config/database.yml`. This is a standard
 
 You can also take a look at the examples in our repository:
 
-* [Default example](https://github.com/mconf/mconf-web/blob/master/config/database.yml.example): Uses MySQL for all environments;
-* [SQLite3 example](https://github.com/mconf/mconf-web/blob/master/config/database.yml.sqlite.example): Example on how to use SQLite3.
+* [Default example](https://github.com/mconf/mconf-web/blob/v0.8.1/config/database.yml.example): Uses MySQL for all environments;
+* [SQLite3 example](https://github.com/mconf/mconf-web/blob/v0.8.1/config/database.yml.sqlite.example): Example on how to use SQLite3.
 
 ## Configuring the application (setup_conf.yml)
 
