@@ -15,7 +15,7 @@ The recommended setup for this version of Mconf-Web is:
 4. [Apache](http://httpd.apache.org/) (but you can also use [Nginx](http://nginx.net/)).
 5. [MySQL](http://www.mysql.com/) database.
 
-The following guides will instruct you on how to setup this environment.
+This guide will instruct you on how to setup this environment.
 
 Mconf-Web can also be adapted to your needs. It is a Ruby on Rails application, so the deployment process is very similar to the deployment of any other Rails application. It should work on any operating system that has Ruby available (and most of them do). But be aware that changing any of these components will probably require modifications in the configuration files and scripts (and maybe even some code changes).
 
