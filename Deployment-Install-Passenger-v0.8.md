@@ -1,4 +1,4 @@
-_This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]]._
+&rarr; _For Mconf-Web version 0.8._
 
 ## Passenger with Apache
 
@@ -44,7 +44,7 @@ $ sudo rm /etc/apache2/sites-enabled/*
 Now you need to add a configuration file for Mconf-Web. You might just download our example and edit it:
 
 ```bash
-$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/webserver/apache2.example -o /etc/apache2/sites-available/mconf-web
+$ sudo curl https://raw.github.com/mconf/mconf-web/v0.8.1/config/webserver/apache2.example -o /etc/apache2/sites-available/mconf-web
 ```
 
 The file will be saved at `/etc/apache2/sites-available/mconf-web`. This is the content of this file:
@@ -82,14 +82,6 @@ At last, restart Apache and it should be ready to serve Mconf-Web:
 ```bash
 $ sudo service apache2 restart
 ```
-
-
-## Passenger with Nginx
-
-<font color=red>Note: Mconf-Web with Nginx is not being tested/maintained anymore.</font>
-
-The instructions are still available [[in this page|Deployment-Install-Passenger-Nginx]] to help whoever needs to use Mconf-Web with Nginx, but the instructions might be outdated.
-
 
 ## Updating Passenger
 
