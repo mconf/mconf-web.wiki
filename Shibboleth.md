@@ -23,8 +23,8 @@ This guide is strongly based on: http://wiki.rnp.br/pages/viewpage.action?pageId
 
 ### Prerequisites
 
-* You need a server with Mconf-Web up and running (obviously). See [[this guide|Mconf-Web-Deployment-Manual]].
-* Your Mconf-Web server needs to be using HTTPS (SSL) already. See [[this guide|Mconf-Web-SSL]].
+* You need a server with Mconf-Web up and running (obviously). See [[this guide|Deployment-Manual]].
+* Your Mconf-Web server needs to be using HTTPS (SSL) already. See [[this guide|SSL]].
 
 ### Installation
 
@@ -66,7 +66,7 @@ The last step is to create a metadata file with information about your server. T
 
 Having your server configured, you now have to enable and configure Shibboleth inside Mconf-Web.
 
-Go to the [[management area|Mconf-Web-Configuring-the-Website#management-area]] and you will see some parameters used to configure Shibboleth. They are:
+Go to the [[management area|Configuring-the-Website#management-area]] and you will see some parameters used to configure Shibboleth. They are:
 
 * Enable Shibboleth: If checked it will enable the login via Shibboleth and add information in the interface for the user to select it.
 * Shibboleth environment variables: When the identity provider returns the user's information to Mconf-Web, they will be stored in environment variables. You can define in this field the name of the variables that will be read and stored within the session. If left empty, all variables that start with `shib-` will be fetched.
@@ -76,6 +76,6 @@ Go to the [[management area|Mconf-Web-Configuring-the-Website#management-area]] 
 
 You can see in the picture below an example of how these fields can be configured:
 
-![Shibboleth configurations in the user interface](https://lh6.googleusercontent.com/-yY5ZML_4PiA/UOct-3UPQ8I/AAAAAAAAAy8/h6NI44wKzyQ/s554/Mconf-Web-Shibboleth-Configs.pn "Shibboleth configurations in the user interface")
+![Shibboleth configurations in the user interface](https://lh6.googleusercontent.com/-yY5ZML_4PiA/UOct-3UPQ8I/AAAAAAAAAy8/h6NI44wKzyQ/s554/Shibboleth-Configs.pn "Shibboleth configurations in the user interface")
 
 

@@ -9,7 +9,7 @@ You can also take a look at the examples in our repository:
 
 ## Configuring the application (setup_conf.yml)
 
-This file contains configurations that are used to populate the database the first time you setup your application. It is **optional**: if you don't configure it default values will be used and you will be able to edit them using [[Mconf-Web's management page|Mconf-Web-Configuring-the-Website]].
+This file contains configurations that are used to populate the database the first time you setup your application. It is **optional**: if you don't configure it default values will be used and you will be able to edit them using [[Mconf-Web's management page|Configuring-the-Website]].
 
 Remember to keep the file indented and formatted as it is. Its format and structure have semantic meaning, so you shouldn't change them.
 

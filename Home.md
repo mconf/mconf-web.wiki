@@ -36,16 +36,16 @@ The integration with Mconf-Live/BigBlueButton is based on two gems (that are als
 
 For developers:
 
-* [[Learn how to setup a development environment|Mconf-Web-Development]] (and then [[how to test the application|Mconf-Web-Testing]])
+* [[Learn how to setup a development environment|Development]] (and then [[how to test the application|Testing]])
 
 To install Mconf-Web:
 
-* [[Create a deployment server|Mconf-Web-Deployment]]
+* [[Create a deployment server|Deployment]]
 
 More:
 
-* [[RoadMap|Mconf-Web-RoadMap]]
-* [[Want to translate Mconf-Web to another language?|Mconf-Web-Localization]]
+* [[RoadMap|RoadMap]]
+* [[Want to translate Mconf-Web to another language?|Localization]]
 
 ## Global Plaza
 

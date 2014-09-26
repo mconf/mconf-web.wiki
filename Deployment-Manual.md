@@ -1,12 +1,12 @@
 _<font color=red>Note: this is a currently draft</font>_
 
-*This page is a continuation of [[this page|Mconf-Web-Deployment]].*
+*This page is a continuation of [[this page|Deployment]].*
 
 ## Overview
 
 This is a step-by-step guide showing every detail needed to install Mconf-Web. If you have experience deploying a Rails application this guide should look very familiar to you.
 
-Before starting, please read the recommended setup in [[this page|Mconf-Web-Deployment]].
+Before starting, please read the recommended setup in [[this page|Deployment]].
 
 ## Installing Mconf-Web
 
@@ -119,9 +119,9 @@ See below what you have to edit in `setup_conf.yml` and `database.yml`:
 
 * `database.yml` configures the database and **it must be configured now**. By default, MySQL will be used. You only need to set the variables `username` and `password` (for all environments) with the user that will be used to access MySQL and his password. We recommend a user other than `root` (usually `mconf`). See in the section 4.1. below how to create this user.
 
-* `setup_conf.yml` has general configurations for the web application and **it's optional right now**: if you don't edit it now you can later use Mconf-Web's management interface (see [[this page|Mconf-Web-Configuring-the-Website]]). Note: if you don't edit this file, by default the administrator account will use the email `admin@default.com`, login `admin` and password `admin`.
+* `setup_conf.yml` has general configurations for the web application and **it's optional right now**: if you don't edit it now you can later use Mconf-Web's management interface (see [[this page|Configuring-the-Website]]). Note: if you don't edit this file, by default the administrator account will use the email `admin@default.com`, login `admin` and password `admin`.
 
-To learn more about the other options in these files, see [[this page|Mconf-Web-Configuration-Files]].
+To learn more about the other options in these files, see [[this page|Configuration-Files]].
 
 
 #### 4.1. Database and user
@@ -174,7 +174,7 @@ $ bundle exec rake RAILS_ENV=production RAILS_GROUPS=assets assets:precompile
 
 The web server we use to host Mconf-Web is Apache. We also use [Passenger](http://www.modrails.com/) to server the application together with Apache. So you'll have to install Passenger and use it in the configurations of Apache. See the guide below how to do it:
 
-* [[Guide to install Passenger|Mconf-Web-Deployment-Install-Passenger]]
+* [[Guide to install Passenger|Deployment-Install-Passenger]]
 
 At this point you should already be able to access your application in your browser!
 
@@ -182,11 +182,11 @@ At this point you should already be able to access your application in your brow
 
 This contains the extra configurations you need to do on your server to properly run Mconf-Web.
 
-* Monit: a process monitoring tool, see: [[Guide to install Monit|Mconf-Web-Deployment-Install-Monit]]
-* Whenever: a gem used to set up the crontab with tasks for Mconf-Web, see: [[Guide to use Whenever|Mconf-Web-Deployment-Guide-Whenever]]
-* Logrotate: a tool to reduce the size of logfiles, see: [[Guide to use Logrotate|Mconf-Web-Deployment-Install-Logrotate]]
+* Monit: a process monitoring tool, see: [[Guide to install Monit|Deployment-Install-Monit]]
+* Whenever: a gem used to set up the crontab with tasks for Mconf-Web, see: [[Guide to use Whenever|Deployment-Guide-Whenever]]
+* Logrotate: a tool to reduce the size of logfiles, see: [[Guide to use Logrotate|Deployment-Install-Logrotate]]
 
-At this point you finished installing Mconf-Web. The first thing you might want to do is [[access the application and configure it|Mconf-Web-Configuring-the-Website]].
+At this point you finished installing Mconf-Web. The first thing you might want to do is [[access the application and configure it|Configuring-the-Website]].
 
 
 ## Maintenance tasks
@@ -248,7 +248,7 @@ Update the crontab:
 $ RAILS_ENV=production bundle exec whenever --update-crontab
 ```
 
-There are also other files that might need to be updated, such as the configuration files for Monit, that will not be configured with the commands above. To check if you need to do any extra work, look at the update notes in the [[changelog page|Mconf-Web-RoadMap]].
+There are also other files that might need to be updated, such as the configuration files for Monit, that will not be configured with the commands above. To check if you need to do any extra work, look at the update notes in the [[changelog page|RoadMap]].
 
 Restart the web server as described in the previous section.
 

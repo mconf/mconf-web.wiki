@@ -10,7 +10,7 @@ Also, in this page we provide some tips on how to configure Mconf-Web to use the
 
 This is the default solution, and requires just a few configurations on both web servers. You'll need to change the port used by BigBlueButton, since Mconf-Web will use the port 80.
 
-You can install Mconf-Web following our [[deployment guide|Mconf-Web-Deployment]].
+You can install Mconf-Web following our [[deployment guide|Deployment]].
 
 Then disable any nginx website that might be answering in the port 80 and set BigBlueButton to answer in a different port:
 
@@ -32,10 +32,10 @@ There are two options we know of to solve this:
 
 * Use [Thin](http://code.macournoyer.com/thin/) instead of Passenger:
   * Thin doesn't need to compile Nginx to use it, so you can use Thin with the packaged version of Nginx.
-  * [[This page|Mconf-Web-With-Nginx-And-Thin]] has some tips on how to use Thin and Nginx.
+  * [[This page|With-Nginx-And-Thin]] has some tips on how to use Thin and Nginx.
 
 * Install the Passenger-enabled Nginx on top of the packaged Nginx. And then configure Nginx to run both Mconf-Web and BigBlueButton:
-  * Take a look at [[this page|Mconf-Web-Deployment-Install-Passenger#passenger-with-nginx]] to know how to install Nginx using Passenger.
+  * Take a look at [[this page|Deployment-Install-Passenger#passenger-with-nginx]] to know how to install Nginx using Passenger.
   * The packaged version of Nginx is installed at `/etc/nginx/`, so install the new version in this same place.
 
 

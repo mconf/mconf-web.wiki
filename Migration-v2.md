@@ -10,7 +10,7 @@ If you run into any issue during the migration, first take a look at the "migrat
 
 ### Backup!
 
-Backup everything you can before proceeding, it's the best way to prevent problems. If possible, clone your entire machine and keep it safe in case you need it. If not possible, you should backup at least your database and the application files. More about it [in this page](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual#backup).
+Backup everything you can before proceeding, it's the best way to prevent problems. If possible, clone your entire machine and keep it safe in case you need it. If not possible, you should backup at least your database and the application files. More about it [in this page](https://github.com/mconf/mconf-web/wiki/Deployment-Manual#backup).
 
 ### Update your system
 
@@ -41,7 +41,7 @@ Execute the steps below in the order they appear in this guide.
 
 ### Install new packages
 
-Install all packages needed by the new version of Mconf-Web following the section "[[1. System Packages|Mconf-Web-Deployment-Manual#1-system-packages]]" of the installation manual.
+Install all packages needed by the new version of Mconf-Web following the section "[[1. System Packages|Deployment-Manual#1-system-packages]]" of the installation manual.
 
 ### Replace RVM by rbenv
 
@@ -63,7 +63,7 @@ If you need more help to remove RVM, there is plenty of information in the Inter
 
 After removing RVM, **restart your terminal!**
 
-Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown in the section "[2. Ruby](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual#2-ruby)" of the installation manual.
+Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown in the section "[2. Ruby](https://github.com/mconf/mconf-web/wiki/Deployment-Manual#2-ruby)" of the installation manual.
 
 ### Update the code to the new version
 
@@ -88,7 +88,7 @@ $ sudo mv ~/mconf-web /var/www/
 $ sudo chown -R mconf:www-data /var/www/mconf-web
 ```
 
-If you have any symbolic links inside the folder `mconf-web`, you will have to recreate them. If you're deploying using Capistrano ([this guide](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-with-Capistrano)), for instance, you will have to update several links:
+If you have any symbolic links inside the folder `mconf-web`, you will have to recreate them. If you're deploying using Capistrano ([this guide](https://github.com/mconf/mconf-web/wiki/Deployment-with-Capistrano)), for instance, you will have to update several links:
 
 ```bash
 $ cd /var/www/mconf-web
@@ -153,12 +153,12 @@ $ bundle install --without=development test
 
 The format of the `config/setup_conf.yml` file has changed. Open your file and the [new example file](https://github.com/mconf/mconf-web/blob/master/config/setup_conf.yml.example) and compare them. Change the structure of your file to be like the new example file.
 
-You can find more information about it [[in this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]].
+You can find more information about it [[in this page|Configuration-Files#configuring-the-application-setup_confyml]].
 
 
 ### Update the database
 
-This is a very important and delicate step in the migration. We recommend [[you backup your database first|Mconf-Web-Deployment-Manual#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
+This is a very important and delicate step in the migration. We recommend [[you backup your database first|Deployment-Manual#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
 
 We will also store the output of this migration into `db-migration.txt`, so you can look at it later on if needed. The command will also output what is happening in your console, so keep an eye open to possible errors in the migration.
 
@@ -185,7 +185,7 @@ First remove the old version of Passenger:
 $ gem uninstall passenger
 ```
 
-Then install Passenger and its module for Apache again, following [[this section of the installation guide|Mconf-Web-Deployment-Install-Passenger#passenger-with-apache]].
+Then install Passenger and its module for Apache again, following [[this section of the installation guide|Deployment-Install-Passenger#passenger-with-apache]].
 
 With the new version of Passenger installed, you just have to check Apache's configuration files.
 
@@ -205,7 +205,7 @@ Remove the old configuration file:
 $ sudo rm /etc/logrotate.d/mconf-web
 ```
 
-Install it again [[following the updated guide|Mconf-Web-Deployment-Install-Logrotate]].
+Install it again [[following the updated guide|Deployment-Install-Logrotate]].
 
 ### Update Whenever (crontab)
 
@@ -244,7 +244,7 @@ $ sudo update-rc.d -f god remove
 $ sudo rm /etc/init.d/god
 ```
 
-[[Install and configure Monit|Mconf-Web-Deployment-Install-Monit]].
+[[Install and configure Monit|Deployment-Install-Monit]].
 
 
 ## Final cleanup
@@ -258,7 +258,7 @@ $ rm -r /var/www/mconf-web/current/public/logos
 
 ## Restart and test it
 
-Either restart your server or restart the application using [[this guide|Mconf-Web-Deployment-Manual#restart]] and test it!
+Either restart your server or restart the application using [[this guide|Deployment-Manual#restart]] and test it!
 
 
 ## Migration notes

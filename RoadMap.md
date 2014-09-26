@@ -79,7 +79,7 @@ Released: July 12th, 2013.
 * [#732] When a space is set as private/public the webconference room is set as well
 * [#734] [#735] `meetingID`s are now static and globally unique (won't be randomized anymore).
 * Fix `invites/invite_room` to return the user id not the profile id.
-* Remove scripts to deploy with capistrano. They can still be used, see https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-with-Capistrano
+* Remove scripts to deploy with capistrano. They can still be used, see https://github.com/mconf/mconf-web/wiki/Deployment-with-Capistrano
 * [#727] Replaced simple_captcha with reCaptcha in the registration form.
   * **Important:** Requires a reCaptcha key to be generated for you domain on http://www.google.com/recaptcha/whyrecaptcha (Click in "Sign up Now!") and configured in the management page of Mconf-Web, otherwise the registration form will have no captcha validation.
 * [#822] When a private space is created the webconference room is also created as private.
@@ -129,8 +129,8 @@ Update notes:
 
 * The instructions to install Mconf-Web were updated to:
   * Use Ubuntu 12.04. 
-  * Use a user different than `root` to access MySQL. We recommend a user named `mconf`, and the instructions to create this user are [[in the installation guide|Mconf-Web-Deployment-Manual]].
-  * Set up logrotate, see [[this page|Mconf-Web-Deployment-Install-Logrotate]].
+  * Use a user different than `root` to access MySQL. We recommend a user named `mconf`, and the instructions to create this user are [[in the installation guide|Deployment-Manual]].
+  * Set up logrotate, see [[this page|Deployment-Install-Logrotate]].
 
 See also:
 
@@ -152,12 +152,12 @@ Released: Feb 7th, 2012.
 Update notes:
 
 * Mconf-Web now uses `whenever` to generate/update the crontab.
-  * The guides were updated to include the command to generate your crontab. See more in [[this page|Mconf-Web-Deployment-Guide-Whenever]].
+  * The guides were updated to include the command to generate your crontab. See more in [[this page|Deployment-Guide-Whenever]].
   * Using `whenever` with RVM requires your to add the following line to your `~/.rvmrc` (if the file doesn't exist, create it):
     * `rvm_trust_rvmrcs_flag=1`
   * For more information check `whenever`'s [readme file](https://github.com/javan/whenever/blob/master/README.md).
 * The `delayed_job` configuration file for `God` was updated. New file [here](https://github.com/mconf/mconf-web/blob/v0.6/config/god/delayed_job.god). In a deployment server this file is at `/etc/god/conf.d/delayed_job.god`
-* `God` updated to version 0.12.1 and `Passenger` to version 3.0.11. To update see [[this page|Mconf-Web-Deployment-Install-Passenger]] and [[this page|Mconf-Web-Deployment-Install-God]].
+* `God` updated to version 0.12.1 and `Passenger` to version 3.0.11. To update see [[this page|Deployment-Install-Passenger]] and [[this page|Deployment-Install-God]].
 
 See also:
 
@@ -196,7 +196,7 @@ Released: Oct 7th, 2011.
 
 Update notes:
 
-* Due to the changes in (1) and (2), you'll need to do some additional configuration in your server to migrate to this version. You can see all the necessary steps in [[this wiki page|Mconf-Web-Deployment-Manual]] (search for RVM and god). If you have additional questions contact us in our mailing list.
+* Due to the changes in (1) and (2), you'll need to do some additional configuration in your server to migrate to this version. You can see all the necessary steps in [[this wiki page|Deployment-Manual]] (search for RVM and god). If you have additional questions contact us in our mailing list.
 
 See also:
 
@@ -258,7 +258,7 @@ Released: Jun 1st, 2011.
 * First integration of BBB in Mconf-Web using `bigbluebutton_rails`.
   * #206: Every space has a webconference room.
   * #207: Users can create webconferences from their home page.
-* First version in production and documentation on [[how to setup a production server|Mconf-Web-Deployment]]
+* First version in production and documentation on [[how to setup a production server|Deployment]]
 * Several other bugs and features implemented.
 
 See also:

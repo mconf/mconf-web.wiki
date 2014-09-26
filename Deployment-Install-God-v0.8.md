@@ -1,4 +1,4 @@
-_This page is part of the Mconf-Web deployment guide described in [[this page|Mconf-Web-Deployment-Manual]]._
+_This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]]._
 
 [God](http://god.rubyforge.org/) is a process monitoring framework that Mconf-Web uses to monitor other processes. It is installed as a system-wide application and configured as such. God should be always running, just like your web server will always be running.
 

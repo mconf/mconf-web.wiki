@@ -10,7 +10,7 @@ This guide will show you how to setup a production server using Capistrano to de
 
 You need a **development** environment with the Mconf-Web repository checked out and with the configuration files properly edited. This is important because **your local configuration files will be uploaded to the server and be used to configure the deployed application**.
 
-You can see how to do it [[in this page|Mconf-Web-Development]].
+You can see how to do it [[in this page|Development]].
 
 ## Setting up a production server (quick guide)
 
@@ -18,11 +18,11 @@ All the necessary steps to setup a production server are documented in our deplo
 
 The steps necessary are:
 
-1. Install system packages: [[guide|Mconf-Web-Deployment-Manual#1-system-packages]]
-2. Install ruby: [[guide|Mconf-Web-Deployment-Manual#2-ruby]]
+1. Install system packages: [[guide|Deployment-Manual#1-system-packages]]
+2. Install ruby: [[guide|Deployment-Manual#2-ruby]]
 3. Use Capistrano to deploy the application;
   * See below how to do it.
-4. Install a web server and some other system-wide applications: see [[this|Mconf-Web-Deployment-Manual#6-web-server]] and [[this|Mconf-Web-Deployment-Manual#7-system-wide-configurations]]. You might also have to configure the database, see [[this|Mconf-Web-Deployment-Manual#41-database-user]].
+4. Install a web server and some other system-wide applications: see [[this|Deployment-Manual#6-web-server]] and [[this|Deployment-Manual#7-system-wide-configurations]]. You might also have to configure the database, see [[this|Deployment-Manual#41-database-user]].
 
 As you can see above, steps 1, 2, and 4 are documented in the deployment guides and you have the links above. Step 3 is where you'll use Capistrano.
 
@@ -43,7 +43,7 @@ You can also setup ssh keys to avoid the need to enter a password every time you
 
 **In your development machine:**
 
-At first, configure the file `config/deploy/conf.yml`. See how to [[here|Mconf-Web-Deployment-with-Capistrano#configurations]].
+At first, configure the file `config/deploy/conf.yml`. See how to [[here|Deployment-with-Capistrano#configurations]].
 
 Now you can finally run a capistrano command that will setup the application in your production server:
 

@@ -2,7 +2,7 @@ Mconf-Web uses the [rspec framework](http://relishapp.com/rspec) for automated t
 
 ## Running the tests
 
-To run the tests, first you need to set up your [[development environment|Mconf-Web-Development]]. Then you can run the tests with:
+To run the tests, first you need to set up your [[development environment|Development]]. Then you can run the tests with:
 
 ```bash
 $ bundle exec rake

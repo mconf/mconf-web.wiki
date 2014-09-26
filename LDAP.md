@@ -21,7 +21,7 @@ For now this is all that is necessary to be done to successfully connect to a LD
 
 # Website configuration
 
-To be able to use authentication via LDAP you must set some variables that are going to define the correct usage of the LDAP server and its data. To set these variables, go to the management page ([read more about it here](Mconf-Web-Configuring-the-Website)). The variables are:
+To be able to use authentication via LDAP you must set some variables that are going to define the correct usage of the LDAP server and its data. To set these variables, go to the management page ([read more about it here](Configuring-the-Website)). The variables are:
 
 * `LDAP: Enable authentication`: Check it to enable authentication via LDAP. If checked, LDAP will **always** be used as the first authentication mechanism. If the login fails via LDAP, it falls back to the local authentication.
 * `LDAP: Server IP or domain`: Insert the IP or domain of the LDAP server (e.g. '192.111.22.33' or 'ldapserver.any.com').

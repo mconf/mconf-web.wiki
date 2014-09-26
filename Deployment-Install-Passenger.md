@@ -1,4 +1,4 @@
-_This page is part of the Mconf-Web deployment guide described in [[this page|Mconf-Web-Deployment-Manual]]._
+_This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]]._
 
 _<font color=red>Note: this is a currently draft</font>_
 
@@ -67,7 +67,7 @@ $ sudo service apache2 restart
 
 <font color=red>Note: Mconf-Web with Nginx is not being tested/maintained anymore.</font>
 
-The instructions are still available [[in this page|Mconf-Web-Deployment-Install-Passenger-Nginx]] to help whoever needs to use Mconf-Web with Nginx, but the instructions might be outdated.
+The instructions are still available [[in this page|Deployment-Install-Passenger-Nginx]] to help whoever needs to use Mconf-Web with Nginx, but the instructions might be outdated.
 
 
 ## Updating Passenger

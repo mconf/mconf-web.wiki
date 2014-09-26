@@ -1,10 +1,10 @@
 <font color=red>Note: Mconf-Web with Nginx is not being tested/maintained anymore. This page is here to help whoever needs to use Mconf-Web with Nginx, but the instructions might be outdated.</font>
 
-_This page is part of the Mconf-Web deployment described in [[this page|Mconf-Web-Deployment-Manual]]._
+_This page is part of the Mconf-Web deployment described in [[this page|Deployment-Manual]]._
 
 ## Passenger with Nginx
 
-_**Note:** If you're installing Mconf-Web in the same machine where you already have BigBlueButton, you should use Apache for Mconf-Web. If you decide to use Nginx, you'll have to configure it manually (see more about this issue [[in this page|Mconf-Web-Deploy-With-BBB]])._
+_**Note:** If you're installing Mconf-Web in the same machine where you already have BigBlueButton, you should use Apache for Mconf-Web. If you decide to use Nginx, you'll have to configure it manually (see more about this issue [[in this page|Deploy-With-BBB]])._
 
 To use Nginx with Passenger, first install Passenger (it's a ruby gem) and then it will help you download, compile and install Nginx. Run the following commands:
 

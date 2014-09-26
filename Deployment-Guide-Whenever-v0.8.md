@@ -1,4 +1,4 @@
-_This page is part of the Mconf-Web deployment guide described in [[this page|Mconf-Web-Deployment-Manual]]._
+_This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]]._
 
 [Whenever](https://github.com/javan/whenever) is a gem that helps you configure the crontab. The tasks are specified in the file [config/schedule.rb](https://github.com/mconf/mconf-web/blob/latest/config/schedule.rb) and then Whenever is used to generate the crontab.
 

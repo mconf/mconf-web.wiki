@@ -1,4 +1,4 @@
-_This page is part of the Mconf-Web deployment guide described in [[this page|Mconf-Web-Deployment-Manual]]._
+_This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]]._
 
 _<font color=red>Note: this is a currently draft</font>_
 
