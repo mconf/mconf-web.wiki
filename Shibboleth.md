@@ -1,3 +1,7 @@
+&rarr; _For the development version of Mconf-Web from the branch `master`._
+
+_**TODO**: Update the images to match the new interface._
+
 ## Introduction
 
 Shibboleth is a solution that allows federated "single sign-in". In brief, this is how it works:
@@ -5,7 +9,7 @@ Shibboleth is a solution that allows federated "single sign-in". In brief, this 
 * The service provider redirects the users to an identity provider, the user enters his credentials, the identity provider validates the credentials and redirects the user back to the service provider.
 * The service provider receives just a controlled set of information of the user, such as his name and email. The user will trust his credentials to the identity provider only, and not to the service providers.
 
-You can read more about it [here](http://shibboleth.net/) and [here](http://en.wikipedia.org/wiki/Shibboleth_(Internet2\)).
+You can read more about it [here](http://shibboleth.net/) and [here](http://en.wikipedia.org/wiki/Shibboleth_(Internet2)).
 
 ## How it works in Mconf-Web
 
