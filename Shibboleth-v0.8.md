@@ -1,3 +1,5 @@
+&rarr; _For Mconf-Web version 0.8_.
+
 ## Introduction
 
 Shibboleth is a solution that allows federated "single sign-in". In brief, this is how it works:
@@ -23,8 +25,8 @@ This guide is strongly based on: http://wiki.rnp.br/pages/viewpage.action?pageId
 
 ### Prerequisites
 
-* You need a server with Mconf-Web up and running (obviously). See [[this guide|Deployment-Manual]].
-* Your Mconf-Web server needs to be using HTTPS (SSL) already. See [[this guide|SSL]].
+* You need a server with Mconf-Web up and running (obviously). See [[this guide|Deployment-v0.8]].
+* Your Mconf-Web server needs to be using HTTPS (SSL) already. See [[this guide|SSL-v0.8]].
 
 ### Installation
 
@@ -42,7 +44,7 @@ $ sudo a2enmod shib2
 
 ### Configuration
 
-You need to configure your site in Apache to trigger the Shibboleth authentication when a user accesses the path `/secure`. To do that, add the contents of the file [`config/webserver/apache2_shibboleth.example`](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_shibboleth.example) to the bottom of your `/etc/apache2/sites-available/mconf-web-ssl`, just before the closing `</VirtualHost>` tag.
+You need to configure your site in Apache to trigger the Shibboleth authentication when a user accesses the path `/secure`. To do that, add the contents of the file [`config/webserver/apache2_shibboleth.example`](https://github.com/mconf/mconf-web/blob/v0.8.1/config/webserver/apache2_shibboleth.example) to the bottom of your `/etc/apache2/sites-available/mconf-web-ssl`, just before the closing `</VirtualHost>` tag.
 
 Then configure how the Shibboleth module will communicate with the identity provider. **This step will probably be different for other federations**, this is just and example of what has to be configured.
 
@@ -66,7 +68,7 @@ The last step is to create a metadata file with information about your server. T
 
 Having your server configured, you now have to enable and configure Shibboleth inside Mconf-Web.
 
-Go to the [[management area|Configuring-the-Website#management-area]] and you will see some parameters used to configure Shibboleth. They are:
+Go to the [[management area|Configuring-the-Website-v0.8#management-area]] and you will see some parameters used to configure Shibboleth. They are:
 
 * Enable Shibboleth: If checked it will enable the login via Shibboleth and add information in the interface for the user to select it.
 * Shibboleth environment variables: When the identity provider returns the user's information to Mconf-Web, they will be stored in environment variables. You can define in this field the name of the variables that will be read and stored within the session. If left empty, all variables that start with `shib-` will be fetched.
