@@ -1,6 +1,4 @@
-_This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]]._
-
-_<font color=red>Note: this is a currently draft</font>_
+&rarr; _For the development version of Mconf-Web from the branch `master`._
 
 [Monit](http://mmonit.com/monit/) is a tool for managing and monitoring processes in UNIX systems. It is installed as packages in your server and configured to monitor some processes needed by Mconf-Web. Monit will make sure all processes related to Mconf-Web are running, and it's your job to make sure that Monit is always running.
 
