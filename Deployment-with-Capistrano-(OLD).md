@@ -1,4 +1,4 @@
-**(OLD document, do not use it! Kept here for future reference)**
+&rarr; _Note: This is kept here for internal documentation only, but it is not recommended to be used and is probably outdated!_
 
 ## Overview
 
