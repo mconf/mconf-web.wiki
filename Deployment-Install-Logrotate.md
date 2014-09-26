@@ -1,8 +1,5 @@
 &rarr; _For the development version of Mconf-Web from the branch `master`._
 
-
-## Installing and configuring logrotate for Mconf-Web
-
 [Logrotate](http://linuxcommand.org/man_pages/logrotate8.html) is a utility that prevents logs from getting to big creating new files and compacting the old ones.
 
 You server should already have it installed, but if it doesn't, install it with:
