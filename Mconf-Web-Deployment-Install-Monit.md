@@ -27,7 +27,7 @@ set daemon 60
 Then add the configuration file:
 
 ```bash
-sudo wget https://raw.github.com/mconf/mconf-web/branch-v2/config/monit/resque_workers.monitrc -O /etc/monit/conf.d/resque_workers.monitrc
+sudo wget https://raw.github.com/mconf/mconf-web/master/config/monit/resque_workers.monitrc -O /etc/monit/conf.d/resque_workers.monitrc
 ```
 
 Notice that this file contains the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!

@@ -1,26 +1,45 @@
-_<font color=gray>If you're working on the new version of Mconf-Web, use the instructions on [this page](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Development-v2).</font>_
+_<font color=red>Note: this is a currently draft</font>_
 
-The latest stable version of Mconf-web uses **Rails 3** and **Ruby 1.9.2-p290**.
+These instructions are targeted for the new version of Mconf-Web in the branch [`master`](https://github.com/mconf/mconf-web/tree/master).
+It uses **Rails 4** and **Ruby 2.1.2**.
 
 ## Setting up the development environment
 
 ### Manual setup
 
-* First, you need to install some system packages used by Mconf-web (you can also see this list of packages [in this file](https://github.com/mconf/mconf-web/blob/master/config/packages.ubuntu) in our repository):
+* First, you need to install some system packages used by Mconf-Web:
 
     ```bash
 $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxml2-dev \
                        libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick \
                        libmysqlclient-dev mysql-server zlib1g-dev build-essential \
-                       libreadline-dev libsqlite3-dev libssl-dev
+                       libreadline-dev libsqlite3-dev libssl-dev redis-server
     ```
 
-* Then install Ruby. We recommend the use of [RVM](http://rvm.beginrescueend.com/). See [this page](http://beginrescueend.com/rvm/install/) to now how to install it (use the single-user installation). After RVM is installed, install Ruby and create a gemset for mconf with:
+* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). You can see below the commands to install everything you need, but first please look at the links pointed below to learn what those tools are used for and how they work:
+
+    * rbenv's [README file](https://github.com/sstephenson/rbenv#readme) describes what it is and has instructions on how to install it
+    * [ruby-build](https://github.com/sstephenson/ruby-build) is a plugin for rbenv used to install rubies. 
+
+    (Note that if you have RVM installed, **you should remove it first!**)
 
     ```bash
-$ rvm install 1.9.2-p290
-$ rvm gemset create mconf
-$ rvm use --default 1.9.2-p290@mconf
+# Install rbenv
+git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+source ~/.bashrc
+# install ruby build
+git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+# install ruby
+rbenv install 2.1.2
+rbenv rehash
+# set this version of ruby as the default (optional) and check it is correct
+rbenv global 2.1.2
+rbenv version # > 2.1.2 (set by /home/mconf/.rbenv/version)
+# install bundler
+gem install bundler -v '1.3.5'
+rbenv rehash
     ```
 
 * Clone mconf-web:
@@ -29,46 +48,58 @@ $ rvm use --default 1.9.2-p290@mconf
 $ git clone git://github.com/mconf/mconf-web.git
     ```
 
-* Install gems and git submodules with:
+* Install the dependencies:
 
     ```bash
-$ git submodule init
-$ git submodule update
 $ bundle install
     ```
 
-* Set up your system (it creates some configuration files and updates git submodules):
+* Setup your MySQL user and password:
 
-    ```bash
-$ bundle exec rake setup:basic
+    ```sql
+# change the passwords in the commands below!
+CREATE USER "mconf"@"localhost" IDENTIFIED BY "password";
+GRANT ALL PRIVILEGES ON mconf_development.* TO "mconf"@"localhost" IDENTIFIED BY "password";
+GRANT ALL PRIVILEGES ON mconf_test.* TO "mconf"@"localhost" IDENTIFIED BY "password";
+FLUSH PRIVILEGES;
     ```
 
-* Configuration files. The command above created some files that you need to configure to be able to run the application. They are already formatted with a standard structure, but some information is sensible and unique for each setup, so *you really need* to edit them. The files are:
-  * `config/database.yml`: configures the database. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about this file.
-  * `config/setup_conf.yml` contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about this file.
-  * `config/deploy/conf.yml` configurations for deployment with Capistrano.
+* Configuration files. You need to create and edit the files below. They don't exist yet in your repository, but they all have example files in the same directory that can be copied and used. The files are:
+  * `config/database.yml`: Configures the database. Use the user `mconf` and the password you configured on MySQL in the step below. See [[this page|Mconf-Web-Configuration-Files#configuring-the-database-databaseyml]] for more details about it.
+  * `config/setup_conf.yml`: Contains the basic configuration data that will be used during the database setup and when the application is initialized. See [[this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]] for more details about it.
 
-* Setup the database. It will drop and recreate your _development_ database, create basic data (<b>you need</b> this data to run the application) and populate the db with test data.
+* Setup the database. It will drop and recreate your **development** database and create the seeding data you need to run the application.
 
     ```bash
-$ bundle exec rake setup:db
+$ bundle exec rake db:setup
     ```
 
-* Run the command below to start the server and open your browser and go to `localhost:3000`.
+* Run the command below to start the server:
 
     ```bash
 $ bundle exec rails server
     ```
+
+* Open your browser and go to `localhost:3000` to access the application. Log in with the admin user you configured on you `setup_conf.yml`.
 
 ## Fake test data
 
 You can create fake data in your development database using the following rake task:
 
 ```bash
-$ bundle exec rake setup:populate
+$ bundle exec rake db:populate
 ```
 
-It will create users, spaces, posts and everything you need to have a populated web site and test your modifications.
+## Re-creating the database
+
+The easiest way to empty your database and start over again is running the tasks below:
+
+```bash
+$ bundle exec rake db:reset
+```
+
+If you get an error saying that your database is at the wrong version, just run `db:migrate` once and then try the commands above once again and they should work.
+
 
 ## Testing
 

@@ -219,7 +219,7 @@ Things to watch out for in the example:
 
 ### Modals
 
-We use [bootstrap modals](http://getbootstrap.com/2.3.2/javascript.html#modals) improved by the lib [bootstrap-modal](https://github.com/jschr/bootstrap-modal). Don't use them directly, always use the wrapper class [`mconf.Modal`](https://github.com/mconf/mconf-web/blob/branch-v2/app/assets/javascripts/app/application/modal.js.coffee).
+We use [bootstrap modals](http://getbootstrap.com/2.3.2/javascript.html#modals) improved by the lib [bootstrap-modal](https://github.com/jschr/bootstrap-modal). Don't use them directly, always use the wrapper class [`mconf.Modal`](https://github.com/mconf/mconf-web/blob/master/app/assets/javascripts/app/application/modal.js.coffee).
 
 To make a link be opened in a modal window all you need is to set the class `open-modal`. Example:
 
@@ -230,7 +230,7 @@ To make a link be opened in a modal window all you need is to set the class `ope
 
 You can also see the option `data-modal-width` that forces a different width on the modal. See the comments on `mconf.Modal` for more information.
 
-This class can open remote links (like the example above), content already on the page or even receive content via javascript. See [`mconf.Crop`](https://github.com/mconf/mconf-web/blob/branch-v2/app/assets/javascripts/app/application/crop.js.coffee) for an example of how it is called from javascript.
+This class can open remote links (like the example above), content already on the page or even receive content via javascript. See [`mconf.Crop`](https://github.com/mconf/mconf-web/blob/master/app/assets/javascripts/app/application/crop.js.coffee) for an example of how it is called from javascript.
 
 If you need anything that is not provided by `mconf.Modal`, don't do it on your view/js only, do it on `mconf.Modal` so it can be used again later if needed!
 
@@ -299,11 +299,11 @@ Use the class `webconf-join-link`, it will make the conference be opened in a pr
 
 ### Models
 
-Use the tests for the model Space as an example: https://github.com/mconf/mconf-web/blob/branch-v2/spec/models/space_spec.rb
+Use the tests for the model Space as an example: https://github.com/mconf/mconf-web/blob/master/spec/models/space_spec.rb
 
 ### Controllers
 
-Use the tests for the controller SpacesController as an example: https://github.com/mconf/mconf-web/blob/branch-v2/spec/controllers/spaces_controller_spec.rb
+Use the tests for the controller SpacesController as an example: https://github.com/mconf/mconf-web/blob/master/spec/controllers/spaces_controller_spec.rb
 
 ### Views / Integration tests
 
@@ -316,16 +316,12 @@ These are basic guidelines about the design, look 'n feel and the behavior of th
 
 ## Tooltips
 
-Helpful text should be placed in tooltips in the elements where they're attached or using icons (see the Icons section below). The function [`options_for_tooltip`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/application_helper.rb#L147) can be used to create them without worrying too much with the HTML syntax (see an example [here](https://github.com/mconf/mconf-web/blob/branch-v2/app/views/spaces/index.html.haml#L44)).
+Helpful text should be placed in tooltips in the elements where they're attached or using icons (see the Icons section below). The function [`options_for_tooltip`](https://github.com/mconf/mconf-web/blob/master/app/helpers/application_helper.rb#L147) can be used to create them without worrying too much with the HTML syntax (see an example [here](https://github.com/mconf/mconf-web/blob/master/app/views/spaces/index.html.haml#L44)).
 
 ## Icons
 
-Icons are created using functions inside [`app/helpers/icons_helper.rb`](https://github.com/mconf/mconf-web/blob/branch-v2/app/helpers/icons_helper.rb). There's icons for help, more info, comments, news, etc.
+Icons are created using functions inside [`app/helpers/icons_helper.rb`](https://github.com/mconf/mconf-web/blob/master/app/helpers/icons_helper.rb). There's icons for help, more info, comments, news, etc.
 
 You shouldn't never need to define a new icon directly in your view. Always define the icon in the helper and then use it in the view. Check the various methods that are already implemented before creating your own.
 
 All icons use images from [font-awesome](http://fortawesome.github.io/Font-Awesome/icons/) and [boostrap](http://getbootstrap.com/2.3.2/base-css.html#icons).
-
-
-
-

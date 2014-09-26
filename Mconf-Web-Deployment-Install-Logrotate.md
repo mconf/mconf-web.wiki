@@ -1,5 +1,8 @@
 *This page is part of the Mconf-Web deployment guide described in [[this page|Mconf-Web-Deployment-Manual]].*
 
+_<font color=red>Note: this is a currently draft</font>_
+
+
 ## Installing and configuring logrotate for Mconf-Web
 
 [Logrotate](http://linuxcommand.org/man_pages/logrotate8.html) is a utility that prevents logs from getting to big creating new files and compacting the old ones.
@@ -13,10 +16,10 @@ $ sudo apt-get install logrotate
 The configuration file for logrotate can be copied from Mconf-Web's repository with:
 
 ```bash
-$ sudo curl https://raw.github.com/mconf/mconf-web/latest/config/logrotate/mconf-web -o /etc/logrotate.d/mconf-web
+$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/logrotate/mconf-web -O /etc/logrotate.d/mconf-web
 ```
 
-If you have Mconf-Web installed in a path other than `/home/mconf/mconf-web/current`, you will have to edit the  application path in the configuration file above.
+If you have Mconf-Web installed in a path other than `/var/www/mconf-web/current`, you will have to edit the  application path in the configuration file above.
 
 Then set the permissions and activate logrotate:
 

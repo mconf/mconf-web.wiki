@@ -41,7 +41,7 @@ Execute the steps below in the order they appear in this guide.
 
 ### Install new packages
 
-Install all packages needed by the new version of Mconf-Web following the section "[[1. System Packages|Mconf-Web-Deployment-Manual-v2#1-system-packages]]" of the installation manual.
+Install all packages needed by the new version of Mconf-Web following the section "[[1. System Packages|Mconf-Web-Deployment-Manual#1-system-packages]]" of the installation manual.
 
 ### Replace RVM by rbenv
 
@@ -63,7 +63,7 @@ If you need more help to remove RVM, there is plenty of information in the Inter
 
 After removing RVM, **restart your terminal!**
 
-Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown in the section "[2. Ruby](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual-v2#2-ruby)" of the installation manual.
+Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown in the section "[2. Ruby](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Manual#2-ruby)" of the installation manual.
 
 ### Update the code to the new version
 
@@ -72,7 +72,7 @@ Once RVM is properly removed, proceed to the standard installation of rbenv, rub
 ```bash
 $ cd /var/www/mconf-web/current
 $ git fetch --all
-$ git reset --hard origin/branch-v2
+$ git reset --hard origin/master
 ```
 
 ### Move the application to `/var/www/mconf-web/`
@@ -151,14 +151,14 @@ $ bundle install --without=development test
 
 ### Update your configuration files
 
-The format of the `config/setup_conf.yml` file has changed. Open your file and the [new example file](https://github.com/mconf/mconf-web/blob/branch-v2/config/setup_conf.yml.example) and compare them. Change the structure of your file to be like the new example file.
+The format of the `config/setup_conf.yml` file has changed. Open your file and the [new example file](https://github.com/mconf/mconf-web/blob/master/config/setup_conf.yml.example) and compare them. Change the structure of your file to be like the new example file.
 
-You can find more information about it [[in this page|Mconf-Web-Configuration-Files-v2#configuring-the-application-setup_confyml]].
+You can find more information about it [[in this page|Mconf-Web-Configuration-Files#configuring-the-application-setup_confyml]].
 
 
 ### Update the database
 
-This is a very important and delicate step in the migration. We recommend [[you backup your database first|Mconf-Web-Deployment-Manual-v2#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
+This is a very important and delicate step in the migration. We recommend [[you backup your database first|Mconf-Web-Deployment-Manual#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
 
 We will also store the output of this migration into `db-migration.txt`, so you can look at it later on if needed. The command will also output what is happening in your console, so keep an eye open to possible errors in the migration.
 
@@ -185,7 +185,7 @@ First remove the old version of Passenger:
 $ gem uninstall passenger
 ```
 
-Then install Passenger and its module for Apache again, following [[this section of the installation guide|Mconf-Web-Deployment-Install-Passenger-v2#passenger-with-apache]].
+Then install Passenger and its module for Apache again, following [[this section of the installation guide|Mconf-Web-Deployment-Install-Passenger#passenger-with-apache]].
 
 With the new version of Passenger installed, you just have to check Apache's configuration files.
 
@@ -193,9 +193,9 @@ Edit the file `/etc/apache2/sites-available/mconf-web` and, if you enabled HTTPS
 
 Also verify if your configuration files are similar to the examples we have for Mconf-Web:
 
-* If using Mconf-Web on port 80, without SSL: [this file](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2.example)
-* If using Mconf-Web on port 443, with SSL: [this file for port 80](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2_ssl_80.example), [this file for port 443](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2_ssl_443.example)
-* If using Mconf-Web with Shibboleth: [this file](https://github.com/mconf/mconf-web/blob/branch-v2/config/webserver/apache2_shibboleth.example)
+* If using Mconf-Web on port 80, without SSL: [this file](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2.example)
+* If using Mconf-Web on port 443, with SSL: [this file for port 80](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_ssl_80.example), [this file for port 443](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_ssl_443.example)
+* If using Mconf-Web with Shibboleth: [this file](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_shibboleth.example)
 
 ### Update Logrotate
 
@@ -205,7 +205,7 @@ Remove the old configuration file:
 $ sudo rm /etc/logrotate.d/mconf-web
 ```
 
-Install it again [[following the updated guide|Mconf-Web-Deployment-Install-Logrotate-v2]].
+Install it again [[following the updated guide|Mconf-Web-Deployment-Install-Logrotate]].
 
 ### Update Whenever (crontab)
 
@@ -258,7 +258,7 @@ $ rm -r /var/www/mconf-web/current/public/logos
 
 ## Restart and test it
 
-Either restart your server or restart the application using [[this guide|Mconf-Web-Deployment-Manual-v2#restart]] and test it!
+Either restart your server or restart the application using [[this guide|Mconf-Web-Deployment-Manual#restart]] and test it!
 
 
 ## Migration notes
