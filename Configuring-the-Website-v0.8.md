@@ -1,3 +1,5 @@
+&rarr; _For Mconf-Web version 0.8_.
+
 Mconf-Web stores all its configurations in a database and provides a management interface in the website where the admin user can edit most of these configurations.
 
 All important site-wide configurations **should** be available in this management page. If they are not, feel free to require a change posting an issue in our [issue tracker](http://dev.mconf.org/redmine/projects/mconf-web/issues).
@@ -5,7 +7,7 @@ All important site-wide configurations **should** be available in this managemen
 There are basically 3 ways to configure the website:
 
 * Using the management area in the website: **this is what you should do**, see more about it below;
-* Pre-populate the database before creating it, using `setup_conf.yml` file: useful for development or to setup more than one website (see [[this page|Configuration-Files]]);
+* Pre-populate the database before creating it, using `setup_conf.yml` file: useful for development or to setup more than one website (see [[this page|Configuration-Files-v0.8]]);
 * Hacking the source code and directly editing the database: you'll only need to do it if you need to change something that is not yet configurable using the management page. You'll also need knowledge in Rails if you need this.
 
 It is also important to point out that the majority of the things you might change in the configurations of Mconf-Web will require a restart in the application. We will explain how to restart it in the following of this page.
@@ -82,6 +84,6 @@ You will see a page where you can edit the information about the user and, in th
 
 ## Restarting the server
 
-See [[this page|http://code.google.com/p/mconf/wiki/Deployment-Manual#restart]].
+See [[this page|Deployment-v0.8#restart]].
 
 Note: When the application is restarted the first access will take a while to complete, since all the Rails environment must be loaded. Also, other processes (currently only `delayed_job`) required by Mconf-Web will be restarted and it might take the same amount of time for them to be started again.
