@@ -235,3 +235,42 @@ There are also files that are not stored in the database, such as user avatars a
 /var/www/mconf-web/current/public/uploads/
 /var/www/mconf-web/current/log/
 ```
+
+
+### Update
+
+At first, update your repository and get the version you want:
+
+```bash
+$ cd /var/www/mconf-web/current
+$ git pull
+$ git checkout master
+```
+
+Update the dependencies:
+
+```bash
+$ bundle install --without=development test
+```
+
+Migrate the database:
+
+```bash
+$ RAILS_ENV=production bundle exec rake db:migrate
+```
+
+Recompile the assets:
+
+```bash
+$ bundle exec rake RAILS_ENV=production RAILS_GROUPS=assets assets:precompile
+```
+
+Update the crontab:
+
+```bash
+$ RAILS_ENV=production bundle exec whenever --update-crontab
+```
+
+There are also other files that might need to be updated, such as the configuration files for Monit, that will not be configured with the commands above. To check if you need to do any extra work, look at the update notes in the [[changelog page|Mconf-Web-RoadMap]].
+
+Restart the web server as described previously.
