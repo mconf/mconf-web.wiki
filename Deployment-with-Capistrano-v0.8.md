@@ -1,4 +1,4 @@
-*This page is a continuation of [[this page|Deployment]].*
+&rarr; _For Mconf-Web version 0.8._
 
 ## Overview
 
