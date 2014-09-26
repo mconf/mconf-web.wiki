@@ -1,3 +1,5 @@
+&rarr; _For Mconf-Web version 0.8_.
+
 ## Configuring the database (database.yml)
 
 The database is configured in the file `config/database.yml`. This is a standard configuration file used by Rails applications, so you can find plenty of resources about it on the Internet (for example, [this page](http://guides.rubyonrails.org/getting_started.html#configuring-a-database)).
