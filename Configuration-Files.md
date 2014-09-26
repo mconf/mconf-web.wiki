@@ -1,6 +1,6 @@
-_<font color=red>Note: this is a currently draft</font>_
+&rarr; _For the development version of Mconf-Web from the branch `master`._
 
-## Configuring the database (`database.yml`)
+## Configuring the database (database.yml)
 
 The database is configured in the file `config/database.yml`. This is a standard configuration file used by Rails applications, so you can find plenty of resources about it on the Internet (for example, [this page](http://guides.rubyonrails.org/getting_started.html#configuring-a-database)).
 
@@ -9,7 +9,7 @@ You can also take a look at the examples in our repository:
 * [Default example](https://github.com/mconf/mconf-web/blob/master/config/database.yml.example): Uses MySQL for all environments (recommended);
 * [SQLite3 example](https://github.com/mconf/mconf-web/blob/master/config/database.yml.sqlite.example): Example on how to use SQLite3.
 
-## Configuring the application (`setup_conf.yml`)
+## Configuring the application (setup_conf.yml)
 
 This file contains configurations that are used to populate the database the first time you setup your application. Practically everything that you configure in it can be changed later on using [[Mconf-Web's management page|Configuring-the-Website]]. But you need this file anyway! Some of the parameters in it are mandatory for the application to behave properly.
 
