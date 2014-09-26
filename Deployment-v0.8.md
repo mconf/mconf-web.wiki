@@ -112,10 +112,8 @@ Next, change your repository to the version you will be deploying:
 
 ```bash
 $ cd ~/mconf-web/current
-$ git checkout latest     # go to the branch that points to the latest version
+$ git checkout v0.8.1
 ```
-
-The versions available are the tags available. To see all versions, go to [this page](https://github.com/mconf/mconf-web/tags). You can also deploy the branch "latest", it will always point to the latest version available.
 
 With the repository you can now install the dependencies. All dependencies are either gems (and are listed in the Gemfile) or submodules. Run the commands below:
 
