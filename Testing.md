@@ -1,4 +1,6 @@
-Mconf-Web uses the [rspec framework](http://relishapp.com/rspec) for automated tests.
+&rarr; _For the development version of Mconf-Web from the branch `master`._
+
+&rarr; _Mconf-Web uses the [rspec framework](http://relishapp.com/rspec) for automated tests._
 
 ## Running the tests
 
