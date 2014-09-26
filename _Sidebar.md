@@ -2,7 +2,6 @@
 * Latest stable version (0.8)
    * [[Deployment|Deployment-v0.8]]
       * [[Deployment Guide|Deployment-Manual-v0.8]]
-      * [[Using Capistrano|Deployment-With-Capistrano-v0.8]]
       * [[Configuration files|Configuration-Files-v0.8]]
       * [[Configuring the website|Configuring-the-Website-v0.8]]
       * [[Use SSL/HTTPS|SSL-v0.8]]
@@ -11,6 +10,7 @@
       * [[Guide to install God|Deployment-Install-God-v0.8]]
       * [[Guide to install Whenever|Deployment-Guide-Whenever-v0.8]]
       * [[Guide to configure logrotate|Deployment-Install-Logrotate-v0.8]]
+      * [[Deploy using Capistrano|Deployment-With-Capistrano-v0.8]]
    * [[Development|Development-v0.8]]
 * Development version (from branch `master`)
    * [[Development]]
