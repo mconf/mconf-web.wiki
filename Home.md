@@ -31,7 +31,7 @@ For developers:
 
 To install Mconf-Web on a server:
 
-* [[Create a deployment server|Deployment-v0.8]]
+* [[Deploy the latest stable version|Deployment-v0.8]]
 
 More:
 
