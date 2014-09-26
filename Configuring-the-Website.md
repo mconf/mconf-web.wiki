@@ -1,4 +1,6 @@
-_<font color=red>Note: this is a currently draft</font>_
+&rarr; _For the development version of Mconf-Web from the branch `master`._
+
+_**TODO**: Update the images to match the latest version._
 
 Mconf-Web stores all its configurations in a database and provides a management interface in the website where an admin user can edit most of these configurations. All important site-wide configurations **should** be available in this management page. If they are not, feel free to require a change posting an issue in our [issue tracker](http://dev.mconf.org/redmine/projects/mconf-web/issues).
 
@@ -8,7 +10,7 @@ There are basically 3 ways to configure the website:
 * Pre-populate the database before creating it, using `setup_conf.yml` file: useful for development or to setup more than one website (see [[this page|Configuration-Files]]);
 * Hacking the source code and directly editing the database: you'll only need to do it if you need to change something that is not yet configurable using the management page. You'll also need knowledge in Rails if you need this.
 
-It is also important to point out that the majority of the things you might change in the configurations of Mconf-Web will require a restart in the application. See more about it in the following of this page.
+It is also important to point out that the majority of the things you might change in the configurations of Mconf-Web will require a [[restart|Deployment#restart]] in the application.
 
 
 ## Management area
@@ -99,9 +101,3 @@ Another important feature is to be able to make any user in the website an admin
 You will see a page where you can edit the information about the user and, in the bottom, you can mark a checkbox that turns the user into an administrator (he/she will have full control of the website!):
 
 ![Page to edit a user](https://github.com/mconf/mconf-web/wiki/images/user-edit2.png "Page to edit a user")
-
-## Restarting the server
-
-See [[this page|http://code.google.com/p/mconf/wiki/Deployment-Manual#restart]].
-
-Note: When the application is restarted the first access will take a while to complete, since all the Rails environment must be loaded. Also, other processes (currently only `delayed_job`) required by Mconf-Web will be restarted and it might take the same amount of time for them to be started again.
