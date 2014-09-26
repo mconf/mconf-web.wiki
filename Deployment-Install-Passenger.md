@@ -1,6 +1,4 @@
-_This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]]._
-
-_<font color=red>Note: this is a currently draft</font>_
+&rarr; _For the development version of Mconf-Web from the branch `master`._
 
 ## Passenger with Apache
 
@@ -61,34 +59,3 @@ At last, restart Apache and it should be ready to serve Mconf-Web:
 ```bash
 $ sudo service apache2 restart
 ```
-
-
-## Passenger with Nginx
-
-<font color=red>Note: Mconf-Web with Nginx is not being tested/maintained anymore.</font>
-
-The instructions are still available [[in this page|Deployment-Install-Passenger-Nginx]] to help whoever needs to use Mconf-Web with Nginx, but the instructions might be outdated.
-
-
-## Updating Passenger
-
-Stop Apache and uninstall the old Passenger gem:
-
-```bash
-$ sudo service apache2 stop
-$ gem uninstall passenger
-```
-
-Install the new version of Passenger as described previously and install the Apache module again:
-
-```bash
-$ passenger-install-apache2-module
-```
-
-Check Passenger's version with:
-
-```bash
-$ gem list
-```
-
-Check the configuration files (for Apache you'll have to update the snippet) and restart the web server.
