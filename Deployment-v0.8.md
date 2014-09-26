@@ -236,4 +236,37 @@ So make sure you backup the files in the following folders:
 ```
 
 
+## Update
 
+Follow the steps below to update from minor versions of 0.8 (e.g. from 0.8 to 0.8.1). **Do not** use it for versions other than 0.8.
+
+At first, update your repository and checkout the version you want:
+
+```bash
+$ cd ~/mconf-web/current
+$ git pull
+$ git checkout v0.8.1
+```
+
+Update the dependencies:
+
+```bash
+$ git submodule update
+$ bundle install --without=development test
+```
+
+Migrate the database:
+
+```bash
+$ RAILS_ENV=production bundle exec rake db:migrate
+```
+
+Update the crontab:
+
+```bash
+$ RAILS_ENV=production bundle exec whenever --update-crontab
+```
+
+There are also other files that might need to be updated, such as the configuration files for `god`, that will not be configured with the commands above. To check if you need to do any extra work, check the update notes in the [[changelog page|RoadMap]].
+
+Restart the web server as described previously.
