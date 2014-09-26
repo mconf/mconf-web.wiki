@@ -82,26 +82,3 @@ At last, restart Apache and it should be ready to serve Mconf-Web:
 ```bash
 $ sudo service apache2 restart
 ```
-
-## Updating Passenger
-
-Stop Apache and uninstall the old Passenger gem:
-
-```bash
-$ sudo service apache2 stop
-$ gem uninstall passenger
-```
-
-Install the new version of Passenger as described previously and install the Apache module again:
-
-```bash
-$ passenger-install-apache2-module
-```
-
-Check Passenger's version with:
-
-```bash
-$ gem list
-```
-
-Check the configuration files (for Apache you'll have to update the snippet) and restart the web server.
