@@ -237,7 +237,7 @@ There are also files that are not stored in the database, such as user avatars a
 ```
 
 
-### Update
+## Update
 
 At first, update your repository and get the version you want:
 
