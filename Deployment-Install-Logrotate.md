@@ -1,6 +1,4 @@
-*This page is part of the Mconf-Web deployment guide described in [[this page|Deployment-Manual]].*
-
-_<font color=red>Note: this is a currently draft</font>_
+&rarr; _For the development version of Mconf-Web from the branch `master`._
 
 
 ## Installing and configuring logrotate for Mconf-Web
