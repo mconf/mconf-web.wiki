@@ -41,7 +41,7 @@ $ sudo rm /etc/apache2/sites-enabled/*  # be careful if you have something insta
 Now you need to add a configuration file for Mconf-Web. You might just download our example and edit it:
 
 ```bash
-$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2.example -O /etc/apache2/sites-available/mconf-web
+$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2.example -O /etc/apache2/sites-available/mconf-web.conf
 ```
 
 The file will be saved at `/etc/apache2/sites-available/mconf-web`.
