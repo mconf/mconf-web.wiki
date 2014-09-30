@@ -10,10 +10,10 @@ Mconf-Web is developed in and targeted to Ubuntu systems. We recommend the use o
 
 The recommended setup for the latest version of Mconf-Web is:
 
-1. [Ubuntu](http://www.ubuntu.com/) 12.04 operating system with a user named `mconf`.
+1. [Ubuntu](http://www.ubuntu.com/) 14.04 operating system with a user named `mconf`.
 2. Ruby is installed with [rbenv](https://github.com/sstephenson/rbenv).
 3. [Phusion Passenger](http://www.modrails.com/) (ruby app server).
-4. [Apache](http://httpd.apache.org/) web server.
+4. [Apache 2.4](http://httpd.apache.org/).
 5. [MySQL](http://www.mysql.com/) database.
 
 This guide guide will instruct you on how to set up this environment.
