@@ -63,13 +63,13 @@ There will be a configuration file to listen to requests on port 80 and rewrite 
 You can also download the new file and replace the old one -- **be careful!** -- with:
 
 ```bash
-$ sudo curl https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2_ssl_80.example -o /etc/apache2/sites-available/mconf-web
+$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2_ssl_80.example -O /etc/apache2/sites-available/mconf-web.conf
 ```
 
 Then install the configuration file that will respond to requests on port 443:
 
 ```bash
-$ sudo curl https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2_ssl_443.example -o /etc/apache2/sites-available/mconf-web-ssl
+$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2_ssl_443.example -O /etc/apache2/sites-available/mconf-web-ssl.conf
 ```
 
 In this file (`/etc/apache2/sites-available/mconf-web-ssl`) you will have to edit all occurrences of `YOUR_IP`, `YOUR_HOST`, `YOUR_CERT` and `/somewhere/public` by the appropriate values.
