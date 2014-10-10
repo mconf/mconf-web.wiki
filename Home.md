@@ -15,7 +15,7 @@ The latest stable version of Mconf-Web runs at: http://mconf.org/. This server i
 
 ## Integration with Mconf-Live/BigBlueButton
 
-Mconf-Web will always support the latest version of Mconf-Live. As for BigBlueButton, it currently supports versions **0.7** and **0.8**.
+Mconf-Web will always support the latest version of Mconf-Live. As for BigBlueButton, it currently supports versions **0.8** (and 0.81).
 
 The integration with Mconf-Live/BigBlueButton is based on two gems (that are also being developed in the Mconf project):
 
