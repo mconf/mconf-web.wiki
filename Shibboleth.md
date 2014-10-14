@@ -58,7 +58,7 @@ $ sudo wget https://raw.github.com/mconf/mconf-web/master/config/shibboleth/cafe
 $ sudo wget https://raw.github.com/mconf/mconf-web/master/config/shibboleth/cafe/attribute-policy.xml -O /etc/shibboleth/attribute-policy.xml
 ```
 
-Open `/etc/shibboleth/shibbolet2.xml` and replace:
+Open `/etc/shibboleth/shibboleth2.xml` and replace:
 
 * `$DOMAIN` by you server's domain, e.g. `server.institution.com`.
 
