@@ -59,50 +59,6 @@ $ bundle exec rspec spec/ --tag @admin      # run all tests with the tag 'admin'
 $ bundle exec rspec spec/ --tag ~@abilities # run all except the ones with the tag 'abilities'
 ```
 
-## Speeding up tests with Spork
-
-You can speed up your tests using the `spork-rails` gem. After installing it with `bundle install` you should run, inside the project root:
-
-```bash
-$ bundle exec spork
-```
-
-Leave this terminal be, and in another command prompt run the tests with the `-X` option, for example:
-
-```bash
-$ bundle exec rspec -X spec/
-```
-
-Read the file `spec/spec_helper.rb` to learn in details how this gem works.
-
-### Speed comparisson
-
-A simple run of 2 small tests. Without spork:
-
-```bash
-time bundle exec rspec spec/controllers/users_controller_spec.rb -t show
-
-Finished in 0.70588 seconds
-2 examples, 0 failures
-
-real    0m24.149s
-user    0m22.685s
-sys     0m1.332s
-```
-
-With spork:
-
-```bash
-time bundle exec rspec -X spec/controllers/users_controller_spec.rb -t show
-
-Finished in 0.84244 seconds
-2 examples, 0 failures
-
-real    0m2.744s
-user    0m1.224s
-sys     0m0.084s
-```
-
 ## Testing migrations
 
 We only test migrations that need to alter data in the DB. Simple migrations don't need to be tested. The instructions here are useful to test a migration before deploying it, but migrations tests don't need to be executed everytime the test suite is executed.
