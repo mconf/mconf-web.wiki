@@ -54,7 +54,7 @@ $ git clone git://github.com/mconf/mconf-web.git
 $ bundle install
     ```
 
-* Setup your MySQL user and password:
+* Open MySQL's console (`mysql -u root -p`) to setup your MySQL user and password:
 
     ```sql
 # change the passwords in the commands below!
