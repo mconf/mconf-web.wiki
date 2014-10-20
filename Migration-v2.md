@@ -247,6 +247,15 @@ $ sudo rm /etc/init.d/god
 [[Install and configure Monit|Deployment-Install-Monit]].
 
 
+### Update the recordings
+
+The structures in which recordings are stored in the database changed, so we need to fetch recordings again from the web conference servers to update the database. This will happen periodically (check your crontab), but you can do it now to prevent problems.
+
+```bash
+$ cd /var/www/mconf-web/current
+$ RAILS_ENV=production bundle exec rake bigbluebutton_rails:recordings:update
+```
+
 ## Final cleanup
 
 When you migrated the database, logos, avatars and attachments were moved to new directories, but the old ones were left where they were. You can now remove them or move them somewhere else:
