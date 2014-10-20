@@ -283,5 +283,3 @@ More information that might help you with the migration:
 
 * Add `public/uploads` to the repository by default.
 * Update https://github.com/mconf/mconf-web-caphub scripts for resque/redis
-* Update all old wiki pages to use "-v1" at the end. Recheck all links. Add a header notice saying they are instructions for versions `0.x`.
-* Update all new wiki pages to be the default pages. Remove header notices, wip warnings. Recheck all links to remove "-v2". Review all links that point to "branch-v2" to point to (latest?, master?)
