@@ -84,8 +84,6 @@ $ gem install bundler -v '1.7.2'
 $ rbenv rehash
 ```
 
-_**TODO**: maybe there are dependencies (apt packages) we have to install before ruby_
-
 ## Download the application
 
 We'll assume the application is going to be installed at `/var/www/mconf-web/current`. You can change this, but be aware that you might have to adapt several configuration files during the rest of the installation. We'll also assume your user is named `mconf`.
