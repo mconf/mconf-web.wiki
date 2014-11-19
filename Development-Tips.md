@@ -4,8 +4,7 @@ E-mails are sent by `resque`, so you must run its daemon:
 
 ```bash
 $ QUEUE="*" bundle exec rake resque:work
-$ script/delayed_job start        # start 1 daemon
-$ script/delayed_job stop         # to stop the daemon later
+$ bundle exec rake resque:scheduler
 ```
 
 ## Updating the list of meetings:
