@@ -190,7 +190,6 @@ At this point you should already be able to access your application in your brow
 This contains the extra configurations you need to do on your server to properly run Mconf-Web.
 
 * Monit: a process monitoring tool, see: [[Guide to install Monit|Deployment-Install-Monit]]
-* Whenever: a gem used to set up the crontab with tasks for Mconf-Web, see: [[Guide to use Whenever|Deployment-Guide-Whenever]]
 * Logrotate: a tool to reduce the size of logfiles, see: [[Guide to use Logrotate|Deployment-Install-Logrotate]]
 
 At this point you finished installing Mconf-Web. The first thing you might want to do is [[access the application and configure it|Configuring-the-Website]].
@@ -261,12 +260,6 @@ Recompile the assets:
 
 ```bash
 $ bundle exec rake RAILS_ENV=production RAILS_GROUPS=assets assets:precompile
-```
-
-Update the crontab:
-
-```bash
-$ RAILS_ENV=production bundle exec whenever --update-crontab
 ```
 
 There are also other files that might need to be updated, such as the configuration files for Monit, that will not be configured with the commands above. To check if you need to do any extra work, look at the update notes in the [[changelog page|Mconf-Web-RoadMap]].
