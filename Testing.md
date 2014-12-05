@@ -26,7 +26,7 @@ Then run the tests using the `rspec` command. The first argument you need to pas
 $ bundle exec rspec spec/                            # run all spec inside the folder spec/
 $ bundle exec rspec spec/controllers/                # run all spec inside the folder spec/controllers/
 $ bundle exec rspec spec/models/space_spec.rb        # run all specs in space_spec.rb
-$ bundle exec rspec spec/models/space_spec.rb -l 40  # run the spec in the line 40 of space_spec.rb
+$ bundle exec rspec spec/models/space_spec.rb:40     # run the spec in the line 40 of space_spec.rb
 ```
 
 Run `rspec --help` for more details.
