@@ -19,6 +19,23 @@ $ rake resque:work QUEUE='*'
 
 Read more at [BigbluebuttonRails README](https://github.com/mconf/bigbluebutton_rails/blob/master/README.rdoc#updating-the-list-of-meetings).
 
+## Using a fake LDAP server on development
+
+There's a rake task called `ldap:server` which after invoked starts a LDAP server in localhost with the same config options as the ones in your database.
+
+```bash
+$ bundle exec rake ldap:server
+```
+
+By default there's only one registered user with login/password `mconf/mconf`.
+
+You can supply a port number with:
+
+```bash
+$ bundle exec rake ldap:server[4141]
+```
+
+If not present it will use the port configured for the website or 1389.
 
 ## Using ruby with rbenv
 
