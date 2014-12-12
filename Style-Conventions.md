@@ -17,6 +17,7 @@ Includes a collection of best-practices and coding conventions to be followed wh
 * Class names: In English, camel case. For example: `SpaceMember`
 * Variable and method names: In English, lower-case, separating words with `_`. For example: `my_variable`
 * Views: Write all views using [HAML](http://haml.info/).
+* Documentation: Use [Space](https://github.com/mconf/mconf-web/blob/master/app/models/space.rb) and [RecentActivity](https://github.com/mconf/mconf-web/blob/master/app/models/recent_activity.rb) as examples of how to document code.
 
 
 ### Internationalization
