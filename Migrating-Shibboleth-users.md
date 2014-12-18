@@ -32,7 +32,7 @@ This process should be reversible **if both the fields you're using are unique i
 
 #### Dealing with errors
 
-Both the rails migration and this rake task print the print success and failure messages for each migrated user. If there are any errors you'll have to manually find out what's wrong. Possible reasons are:
+Both the rails migration and this rake task print success and failure messages for each migrated user. If there are any errors you'll have to manually find out what's wrong. Possible reasons are:
 
 ##### * Failed to migrate token #123 'Identifier has already been taken'
 
