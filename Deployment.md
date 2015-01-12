@@ -203,8 +203,8 @@ To restart the application you need to restart the web server and all processes 
 
 ```bash
 $ sudo service apache2 restart
-$ sudo /etc/init.d/monit stop
 $ sudo monit restart all
+$ sudo /etc/init.d/monit stop
 $ sudo /etc/init.d/monit start
 ```
 
