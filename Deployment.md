@@ -153,7 +153,7 @@ Then create the user (**change all occurrences of `password` below by the actual
 
 ```sql
 CREATE USER "mconf"@"localhost" IDENTIFIED BY "password";
-GRANT ALL PRIVILEGES ON mconf_production.* TO "mconf"@"localhost" IDENTIFIED BY "password";
+GRANT ALL PRIVILEGES ON mconf_production.* TO "mconf"@"localhost";
 FLUSH PRIVILEGES;
 ```
 
