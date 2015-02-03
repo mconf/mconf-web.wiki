@@ -4,7 +4,13 @@ Download and install from https://www.vagrantup.com/downloads.html
 
 Use `1.7.1`. `1.7.2` results in: "Shared folders that Chef requires are missing on the virtual machine". See https://github.com/mitchellh/vagrant/issues/5200
 
-### Install plugins for vagrant:
+### Dependencies
+
+```bash
+sudo apt-get install redir
+```
+
+### Install plugins for vagrant
 
 ```bash
 vagrant plugin install vagrant-lxc
