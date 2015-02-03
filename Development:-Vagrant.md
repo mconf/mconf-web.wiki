@@ -17,6 +17,8 @@ vagrant plugin install vagrant-librarian-chef
 We use `librarian-chef` to download the cookbooks needed and install them locally. Run:
 
 ```bash
+bundle install
+rbenv rehash
 librarian-chef install
 ```
 
