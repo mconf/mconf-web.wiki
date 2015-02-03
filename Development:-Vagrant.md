@@ -31,7 +31,7 @@ librarian-chef install
 #### Create the VM (~30mins):
 
 ```bash
-vagrant up --provider lxc
+vagrant up --provider virtualbox
 ```
 
 ### Log into the VM
