@@ -167,7 +167,7 @@ $ cd /var/www/mconf-web/current
 $ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
 
 # This command will change the secret token and the secret base key in the 
-# file secret_token.rb,also will change the pepper and the secret key in 
+# file secret_token.rb, also will change the pepper and the secret key in 
 # the file devise.rb.
 # Run the command as many times as you want and check the file to see the token change.
 $ bundle exec rake secret:save
