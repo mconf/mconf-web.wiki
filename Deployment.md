@@ -166,9 +166,10 @@ With the configuration files properly set, we'll now set up the database and gen
 $ cd /var/www/mconf-web/current
 $ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
 
-# This command will not output anything, but it will change the secret token in the file secret_token.rb.
+# This command will change the secret token and the secret base key in the file secret_token.rb,
+# also will change the pepper and the secret key in the file devise.rb.
 # Run the command as many times as you want and check the file to see the token change.
-$ sed -i "s/secret_token =.*/secret_token = '`RAILS_ENV=production bundle exec rake secret`'/g" ./config/initializers/secret_token.rb
+$ bundle exec rake secret:save
 ```
 
 Then precompile the assets (this might take a few minutes to finish):
