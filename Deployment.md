@@ -34,9 +34,9 @@ $ sudo apt-get install curl make git-core libruby aspell-es aspell-en \
     nfs-common libcurl4-openssl-dev mysql-server redis-server openjdk-7-jre
 ```
 
-This will install several libraries and a few applications and tools needed by Mconf-Web.
+This will install several libraries and a few applications and tools Mconf-Web needs.
 
-You will be prompted to type a password for MySQL's root user in case you don't have MySQL server installed yet.
+You will be prompted to type a password for MySQL's root user in case you don't have MySQL server installed yet. You can choose any password you want. The root user will not be used by Mconf-Web, it will only be used by you to configure MySQL.
 
 
 ## Ruby
