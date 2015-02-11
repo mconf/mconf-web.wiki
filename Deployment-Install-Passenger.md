@@ -45,7 +45,7 @@ Now you need to add a configuration file for Mconf-Web. You might just download 
 $ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2.example -O /etc/apache2/sites-available/mconf-web.conf
 ```
 
-The file will be saved at `/etc/apache2/sites-available/mconf-web`.
+The file will be saved at `/etc/apache2/sites-available/mconf-web.conf`.
 
 You should change `YOUR_HOST` by your IP or domain and `/YOUR_MCONF_WEB/public` (both occurrences) to the path to your Mconf-Web application, that should be `/var/www/mconf-web/current/public` (don't forget to point to the **public** directory!).
 
