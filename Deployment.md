@@ -41,7 +41,7 @@ You will be prompted to type a password for MySQL's root user in case you don't 
 
 ## Ruby
 
-Mconf-web uses Ruby **2.1.2**. To install Ruby, we suggest the use of [rbenv](https://github.com/sstephenson/rbenv).
+Mconf-web uses Ruby **2.2.0**. To install Ruby, we suggest the use of [rbenv](https://github.com/sstephenson/rbenv).
 
 But you have other options:
 
@@ -71,13 +71,13 @@ $ source ~/.bash_profile
 $ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
 
 # install ruby
-$ rbenv install 2.1.2
+$ rbenv install 2.2.0
 $ rbenv rehash
 
 # set this version of ruby as the default and check it is correct
-$ rbenv global 2.1.2
+$ rbenv global 2.2.0
 $ rbenv version
-> 2.1.2 (set by /home/mconf/.rbenv/version)
+> 2.2.0 (set by /home/mconf/.rbenv/version)
 
 # install bundler
 $ gem install bundler -v '1.7.2'
