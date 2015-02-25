@@ -4,24 +4,23 @@ _<font color=red>Note: this is a currently draft</font>_
 
 This guide shows how to migrate from Mconf-Web 0.8.1 to Mconf-Web 2.0. **A lot** was modified in the application and in the server setup and configurations, so read the instructions carefully and be aware that it might take some time to finish all the steps necessary.
 
-If you run into any issue during the migration, first take a look at the "migration notes" at the end of this page, you might find the help you need there.
+If you run into any issue during the migration, first take a look at the "migration notes" at the end of this page, you might find the help you need there. If you need help, contact us on [our mailing list](https://groups.google.com/forum/#!forum/mconf-dev).
 
 ## Preparation
 
 ### Backup!
 
-Backup everything you can before proceeding, it's the best way to prevent problems. If possible, clone your entire machine and keep it safe in case you need it. If not possible, you should backup at least your database and the application files. More about it [in this page](https://github.com/mconf/mconf-web/wiki/Deployment-Manual#backup).
+Backup everything you can before proceeding, it's the best way to prevent problems. If possible, clone your entire machine and keep it safe in case you need it. If not possible, you should backup at least your database and the application files. More about it [in this page](https://github.com/mconf/mconf-web/wiki/Deployment-v0.8#backup).
 
 ### Update your system
 
-Make sure you update your system packages to their latest versions:
+Mconf-Web now runs over Ubuntu 14.04. If you use an earlier version of Ubuntu, it is strongly recommended that you upgrade it before installing the new version of Mconf-Web.
 
-```bash
-$ sudo apt-get update
-$ sudo apt-get upgrade
-```
+To do so, you can use the `do-release-upgrade` command, see more [in this page](https://help.ubuntu.com/14.04/serverguide/installing-upgrading.html).
 
 ### Restart your server
+
+Once you upgrade to Ubuntu 14.04, restart your server.
 
 ```bash
 $ sudo shutdown -r now
@@ -34,14 +33,13 @@ $ sudo /etc/init.d/god terminate
 $ sudo service apache2 stop
 ```
 
-
 ## Migration
 
 Execute the steps below in the order they appear in this guide.
 
 ### Install new packages
 
-Install all packages needed by the new version of Mconf-Web following the section "[[1. System Packages|Deployment-Manual#1-system-packages]]" of the installation manual.
+Install all packages needed by the new version of Mconf-Web following the section "[[System Packages|Deployment#system-packages]]" of the installation manual.
 
 ### Replace RVM by rbenv
 
@@ -63,14 +61,16 @@ If you need more help to remove RVM, there is plenty of information in the Inter
 
 After removing RVM, **restart your terminal!**
 
-Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown in the section "[2. Ruby](https://github.com/mconf/mconf-web/wiki/Deployment-Manual#2-ruby)" of the installation manual.
+Once RVM is properly removed, proceed to the standard installation of rbenv, ruby and bundler, as shown in the section "[[Ruby|Deployment#ruby]]" of the installation guide.
 
 ### Update the code to the new version
 
 **Warning:** The commands below will remove any local changes you might have done in your application files. If you did change anything, backup your changes first!
 
 ```bash
-$ cd /var/www/mconf-web/current
+# cd into your application directory:
+$ cd ~/mconf-web/current
+
 $ git fetch --all
 $ git reset --hard origin/master
 ```
@@ -79,8 +79,6 @@ $ git reset --hard origin/master
 
 Previously Mconf-Web was by default installed at `~/mconf-web/current/`. Now this path changed to `/var/www/mconf-web/current/`. We still assume you are deploying using a user named `mconf`.
 
-Notice that if you already have Mconf-Web in another folder, you don't necessarily have to move it, but you will have to recheck all configurations to make sure they point to the correct path.
-
 Move it and make sure you user has permission to access it:
 
 ```bash
@@ -88,32 +86,14 @@ $ sudo mv ~/mconf-web /var/www/
 $ sudo chown -R mconf:www-data /var/www/mconf-web
 ```
 
-If you have any symbolic links inside the folder `mconf-web`, you will have to recreate them. If you're deploying using Capistrano ([this guide](https://github.com/mconf/mconf-web/wiki/Deployment-with-Capistrano)), for instance, you will have to update several links:
-
-```bash
-$ cd /var/www/mconf-web
-$ rm current
-$ ln -s "/var/www/mconf-web/releases/`ls /var/www/mconf-web/releases/ | sort -n -r | head -1`" current
-
-$ cd current
-$ rm attachments log
-$ ln -s /var/www/mconf-web/shared/log log
-$ ln -s /var/www/mconf-web/shared/attachments attachments
-
-$ cd public
-$ rm assets logos system uploads
-$ ln -s /var/www/mconf-web/shared/assets assets
-$ ln -s /var/www/mconf-web/shared/system system
-$ ln -s /var/www/mconf-web/shared/public/logos logos
-$ ln -s /var/www/mconf-web/shared/public/uploads uploads
-```
+If you have any symbolic links inside the folder `mconf-web`, remember that you will have to recreate them!
 
 Make sure the folders that are used to upload content have permissions that allow it:
 
 ```bash
-$ sudo chmod -R g+w /var/www/mconf-web/current/attachments
 $ sudo chmod -R g+w /var/www/mconf-web/current/public/logos
 $ sudo chmod -R g+w /var/www/mconf-web/current/public/uploads
+$ sudo chmod -R g+w /var/www/mconf-web/current/private/uploads
 ```
 
 There are still several configurations that have to be updated to point to this new application path. This will be done in the following sections.
@@ -135,15 +115,9 @@ Remove the following lines from the file `.git/config`:
     url = git://github.com/mconf/station.git
 ```
 
-Then update the gems. First open at the following file to check if it has an entry pointing to the old application path:
+Open the file `.bundle/config` and check if it has an entry pointing to the old application path (`~/mconf-web/current`). If it does, change it to the new path `/var/www/mconf-web/current` and save the file.
 
-```bash
-.bundle/config
-```
-
-If it does, change it to the new path `/var/www/mconf-web/current`.
-
-Then install the gems:
+Install the gems:
 
 ```bash
 $ bundle install --without=development test
@@ -158,7 +132,9 @@ You can find more information about it [[in this page|Configuration-Files#config
 
 ### Update the database
 
-This is a very important and delicate step in the migration. We recommend [[you backup your database first|Deployment-Manual#backup]], so if anything goes wrong you can recover it, solve the errors and try to migrate again.
+(https://github.com/mconf/mconf-web/wiki/)
+
+This is a very important and delicate step in the migration. We recommend [[you backup your database first|Deployment-v0.8#backup]] if you didn't do it yet, so if anything goes wrong you can recover it, solve the errors and try to migrate again.
 
 We will also store the output of this migration into `db-migration.txt`, so you can look at it later on if needed. The command will also output what is happening in your console, so keep an eye open to possible errors in the migration.
 
