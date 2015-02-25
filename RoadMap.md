@@ -8,8 +8,7 @@ Planned features:
 
 This release is a completely new version of Mconf-Web, still using the same base and concepts of the 0.x versions, but with countless changes, improvements and optimizations in the code and also in the site's design, usability and consistency. Also, the application is in general more configurable, better structured and more optimized than before. It also includes some new features, that are specified below. As major features, it includes:
 
-* Updated Rails from 3.0 to 3.2
-  * One of the major changes in this version is the [asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html). Now the javascript and stylesheet files are better organized in the application and written in the languages [coffeescript](http://coffeescript.org/) (instead of plain javascript) and [sass](http://sass-lang.com/) (instead of plain css).
+* Updated Rails from 3.0 to 4.x
 * Recommended way to install ruby is now with [rbenv](https://github.com/sstephenson/rbenv).
 * The library [station](https://github.com/mconf/station) was replaced by several other libraries that are better, are actively maintained and have bigger communities behind them, such as [devise](https://github.com/plataformatec/devise) and [cancan](https://github.com/ryanb/cancan).
 * A new design, that is cleaner and should also be easier to be modified to apply custom visual identities to the website. Uses [Twitter's Bootstrap 2](http://getbootstrap.com/2.3.2/) and [Font Awesome](http://fontawesome.io/).
@@ -20,12 +19,13 @@ Other changes (not all, only the most remarkable after the ones in the list abov
 * [#246] Integration with LDAP for user authentication
 * [#412] Upload and crop of logos (user avatars, logos in spaces) was completely reimplemented. Includes the removal of the default logos available in the past version, as a way to simplify the feature (for both users and developers) and make the website cleaner (spaces will use a default logo unless one is uploaded, so there won't be random images that give no information of what the space really is).
 * [#457] The feature to control invitations to spaces and requests to join spaces was completely reimplemented. In the previous versions this was done by [station](https://github.com/mconf/station), but now is done internally by Mconf-Web with another method that's a lot simpler.
-* [#906] The feature to create the recent acvitiy was completely reimplemented. In the previous versions this was done by [station](https://github.com/mconf/station), but now is done mostly by a library called [PublicActivity](https://github.com/pokonski/public_activity).
+* [#906] The feature to create the recent activities was completely reimplemented. In the previous versions this was done by [station](https://github.com/mconf/station), but now is done mostly by a library called [PublicActivity](https://github.com/pokonski/public_activity).
 * [#333, #877, and others] New pages for the list of spaces, now with more information and pagination.
 * [#866, and others] Better buttons and messages in the interface to start, join and finish web conferences.
 * [#986] Users don't have to set the "record" flag, a title and description before creating a conference anymore. The flag is now set automatically and the title and description can be edited after the recording is made available. It was designed to work with versions of Mconf-Live/BigBlueButton that have the record button inside the session. This feature is optional: if disabled, the user will be prompted to set the record flag before opening a new session.
 * [#953] Added option to require administrators to accept new accounts. With this option enabled, users can register new accounts but have to wait until an administrator accepts their accounts to be able to log in. It is optional and disabled by default.
 * [#963] Administrators can now set a flag to allow/disallow users to record meetings. By default no user can record, except administrators (whose permissions ignore their record flag). When a user can record, he can record in his own web conference room and in the web conference room of the spaces he belongs to.
+* [#1168] The application now uses [resque](https://github.com/resque/resque) and [resque-scheduler](https://github.com/resque/resque-scheduler) for all background tasks and scheduling. They replaced both delayed_job and whenever/cron.
 * _to be continued..._
 
 See also:
