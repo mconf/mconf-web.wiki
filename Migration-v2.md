@@ -149,7 +149,7 @@ This migration was tested with different databases with a lot of data in them. B
 This will compile all assets (javascripts and stylesheets) that are used by the clients. It usually takes a few minutes to complete.
 
 ```bash
-RAILS_ENV=production bundle exec rake assets:precompile
+$ RAILS_ENV=production bundle exec rake assets:precompile
 ```
 
 ### Update Passenger and Apache's configurations
@@ -161,7 +161,7 @@ First remove the old version of Passenger:
 $ gem uninstall passenger
 ```
 
-Then install Passenger and its module for Apache again, following [[this section of the installation guide|Deployment-Install-Passenger#passenger-with-apache]].
+Then install Passenger and its module for Apache again, following [[this page|Deployment-Install-Passenger#passenger-with-apache]].
 
 With the new version of Passenger installed, you just have to check Apache's configuration files.
 
@@ -183,28 +183,30 @@ $ sudo rm /etc/logrotate.d/mconf-web
 
 Install it again [[following the updated guide|Deployment-Install-Logrotate]].
 
-### Update Whenever (crontab)
+### Clean the crontab (`whenever` was removed)
 
-Whenever will update your crontab. First look at your current crontab with:
+Whenever is a dependency that is not used anymore. It changed your crontab and you won't need these changes anymore, so you should remove them.
 
-```bash
-$ crontab -l
-```
-
-Then update it:
+Open you `crontab` for edition with:
 
 ```bash
-$ cd /var/www/mconf-web/current
-$ RAILS_ENV=production bundle exec whenever --update-crontab
-```
-
-Check the results. You might have duplicated entries for Mconf-Web, some for the old version and some for the new version. If it happens, you can simply edit your crontab to remove the old enties.
-
-```bash
-$ crontab -l
-
-# to edit the crontab, if necessary:
 $ crontab -e
+```
+
+Remove everything in between the marks that Whenever added:
+
+```bash
+# Begin Whenever generated tasks for: mconf-web
+
+...
+
+# End Whenever generated tasks for: mconf-web
+```
+
+Close the file and your `crontab` will be updated. To check if everything is ok, you can output its content with:
+
+```
+crontab -l
 ```
 
 ### Replace God by Monit
@@ -220,17 +222,33 @@ $ sudo update-rc.d -f god remove
 $ sudo rm /etc/init.d/god
 ```
 
-[[Install and configure Monit|Deployment-Install-Monit]].
+Install and configure Monit [[following this guide|Deployment-Install-Monit]].
 
 
 ### Update the recordings
 
-The structures in which recordings are stored in the database changed, so we need to fetch recordings again from the web conference servers to update the database. This will happen periodically (check your crontab), but you can do it now to prevent problems.
+The structures in which recordings are stored in the database changed, so we need to fetch recordings again from the web conference servers to update the database. This will automatically be done periodically, but you should force an update now to prevent problems.
 
 ```bash
 $ cd /var/www/mconf-web/current
 $ RAILS_ENV=production bundle exec rake bigbluebutton_rails:recordings:update
 ```
+
+## Database consistency
+
+Some changes in how models are validated might have made some data in your database inconsistent. You can check possible inconsistencies with:
+
+```bash
+$ RAILS_ENV=production bundle exec rake db:check_sanity
+```
+
+If there are inconsistencies, you can run another rake task that we created to help you fix them:
+
+```bash
+$ RAILS_ENV=production bundle exec rake db:sanify
+```
+
+This task will search for some common types of inconsistencies and propose a solution to fix them. For each inconsistency found, you can decide whether you want to apply the proposed solution or not. If this task doesn't solve all inconsistencies found, you will have to solve them manually using the Rails console or directly on MySQL's console.
 
 ## Final cleanup
 
@@ -243,7 +261,7 @@ $ rm -r /var/www/mconf-web/current/public/logos
 
 ## Restart and test it
 
-Either restart your server or restart the application using [[this guide|Deployment-Manual#restart]] and test it!
+Restart your server and, once it comes back, you will be able to access your new version of Mconf-Web.
 
 
 ## Migration notes
@@ -257,5 +275,4 @@ More information that might help you with the migration:
 
 # ToDo
 
-* Add `public/uploads` to the repository by default.
-* Update https://github.com/mconf/mconf-web-caphub scripts for resque/redis
+* Update https://github.com/mconf/mconf-web-caphub
