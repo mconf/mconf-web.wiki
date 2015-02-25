@@ -72,6 +72,7 @@ Once RVM is properly removed, proceed to the standard installation of rbenv, rub
 $ cd ~/mconf-web/current
 
 $ git fetch --all
+$ git checkout master
 $ git reset --hard origin/master
 ```
 
@@ -131,8 +132,6 @@ You can find more information about it [[in this page|Configuration-Files#config
 
 
 ### Update the database
-
-(https://github.com/mconf/mconf-web/wiki/)
 
 This is a very important and delicate step in the migration. We recommend [[you backup your database first|Deployment-v0.8#backup]] if you didn't do it yet, so if anything goes wrong you can recover it, solve the errors and try to migrate again.
 
