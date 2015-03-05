@@ -5,7 +5,7 @@
 Install Passenger (it's a ruby gem) and its module for Apache. Passenger has a nice installer that will compile the Apache module and install it for you. If some dependency is missing it will warn you and help you install it. Run the following commands:
 
 ```bash
-$ gem install passenger -v 4.0.49
+$ gem install passenger -v 4.0.59
 $ rbenv rehash
 $ passenger-install-apache2-module
 ```
