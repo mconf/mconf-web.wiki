@@ -166,11 +166,10 @@ With the configuration files properly set, we'll now set up the database and gen
 $ cd /var/www/mconf-web/current
 $ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
 
-# This command will change the secret token and the secret base key in the 
-# file secret_token.rb, also will change the pepper and the secret key in 
-# the file devise.rb.
-# Run the command as many times as you want and check the file to see the token change.
-$ bundle exec rake secret:save
+# This command will change the secret keys used by the application for cookies and
+# passwords. It's really important that you do it, otherwise your application will
+# use the default values (that are public!) and will be vulnerable.
+$ RAILS_ENV=production bundle exec rake secret:reset
 ```
 
 Then precompile the assets (this might take a few minutes to finish):
