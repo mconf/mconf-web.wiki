@@ -13,7 +13,7 @@ $ passenger-install-apache2-module
 
 The application `passenger-install-apache2-module` is interactive and has the following steps:
 
-1. Check for dependencies: If your system is missing any required software, it will warn you and tell you how to install them. You have to install **all packages suggested!** Simply exit the passenger installer, install the packages and then run the passenger installer again;
+1. Check for dependencies: If your system is missing any required software, it will warn you and tell you how to install them. You have to install **all packages suggested!** Simply exit the passenger installer, install the packages and then run the passenger installer again; If it asks you to install Rake, do so with `gem install rake -v '0.8.7'`.
 2. Automatically compile and install the module for Apache;
 3. It will show you some lines that must be added the you Apache configuration file. Ignore this for now, the next step of this guide will show you how to configure it.
 4. In the last step it will give you an example of how to deploy an application. Ignore the example for now, the next step of this guide will show you the specific configurations for Mconf-web.
