@@ -173,7 +173,7 @@ We'll setup the database and generate a new [secret key](http://www.railsrocket.
 ```bash
 $ cd ~/mconf-web/current
 $ RAILS_ENV=production bundle exec rake db:drop db:create db:reset
-$ RAILS_ENV=production bundle exec rake secret
+$ sed -i "s/secret_token =.*/secret_token = '`RAILS_ENV=production bundle exec rake secret | sed -n 2p`'/g" ./config/initializers/secret_token.rb
 ```
 
 ## Web server
