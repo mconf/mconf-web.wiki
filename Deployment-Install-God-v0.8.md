@@ -14,13 +14,13 @@ Next, we'll create a configuration file for god at `/etc/god/config`. This file 
 
 ```bash
 $ sudo mkdir -p /etc/god/conf.d/
-$ sudo curl https://raw.github.com/mconf/mconf-web/v0.8.1/config/god/config -o /etc/god/config
+$ sudo wget https://raw.github.com/mconf/mconf-web/v0.8.1/config/god/config -O /etc/god/config
 ```
 
 God is currently used to monitor the process `delayed_job` (used to deliver emails, mostly). So you need to install God's configuration file for delayed_job:
 
 ```bash
-$ sudo curl https://raw.github.com/mconf/mconf-web/v0.8.1/config/god/delayed_job.god -o /etc/god/conf.d/delayed_job.god
+$ sudo wget https://raw.github.com/mconf/mconf-web/v0.8.1/config/god/delayed_job.god -O /etc/god/conf.d/delayed_job.god
 ```
 
 This file has a line that points to Mconf-Web's path, so it should be edited to match the path where you will place Mconf-Web. If Mconf-Web is at `/home/mconf/mconf-web/current` you don't need to do anything!
@@ -41,7 +41,7 @@ Read the next section to see how to start God.
 To start and stop God, we'll install an init script in `/etc/init.d/`:
 
 ```bash
-$ sudo curl https://raw.github.com/mconf/mconf-web/v0.8.1/config/god/init_script -o /etc/init.d/god
+$ sudo wget https://raw.github.com/mconf/mconf-web/v0.8.1/config/god/init_script -O /etc/init.d/god
 $ sudo chmod a+x /etc/init.d/god
 $ sudo update-rc.d god defaults
 ```
