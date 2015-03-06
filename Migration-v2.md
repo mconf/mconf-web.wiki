@@ -262,6 +262,10 @@ $ rm -r /var/www/mconf-web/current/public/logos
 
 Restart your server and, once it comes back, you will be able to access your new version of Mconf-Web.
 
+## Configure
+
+There are new configuration options available in the new version of Mconf-Web that will require your attention. Once you sign in, take some time to visit the management page and look at all the options available.
+
 
 ## Migration notes
 
