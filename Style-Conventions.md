@@ -14,8 +14,8 @@ Includes a collection of best-practices and coding conventions to be followed wh
 
 ## Ruby / Rails
 
-* Class names: In English, camel case. For example: `SpaceMember`
-* Variable and method names: In English, lower-case, separating words with `_`. For example: `my_variable`
+* Use the following style guide for Ruby: https://github.com/bbatsov/ruby-style-guide
+* Use the following style guide for Rails: https://github.com/bbatsov/rails-style-guide
 * Views: Write all views using [HAML](http://haml.info/).
 * Documentation: Use [Space](https://github.com/mconf/mconf-web/blob/master/app/models/space.rb) and [RecentActivity](https://github.com/mconf/mconf-web/blob/master/app/models/recent_activity.rb) as examples of how to document code.
 
@@ -257,10 +257,6 @@ end
 The view `posts/new` should render `posts/_new_post` properly adapted to a page that is not a modal. This second view is optional, but it's a nice idea to always have it so the view is properly rendered either inside or outside a modal.
 
 
-### Cropping images
-
-_TODO_
-
 
 ### Links to join webconferencse
 
@@ -305,10 +301,6 @@ Use the tests for the model Space as an example: https://github.com/mconf/mconf-
 ### Controllers
 
 Use the tests for the controller SpacesController as an example: https://github.com/mconf/mconf-web/blob/master/spec/controllers/spaces_controller_spec.rb
-
-### Views / Integration tests
-
-Currently not being tested :(
 
 
 # Design Conventions
