@@ -1,4 +1,4 @@
-[MailCatcher](http://mailcatcher.me/) is a gem used to "capture" emails and shows them in a simple interface.
+[MailCatcher](http://mailcatcher.me/) is a gem used to "capture" emails and shows them in a simple interface. Very useful when modifying emails in development.
 
 Install it:
 
