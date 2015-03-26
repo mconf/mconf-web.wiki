@@ -5,7 +5,7 @@
 
 ## Setting up the development environment
 
-### Manual setup
+### Initial setup
 
 * First, you need to install some system packages used by Mconf-Web:
 
