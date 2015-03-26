@@ -1,11 +1,48 @@
 ## Sending emails in development
 
-E-mails are sent by `resque`, so you must run its daemon:
+E-mails are sent by `resque` and scheduled by `resque-scheduler`, so you must run the scheduler and (at least) one resque worker:
 
 ```bash
 $ QUEUE="*" bundle exec rake resque:work
 $ bundle exec rake resque:scheduler
 ```
+
+Don't forget to set your SMTP configurations in the application. And when you modify it, don't forget to restart the web server and all resque processes.
+
+
+## Testing and modifying emails: MailCatcher
+
+[MailCatcher](http://mailcatcher.me/) is a gem used to "capture" emails and shows them in a simple interface. Very useful when modifying emails in development.
+
+Install it:
+
+```bash
+$ bundle install
+$ rbenv rehash
+```
+
+Run it:
+
+```bash
+$ mailcatcher
+```
+
+From inside a VM set up with Vagrant, run it with:
+
+```bash
+$ mailcatcher --http-ip=0.0.0.0
+```
+
+Configure the application with the following SMTP configurations:
+
+* SMTP sender: anything, as long as it's a valid e-mail
+* SMTP domain: `localhost`
+* SMTP port: `1025`
+* Leave all the other SMTP options blank.
+
+Run the resque workers and the scheduler as described in [this section](https://github.com/mconf/mconf-web/wiki/Development-Tips#sending-emails-in-development).
+
+Now all emails sent by Mconf-Web will go to the SMTP server created by MailCatcher and will be available on its interface at [http://localhost:1080/](http://localhost:1080/).
 
 ## Updating the list of meetings:
 
