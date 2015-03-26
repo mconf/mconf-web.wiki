@@ -13,7 +13,7 @@
    * [[Development|Development-v0.8]]
 * Development version (from branch `master`)
    * [[Development]]
-      * [[Tips|Extra information]]
+      * [[Extra information|Development-Tips]]
       * [[Configuration files|Configuration-Files]]
       * [[Testing|Testing]]
       * [[Style conventions|Style-Conventions]]
