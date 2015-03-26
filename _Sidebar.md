@@ -13,9 +13,9 @@
    * [[Development|Development-v0.8]]
 * Development version (from branch `master`)
    * [[Development]]
+      * [[Tips|Extra information]]
       * [[Configuration files|Configuration-Files]]
       * [[Testing|Testing]]
       * [[Style conventions|Style-Conventions]]
-      * [[Tips|Development-Tips]]
    * [[Deployment]]
 * [[Translating the application|Localization]]
