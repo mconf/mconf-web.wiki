@@ -204,12 +204,9 @@ To restart the application you need to restart the web server and all processes 
 
 ```bash
 $ sudo service apache2 restart
+$ sudo /etc/init.d/monit restart
 $ sudo monit restart all
-$ sudo /etc/init.d/monit stop
-$ sudo /etc/init.d/monit start
 ```
-
-(Note: The reason we stop Monit's daemon before stopping the services is because, when using the default configuration files set by Ubuntu for Monit, if the daemon is running the command to stop the services would fail. This won't happen [if your Monit is configured to have HTTP support](http://mmonit.com/monit/documentation/monit.html#monit_httpd).)
 
 The web server you'll need to restart every time you change anything in the application (source code) or configuration files. You don't always need to restart Monit, only if you changed anything in its configuration files or in files that the monitored processes use (for example, if you change the Gmail account settings used to send emails). If you're not sure, restart it.
 
