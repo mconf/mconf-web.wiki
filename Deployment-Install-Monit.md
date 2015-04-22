@@ -22,7 +22,15 @@ Change the monitoring interval to 1 minute (it usually defaults to 2 minutes):
 set daemon 60
 ```
 
-Then add the configuration file:
+Enable HTTP support by uncommenting the following lines:
+
+```
+set httpd port 2812 and
+   use address localhost  # only accept connection from localhost
+   allow localhost 
+```
+
+Then install the configuration file:
 
 ```bash
 sudo wget https://raw.github.com/mconf/mconf-web/master/config/monit/resque_workers.monitrc -O /etc/monit/conf.d/resque_workers.monitrc
