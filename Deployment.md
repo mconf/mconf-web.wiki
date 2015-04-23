@@ -260,6 +260,6 @@ Recompile the assets:
 $ bundle exec rake RAILS_ENV=production RAILS_GROUPS=assets assets:precompile
 ```
 
-There are also other files that might need to be updated, such as the configuration files for Monit, that will not be configured with the commands above. To check if you need to do any extra work, look at the update notes in the [[changelog page|Mconf-Web-RoadMap]].
+There are also other files that might need to be updated, such as the configuration files for Monit, that will not be configured with the commands above. To check if you need to do any extra work, look at the update notes in the [[changelog page|RoadMap]].
 
 Restart the web server as described previously.
