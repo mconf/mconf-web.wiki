@@ -48,7 +48,7 @@ Mconf-Web now recommends the use of [rbenv](https://github.com/sstephenson/rbenv
 At first, remove RVM and everything related to it:
 
 ```bash
-rvm implode --force
+$ rvm implode --force
 ```
 
 The command above might show a few warnings that some files could not be removed. If it does, **remove these files yourself**.
