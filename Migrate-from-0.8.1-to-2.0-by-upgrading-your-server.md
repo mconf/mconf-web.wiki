@@ -1,4 +1,6 @@
-_<font color=red>Note: this is a currently draft</font>_
+&rarr; _This is currently a **draft** and might change before a version of Mconf-Web is relased._
+
+&rarr; _For the development version of Mconf-Web from the branch `master`._
 
 ## Notes
 
