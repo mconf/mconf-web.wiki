@@ -29,9 +29,10 @@ You need to install some system packages before you can run Mconf-web in product
 ```bash
 $ sudo apt-get update
 $ sudo apt-get install curl make git-core libruby aspell-es aspell-en \
-    libxml2-dev libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick \
-    libmysqlclient-dev zlib1g-dev build-essential libreadline-dev libffi-dev \
-    nfs-common libcurl4-openssl-dev mysql-server redis-server openjdk-7-jre
+    libxml2-dev libxslt1-dev libmagickcore-dev libmagickwand-dev \
+    imagemagick libmysqlclient-dev zlib1g-dev build-essential nfs-common \
+    libreadline-dev libffi-dev libcurl4-openssl-dev mysql-server \
+    redis-server openjdk-7-jre libapache2-mod-xsendfile
 ```
 
 This will install several libraries and a few applications and tools Mconf-Web needs.
