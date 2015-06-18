@@ -1,4 +1,5 @@
 * [[Road Map and changelog|RoadMap]]
+* [[FAQ]]
 * Latest stable version (0.8)
    * [[Deployment|Deployment-v0.8]]
       * [[Configuration files|Configuration-Files-v0.8]]
