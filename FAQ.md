@@ -1,4 +1,4 @@
-Our goal with this page is to have a central place where people can easily find tips and solutions to **technical problems** related to Mconf. If you did not find here what you were searching, contact us at our mailing list (mconf-dev@googlegroups.com) and we will try to answer your question and also improve this page.
+Our goal with this page is to have a central place where people can easily find tips and solutions to **technical problems** related to Mconf-Web. If you did not find here what you were searching, contact us at our mailing list (mconf-dev@googlegroups.com) and we will try to answer your question and also improve this page.
 
 
 ## Emails are not being sent
