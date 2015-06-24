@@ -32,10 +32,11 @@ See more about Passenger at [their website](https://www.phusionpassenger.com/) a
 By default Apache is installed at `/etc/apache2/` and it's configuration file will be at `/etc/apache2/apache2.conf`.
 You can add configuration files at `/etc/apache2/conf-available/` and sites at `/etc/apache2/sites-available/`.
 
-At first we enable the rewrite module in Apache and remove any default site that might exist:
+At first we enable some modules in Apache and remove any default site (in case it exists):
 
 ```bash
 $ sudo a2enmod rewrite
+$ sudo a2enmod xsendfile
 $ sudo rm /etc/apache2/sites-enabled/*  # be careful if you have something installed already!
 ```
 
