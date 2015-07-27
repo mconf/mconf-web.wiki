@@ -129,6 +129,13 @@ See below what you have to edit in `setup_conf.yml` and `database.yml`:
 
 * `setup_conf.yml` has general configurations for the web application and **it's optional right now**: if you don't edit it now you can later use Mconf-Web's management interface (see [[this page|Configuring-the-Website]]). Note: if you don't edit this file, by default the administrator account will use the email `admin@default.com`, login `admin` and password `admin`.
 
+We suggest that you restrict the permissions to these files, since they will contain sensitive information:
+
+```bash
+$ sudo chmod 0600 /var/www/mconf-web/current/config/setup_conf.yml
+$ sudo chmod 0600 /var/www/mconf-web/current/config/database.yml
+```
+
 To learn more about the other options in these files, see [[this page|Configuration-Files]].
 
 
