@@ -16,15 +16,23 @@ If the migration failed and you have correctly updated your site's configuration
 
 The task can be run as `shib:migrate_tokens[old_field,new_field]`, so to migrate from using `Shib-inetOrgPerson-mail` to using `Shib-eduPerson-eduPersonPrincipalName` you run it as:
 
-```
+```bash
  $ bundle exec rake shib:migrate_tokens[Shib-inetOrgPerson-mail,Shib-eduPerson-eduPersonPrincipalName]
 ```
 
 This process should be reversible **if both the fields you're using are unique in your shibboleth server** so you can revert the process with:
 
-```
+```bash
  $ bundle exec rake shib:migrate_tokens[Shib-eduPerson-eduPersonPrincipalName,Shib-inetOrgPerson-mail]
 ```
+
+Technically, what this task does is search for the value in `ShibToken#data[new_field]` and set it in the attribute `ShibToken#identifier`, for all tokens. Before running it, you can check your database for `ShibToken`s that don't have the information needed:
+
+```ruby
+ShibToken.all.select{ |t| t.data["new_field"].blank? }
+```
+
+If you get any output in this command, it means the migration will fail for these tokens. Read below for more information.
 
 
 ## Possible errors in the migration
