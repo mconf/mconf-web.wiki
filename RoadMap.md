@@ -9,7 +9,7 @@ Planned features:
 This release is a completely new version of Mconf-Web, still using the same base and concepts of the 0.x versions, but with countless changes, improvements and optimizations in the code and also in the site's design, usability and consistency. Also, the application is in general more configurable, better structured and more optimized than before. It also includes some new features, that are specified below. As major features, it includes:
 
 * Updated Rails from 3.0 to 4.x
-* Recommended way to install ruby is now with [rbenv](https://github.com/sstephenson/rbenv).
+* Recommended way to install ruby is now with [rbenv](https://github.com/sstephenson/rbenv). We also use a much newer version of ruby.
 * The library [station](https://github.com/mconf/station) was replaced by several other libraries that are better, are actively maintained and have bigger communities behind them, such as [devise](https://github.com/plataformatec/devise) and [cancan](https://github.com/ryanb/cancan).
 * A new design, that is cleaner and should also be easier to be modified to apply custom visual identities to the website. Uses [Twitter's Bootstrap 2](http://getbootstrap.com/2.3.2/) and [Font Awesome](http://fontawesome.io/).
 
@@ -26,6 +26,7 @@ Other changes (not all, only the most remarkable after the ones in the list abov
 * [#953] Added option to require administrators to accept new accounts. With this option enabled, users can register new accounts but have to wait until an administrator accepts their accounts to be able to log in. It is optional and disabled by default.
 * [#963] Administrators can now set a flag to allow/disallow users to record meetings. By default no user can record, except administrators (whose permissions ignore their record flag). When a user can record, he can record in his own web conference room and in the web conference room of the spaces he belongs to.
 * [#1168] The application now uses [resque](https://github.com/resque/resque) and [resque-scheduler](https://github.com/resque/resque-scheduler) for all background tasks and scheduling. They replaced both delayed_job and whenever/cron.
+* [#1368, #1404, #1423] Several improvements in the sign in via Shibboleth. See [this page](https://github.com/mconf/mconf-web/wiki/Shibboleth:-migrate-users-to-use-EPPN) to understand some part of what changed and check for possible issues when migrating.
 * _to be continued..._
 
 See also:
