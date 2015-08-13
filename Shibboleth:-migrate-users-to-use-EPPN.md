@@ -78,5 +78,5 @@ This attribute is set to `true` for all user accounts created automatically by S
 
 When running this migration, Mconf-Web will try to detect user accounts that were created by Shibboleth and will automatically set `new_account` to true. The way it does it, is checking for tokens that were created less than 10 seconds after the account was created.
 
-If this logic does not match your scenario, you can check the code in the migration, adapt it, and run in your console.
+If this logic does not match your scenario, you can check the code in the migration, adapt it, and run in your console. If, for example, you have accounts that were initially created using Shibboleth, but later you enabled the local authentication for them (by setting a password), you will have to manually edit the shib tokens  for these accounts and set `new_account` to false, otherwise these users will lose access to the local authentication.
 
