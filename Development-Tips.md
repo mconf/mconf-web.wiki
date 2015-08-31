@@ -64,7 +64,7 @@ There's a rake task called `ldap:server` which after invoked starts a LDAP serve
 $ bundle exec rake ldap:server
 ```
 
-By default there's only one registered user with login/password `mconf/mconf`.
+By default there's only one registered user with login `mconf` and password `mconf`.
 
 You can supply a port number with:
 
@@ -73,6 +73,21 @@ $ bundle exec rake ldap:server[4141]
 ```
 
 If not present it will use the port configured for the website or 1389.
+
+Recommended site configurations:
+
+* LDAP: Enable authentication: _--check--_
+* LDAP: Server IP or domain: `localhost`
+* LDAP: Server port: `1389`
+* LDAP: Full DN or user to bind: `cn=admin,cn=TOPLEVEL,dc=example,dc=com`
+* LDAP: Password to connect: `admin`
+* LDAP: Full DN for the users tree: `ou=USERS,dc=example,dc=com`
+* LDAP: Field to obtain the username: `uid`
+* LDAP: Field for principal name (unique ID): `mail`
+* LDAP: Field to obtain the user's email: `mail`
+* LDAP: Field to obtain the user's full name: `cn`
+
+
 
 ## Using ruby with rbenv
 
