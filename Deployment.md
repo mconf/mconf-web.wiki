@@ -234,7 +234,7 @@ $ mysql -u root -p mconf_production < mconf_production-2011-06-21.sql
 There are also files that are not stored in the database, such as user avatars and attachments. And you also might want to backup your log files. So make sure you back up the files in the following folders:
 
 ```bash
-/var/www/mconf-web/current/private/attachments/
+/var/www/mconf-web/current/private/uploads/
 /var/www/mconf-web/current/public/uploads/
 /var/www/mconf-web/current/log/
 ```
