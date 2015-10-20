@@ -61,6 +61,7 @@ Read more at [BigbluebuttonRails README](https://github.com/mconf/bigbluebutton_
 There's a rake task called `ldap:server` which after invoked starts a LDAP server in localhost with the same config options as the ones in your database.
 
 ```bash
+$ bundle exec rake ldap:setup_site # configure the LDAP attributes in your site
 $ bundle exec rake ldap:server
 ```
 
