@@ -50,6 +50,8 @@ The file will be saved at `/etc/apache2/sites-available/mconf-web.conf`.
 
 You should change `YOUR_HOST` by your IP or domain and `/YOUR_MCONF_WEB/public` (both occurrences) to the path to your Mconf-Web application, that should be `/var/www/mconf-web/current/public` (don't forget to point to the **public** directory!).
 
+Review also the `LimitRequestBody` option, that is used to limit the size of files uploaded to Mconf-Web and defaults to 15 MB. You can change it to whatever you want, just remember to also change the option available in the management configuration of your site to the same value you configure on Apache.
+
 After editing the file, enable it in Apache with:
 
 ```bash
