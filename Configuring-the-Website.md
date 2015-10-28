@@ -1,7 +1,5 @@
 &rarr; _For the development version of Mconf-Web from the branch `master`._
 
-_**TODO**: Update the images to match the latest version._
-
 Mconf-Web stores all its configurations in a database and provides a management interface in the website where an admin user can edit most of these configurations. All important site-wide configurations are available in this management page. If you can't find an option you need, feel free to require a change posting an issue in our [issue tracker](http://dev.mconf.org/redmine/projects/mconf-web/issues).
 
 There are basically 3 ways to configure the website:
