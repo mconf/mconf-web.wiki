@@ -81,7 +81,7 @@ The attributes currently available to be configured in this page are:
 * `Moderate spaces`: When checked, all spaces created by users will be unapproved and therefore inaccessible until an administrator approves it. Spaces not yet approved are only visible to the person that created it and have its features very limited. In short, the creator of the space can only view its basic information and change its name and description. Spaces created by administrators are automatically approved.
 * `Forbid users from creating spaces`: If checked, users will not be able to create spaces. Only admins will be able to.
 * `Enable event module`: Check it to enable the (still unfinished) even module.
-* `Maximum site for uploads`: Set a value to restrict the size of files uploaded to Mconf-Web. Includes all files uploaded by users: avatars, space logos and documents in spaces. Notice that this is a "soft limit", imposed only via Javascript. To have a stronger restriction, set this value also on your Apache configurations.
+* `Maximum size for uploads`: Set a value to restrict the size of files uploaded to Mconf-Web. Includes all files uploaded by users: avatars, space logos and documents in spaces. Notice that this is a "soft limit", imposed only via Javascript. To have a stronger restriction, set this value also on your Apache configurations, see [[Deployment Install Passenger]].
 
 
 ### Web conference configurations
