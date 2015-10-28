@@ -274,18 +274,3 @@ See also:
 
 * [Issues for this release](http://dev.mconf.org/redmine/versions/27).
 * [Source code changes](https://github.com/mconf/mconf-web/compare/ging:master...mconf:v0.1).
-
-
-## Other: Mconf-Web 2
-
-This is a new version of Mconf-Web with *a lot* of refactoring in the code base and in the layout of the application. Also several features that were not really necessary (but were inherited from Global Plaza) are being removed, making the application easier to use and to maintain. There is no plan yet for when this new version will be available.
-
-Planned for: ?
-
-Planned features:
-
-* An internal chat system (similar to how Gtalk works inside Gmail). This will allow users to chat inside Mconf-Web and easily invite people to conferences. In the future possibly a desktop client might also be implemented to interact with the chat inside Mconf-Web.
-
-See also:
-
-* [Issues for this release](http://dev.mconf.org/redmine/versions/1).
