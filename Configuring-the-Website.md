@@ -88,26 +88,26 @@ The attributes currently available to be configured in this page are:
 
 ### Web conference configurations
 
-Aside from site-wide configurations, the management area tab shows link to manage spaces, users, spams, and your web conferences servers and rooms. The web conference page will look similar to:
+Aside from site-wide configurations, the management area tab shows link to manage spaces, users, and your web conferences servers and rooms. The web conference page will look similar to:
 
-![Configuring the webconference server](https://github.com/mconf/mconf-web/wiki/images/bbb-show.png "Configuring the webconference server")
+![Configuring the web conference server](https://github.com/mconf/mconf-web/wiki/images/webconference-show.png "Configuring the web conference server")
 
 In this page you can alter your web conference server's information, manage its rooms and also see the current activity in the server. **Note:** currently only one web conference server can be used. Even if you add more servers, all rooms will be created in the first one.
 
-The attributes you can configure in a server are:
+Clicking to edit the web conference server, will are able to alter the following properties:
 
-* `Name`: A name to identify the server;
+* `Name`: A name to identify the server internally;
 * `URL`: The URL to the API of the server, in the format `http://server.com/bigbluebutton/api`;
-* `Security salt`: The salt (or shared secret) of this server;
-* `Version`: The version of the Mconf-Live/BigBlueButton on this server (`0.7`, `0.8`, etc);
+* `Security salt`: The shared secret of this server;
+* `Version`: The version of the API of the web conference server (`0.8`, `0.9`, etc). This attribute will be fetched automatically from your server once you save its information. You are not able to edit this attribute.
 * `String ID`: A string to identify the server internally and use in URLs.
 
 ### User permissions
 
-Another important feature is to be able to make any user in the website an administrator. To do that, go to the user management page, find the target user and click in the "edit" icon near his/her name:
+Another important feature is to be able to edit permissions for users. To do that, go to the user management page, find the target user and click in the "edit" icon near his/her name:
 
 ![Editing a user](https://github.com/mconf/mconf-web/wiki/images/user-edit.png "Editing a user")
 
-You will see a page where you can edit the information about the user and, in the bottom, you can mark a checkbox that turns the user into an administrator (he/she will have full control of the website!):
+You will see a page where you can edit the information about the user and, in the bottom, you can check a few flags, including giving the user permission to record or making the user a global administrator (he/she will have full control of the website!):
 
 ![Page to edit a user](https://github.com/mconf/mconf-web/wiki/images/user-edit2.png "Page to edit a user")
