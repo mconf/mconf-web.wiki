@@ -273,4 +273,3 @@ Released: Jun 1st, 2011.
 See also:
 
 * [Issues for this release](http://dev.mconf.org/redmine/versions/27).
-* [Source code changes](https://github.com/mconf/mconf-web/compare/ging:master...mconf:v0.1).
