@@ -314,7 +314,7 @@ $ sudo sed -i 's:^RAILS_ROOT =.*:RAILS_ROOT = "/home/mconf/mconf-web/current":g'
 
 Read the next section to see how to start God.
 
-## Managing God: start, stop, status
+### Managing God: start, stop, status
 
 To start and stop God, we'll install an init script in `/etc/init.d/`:
 
@@ -348,7 +348,7 @@ root     28309  9.5  4.2  35808 21380 pts/0    Sl   15:02   0:01 /usr/local/rvm/
 It's also important to mention that God has two stop commands: `stop` and `terminate`. Using `stop` will finish only God's process, but all monitored processes will not be finished, they will just become unmonitored. The command `terminate` however will stop God and all the monitored processes. `terminate` is usually more useful since it will force processes like `delayed_job` to be finished and then restarted when God is restarted, and this is usually what the user expects when he stops God.
 
 
-## Updating God to another version
+### Updating God to another version
 
 First stop it and uninstall the old version:
 
@@ -380,7 +380,7 @@ $ sudo /etc/init.d/god start
 
 The gem Whenever will already be installed with the other gems when you run `bundle install`, so you just need to use it.
 
-## Updating the crontab
+### Updating the crontab
 
 To update the crontab, go to your Mconf-Web directory and run the comman below. It will not override your crontab, only update it with Mconf-Web's entries.
 
@@ -394,7 +394,7 @@ Then look at your crontab with the command below to check if was actually update
 $ crontab -l
 ```
 
-## Whenever with RVM
+### Whenever with RVM
 
 When using Whenever with RVM, you should add the following line to your `~/.rvmrc`. If the file doesn't exist, create it.
 
