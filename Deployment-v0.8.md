@@ -1,5 +1,21 @@
 &rarr; _For Mconf-Web version 0.8_.
 
+* [Overview](#overview)
+* [Installing Mconf-Web](#installing-mconf-web)
+  * [System packages](#system-packages)
+  * [Ruby](#ruby)
+  * [Download the application](#download-the-application)
+  * [Configuration files](#configuration-files)
+  * [Database user](#database-user)
+  * [Application configurations](#application-configurations)
+  * [Web server](#web-server)
+  * [God](#god-monitoring-tool)
+  * [Whenever](#whenever)
+  * [Logrotate](#logrotate)
+* [Maintenance tasks](#maintenance-tasks)
+  * [Restart](#restart)
+  * [Backup](#backup)
+  * [Update](#update)
 
 # Overview
 
@@ -148,7 +164,7 @@ To learn more about the other options in these files, see [[this page|Configurat
 
 
 
-### Database user
+## Database user
 
 This section explains how to create a database user named `mconf` and give him access to the databases used by Mconf-Web.
 
