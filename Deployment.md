@@ -1,6 +1,20 @@
-&rarr; _For the development version of Mconf-Web from the branch `master`._
+&rarr; _For Mconf-Web version 2.0.x_.
 
-&rarr; _**Important**: You will be deploying a development version, that is constantly changing. This guide will be updated frequently and might be outdated. Do it at your own risk._
+* [Overview](#overview)
+* [Installing Mconf-Web](#installing-mconf-web)
+  * [System packages](#system-packages)
+  * [Ruby](#ruby)
+  * [Download the application](#download-the-application)
+  * [Configuration files](#configuration-files)
+  * [Database user](#database-user)
+  * [Application configurations](#application-configurations)
+  * [Web server](#web-server)
+  * [Monit](#monit)
+  * [Logrotate](#logrotate)
+* [Maintenance tasks](#maintenance-tasks)
+  * [Restart](#restart)
+  * [Backup](#backup)
+  * [Update](#update)
 
 # Overview
 
@@ -112,9 +126,7 @@ With the repository you can now install the dependencies. Run the commands below
 $ bundle install --path vendor/bundle --without=development test
 ```
 
-_**TODO**: bundle the entire application and dependencies in a single file and make it available in the [releases page](https://github.com/mconf/mconf-web/releases)?_
-
-## Edit the configuration files
+## Configuration files
 
 There are two files that need to be configured. At first, copy the example files:
 
@@ -139,7 +151,10 @@ $ sudo chmod 0600 /var/www/mconf-web/current/config/database.yml
 To learn more about the other options in these files, see [[this page|Configuration-Files]].
 
 
-### Database and user
+
+
+
+## Database user
 
 This section explains how to create a database for Mconf-Web with a user named `mconf` and give him access to it.
 
@@ -166,6 +181,9 @@ FLUSH PRIVILEGES;
 ```
 
 
+
+
+
 ## Application configurations
 
 With the configuration files properly set, we'll now set up the database and generate a new [secret key](http://www.railsrocket.com/rake-secret) for the application:
@@ -186,22 +204,229 @@ Then precompile the assets (this might take a few minutes to finish):
 $ bundle exec rake RAILS_ENV=production RAILS_GROUPS=assets assets:precompile
 ```
 
+
+
+
+
 ## Web server
 
-The web server we use to host Mconf-Web is Apache. We also use [Passenger](http://www.modrails.com/) to server the application together with Apache. So you'll have to install Passenger and use it in the configurations of Apache. See the guide below how to do it:
+The web server we use to host Mconf-Web is Apache. We also use [Passenger](http://www.modrails.com/) to server the application together with Apache. So you'll have to install Passenger and use it in the configurations of Apache.
 
-* [[Guide to install Passenger|Deployment-Install-Passenger]]
+### Passenger with Apache 2.4
+
+Install Passenger (it's a ruby gem) and its module for Apache. Passenger has a nice installer that will compile the Apache module and install it for you. If some dependency is missing it will warn you and help you install it. Run the following commands:
+
+```bash
+$ gem install passenger -v 4.0.59
+$ rbenv rehash
+$ passenger-install-apache2-module
+```
+The application `passenger-install-apache2-module` is interactive and has the following steps:
+
+1. Check for dependencies: If your system is missing any required software, it will warn you and tell you how to install them. You have to install **all packages suggested!** Simply exit the passenger installer, install the packages and then run the passenger installer again;
+2. Automatically compile and install the module for Apache;
+3. It will show you some lines that must be added the you Apache configuration file. Ignore this for now, the next step of this guide will show you how to configure it.
+4. In the last step it will give you an example of how to deploy an application. Ignore the example for now, the next step of this guide will show you the specific configurations for Mconf-web.
+
+Once Passenger has finished installing, enable its module in Apache with:
+
+```bash
+$ passenger-install-apache2-module --snippet | sudo tee /etc/apache2/conf-available/mconf-passenger.conf
+$ sudo a2enconf mconf-passenger
+```
+
+This will create a new configuration file with the Passenger module snippet, the same block Passenger showed you in the last item after the installation.
+
+See more about Passenger at [their website](https://www.phusionpassenger.com/) and [read this guide](http://www.modrails.com/documentation/Users%20guide%20Apache.html) to see more about how it can be used with Apache.
+
+### Apache configurations
+
+By default Apache is installed at `/etc/apache2/` and it's configuration file will be at `/etc/apache2/apache2.conf`.
+You can add configuration files at `/etc/apache2/conf-available/` and sites at `/etc/apache2/sites-available/`.
+
+At first we enable some modules in Apache and remove any default site (in case it exists):
+
+```bash
+$ sudo a2enmod rewrite
+$ sudo a2enmod xsendfile
+$ sudo rm /etc/apache2/sites-enabled/*  # be careful if you have something installed already!
+```
+
+Now you need to add a configuration file for Mconf-Web. You might just download our example and edit it:
+
+```bash
+$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2.example -O /etc/apache2/sites-available/mconf-web.conf
+```
+
+The file will be saved at `/etc/apache2/sites-available/mconf-web.conf`.
+
+You should change `YOUR_HOST` by your IP or domain and `/YOUR_MCONF_WEB/public` (both occurrences) to the path to your Mconf-Web application, that should be `/var/www/mconf-web/current/public` (don't forget to point to the **public** directory!).
+
+Review also the `LimitRequestBody` option, that is used to limit the size of files uploaded to Mconf-Web and defaults to 15 MB. You can change it to whatever you want, just remember to also change the option available in the [[management configuration of your site|Configuring the Website]] to the same value you configure on Apache. Notice that Apache uses 2014 as the multiplier for file sizes. This means that, if you set "15 MB" as the maximum file size in Mconf-Web, for example, you need to set "15728640" in Apache. These are some other examples of matching values in Mconf-Web and in Apache:
+* 5 MB = 5242880
+* 10 MB = 10485760
+* 50 MB = 52428800
+
+
+After editing the file, enable it in Apache with:
+
+```bash
+$ sudo a2ensite mconf-web
+```
+
+At last, restart Apache and it should be ready to serve Mconf-Web:
+
+```bash
+$ sudo service apache2 restart
+```
 
 At this point you should already be able to access your application in your browser!
 
-## System-wide configurations
 
-This contains the extra configurations you need to do on your server to properly run Mconf-Web.
 
-* Monit: a process monitoring tool, see: [[Guide to install Monit|Deployment-Install-Monit]]
-* Logrotate: a tool to reduce the size of logfiles, see: [[Guide to use Logrotate|Deployment-Install-Logrotate]]
+
+
+
+## Monit
+
+[Monit](http://mmonit.com/monit/) is a tool for managing and monitoring processes in UNIX systems. It is installed as packages in your server and configured to monitor some processes needed by Mconf-Web. Monit will make sure all processes related to Mconf-Web are running, and it's your job to make sure that Monit is always running.
+
+Install monit:
+
+```bash
+$ sudo apt-get install monit
+```
+
+You shouldn't have problems regarding the version of Monit being used, but, for a reference, these instructions have been tested with Monit 5.3.2.
+
+The configuration files Mconf-Web uses for Monit are found in the application's folder `config/monit/`. We will simply include these files in Monit's configuration file, so they are loaded when monit starts. First, open the configuration file with an editor:
+
+```bash
+$ sudo vim /etc/monit/monitrc
+```
+
+Change the monitoring interval to 1 minute (it usually defaults to 2 minutes):
+
+```
+set daemon 60
+```
+
+Enable HTTP support by uncommenting the following lines:
+
+```
+set httpd port 2812 and
+   use address localhost  # only accept connection from localhost
+   allow localhost
+```
+
+Then install the configuration file:
+
+```bash
+sudo wget https://raw.github.com/mconf/mconf-web/master/config/monit/resque_workers.monitrc -O /etc/monit/conf.d/resque_workers.monitrc
+```
+
+Notice that this file contains the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!
+
+
+### Managing Monit: start, stop, log files
+
+To start and stop Monit you can simply run:
+
+```bash
+$ sudo /etc/init.d/monit stop
+$ sudo /etc/init.d/monit start
+```
+
+Be aware that stopping Monit will *not* stop the processes it monitors. You have to stop them individually before or after stopping Monit. When you start Monit, however, all processes are started. Monit is also started automatically when your server is started, so all processes will automatically be started.
+
+You can check if the processes being monitored are running with:
+
+```bash
+$ ps aux | grep -e resque
+```
+
+The response you get should include the processes in the example output below:
+
+```
+mconf  13082  0.0 10.5 944220 106708 ?  Sl  Nov08  1:06 resque-1.25.1: Waiting for all
+```
+
+To start or stop the processes individually, use:
+
+```bash
+# for resque workers: all of them
+$ sudo monit -g resque_workers start
+$ sudo monit -g resque_workers stop
+
+# for all services
+$ sudo monit start all
+$ sudo monit stop all
+```
+
+If any of the commands above fail with the message `monit: Cannot connect to the monit daemon. Did you start it with http support?`, you need to enable http support on Monit's config file. Open the configuration file at `/etc/monit/monitrc`. Search for a section similar to the one below and uncomment it:
+
+```
+set httpd port 2812 and
+   use address localhost  # only accept connection from localhost
+   allow localhost        # allow localhost to connect to the server and
+```
+
+### Log files
+
+Monit's log file is located at `/var/log/monit.log`. The log files for the processes it monitors are at:
+
+```bash
+/var/www/mconf-web/current/log/resque_workers_all.log
+/var/www/mconf-web/current/log/resque_scheduler.log
+```
+
+
+
+
+
+
+
+## Logrotate
+
+
+
+[Logrotate](http://linuxcommand.org/man_pages/logrotate8.html) is a utility that prevents logs from getting too big by creating new files and compacting the old ones.
+
+You server should already have it installed, but if it doesn't, install it with:
+
+```bash
+$ sudo apt-get install logrotate
+```
+
+The configuration file for logrotate can be copied from Mconf-Web's repository with:
+
+```bash
+$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/logrotate/mconf-web -O /etc/logrotate.d/mconf-web
+```
+
+If you have Mconf-Web installed in a path other than `/var/www/mconf-web/current`, you will have to edit the  application path in the configuration file above.
+
+Then set the permissions and activate logrotate:
+
+```bash
+$ sudo chown root:root /etc/logrotate.d/mconf-web
+$ sudo chmod 644 /etc/logrotate.d/mconf-web
+$ sudo logrotate -s /var/lib/logrotate/status /etc/logrotate.d/mconf-web
+```
+
+If the last command doesn't print any errors, it should be working. Check the `log` folder inside your Mconf-Web to see if the log files have been changed.
+
+
+
+
+
+
+
+## Done!
 
 At this point you finished installing Mconf-Web. The first thing you might want to do is [[access the application and configure it|Configuring-the-Website]].
+
+
 
 
 # Maintenance tasks
