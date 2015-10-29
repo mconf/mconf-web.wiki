@@ -62,10 +62,7 @@ See also:
 * [Issues for this release](http://dev.mconf.org/redmine/versions/33).
 
 
-## Stable Versions
-
-
-### Release 0.8
+## Release 0.8
 
 Released: July 12th, 2013.
 
@@ -121,7 +118,7 @@ See also:
 * [Source code changes](https://github.com/mconf/mconf-web/compare/v0.7...v0.8).
 
 
-### Release 0.7
+## Release 0.7
 
 Released: Dec 20th, 2012.
 
@@ -146,7 +143,7 @@ See also:
 * [Issues for this release](http://dev.mconf.org/redmine/versions/2).
 * [Source code changes](https://github.com/mconf/mconf-web/compare/v0.6...v0.7).
 
-### Release 0.6
+## Release 0.6
 
 Released: Feb 7th, 2012.
 
@@ -174,7 +171,7 @@ See also:
 * [Source code changes](https://github.com/mconf/mconf-web/compare/v0.5...v0.6).
 
 
-### Release 0.5
+## Release 0.5
 
 Released: Nov 1st, 2011.
 
@@ -191,7 +188,20 @@ See also:
 * [Source code changes](https://github.com/mconf/mconf-web/compare/v0.4.1...v0.5).
 
 
-### Release 0.4
+
+## Release 0.4.1:
+
+Released: Oct 18th, 2011.
+
+* Small adjustments in the installation scripts.
+
+See also:
+
+* [Issues for this release](http://dev.mconf.org/redmine/versions/24).
+* [Source code changes](https://github.com/mconf/mconf-web/compare/v0.4...v0.4.1).
+
+
+## Release 0.4
 
 Released: Oct 7th, 2011.
 
@@ -212,19 +222,8 @@ See also:
 * [Issues for this release](http://dev.mconf.org/redmine/versions/23).
 * [Source code changes](https://github.com/mconf/mconf-web/compare/v0.3...v0.4).
 
-#### Release 0.4.1:
 
-Released: Oct 18th, 2011.
-
-* Small adjustments in the installation scripts.
-
-See also:
-
-* [Issues for this release](http://dev.mconf.org/redmine/versions/24).
-* [Source code changes](https://github.com/mconf/mconf-web/compare/v0.4...v0.4.1).
-
-
-### Release 0.3
+## Release 0.3
 
 Released: Sept 5th, 2011.
 
@@ -242,7 +241,7 @@ See also:
 * [Issues for this release](http://dev.mconf.org/redmine/versions/25).
 * [Source code changes](https://github.com/mconf/mconf-web/compare/v0.2...v0.3).
 
-### Release 0.2
+## Release 0.2
 
 Released: Jul 25th, 2011.
 
@@ -258,7 +257,7 @@ See also:
 * [Issues for this release](http://dev.mconf.org/redmine/versions/26).
 * [Source code changes](https://github.com/mconf/mconf-web/compare/v0.1...v0.2).
 
-### Release 0.1
+## Release 0.1
 
 Released: Jun 1st, 2011.
 
