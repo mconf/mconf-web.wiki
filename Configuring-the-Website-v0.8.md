@@ -10,12 +10,12 @@ There are basically 3 ways to configure the website:
 * Pre-populate the database before creating it, using `setup_conf.yml` file: useful for development or to setup more than one website (see [[this page|Configuration-Files-v0.8]]);
 * Hacking the source code and directly editing the database: you'll only need to do it if you need to change something that is not yet configurable using the management page. You'll also need knowledge in Rails if you need this.
 
-It is also important to point out that the majority of the things you might change in the configurations of Mconf-Web will require a [[restart|Deployment-v0.8#restart]] in the application. 
+It is also important to point out that the majority of the things you might change in the configurations of Mconf-Web will require a [[restart|Deployment-v0.8#restart]] in the application.
 
 
 ## Management area
 
-When you first setup Mconf-Web, an administrator user will be created. The default username, email and password are defined [in this file](https://github.com/mconf/mconf-web/blob/latest/config/setup_conf.yml.example) and they should be:
+When you first setup Mconf-Web, an administrator user will be created. The default username, email and password are defined [in this file](https://github.com/mconf/mconf-web/blob/v0.8.1/config/setup_conf.yml.example) and they should be:
 
 * email: `admin@default.com`
 * login: `admin`

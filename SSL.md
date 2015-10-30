@@ -1,4 +1,4 @@
-&rarr; _For the development version of Mconf-Web from the branch `master`._
+&rarr; _For Mconf-Web version 2.0.x_.
 
 This page describes how to enable SLL/HTTPS in your Mconf-Web server. It assumes you already have an instance of Mconf-Web working in production mode.
 
@@ -13,7 +13,7 @@ Copy the following content to a file named `/tmp/openssl.conf`, replacing all co
 default_bits = 2048 # Size of keys
 string_mask = nombstr # permitted characters
 distinguished_name = req_distinguished_name
- 
+
 [ req_distinguished_name ]
 # Variable name   Prompt string
 #----------------------   ----------------------------------
@@ -58,18 +58,18 @@ $ sudo a2enmod ssl
 $ sudo a2enmod rewrite
 ```
 
-There will be a configuration file to listen to requests on port 80 and rewrite them all to port 443. If you already have Mconf-Web running, you will already have a configuration file that should be at `/etc/apache2/sites-enabled/mconf-web`. Edit this file to include the contents of: https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_ssl_80.example (replace `YOUR_HOST` by your server's name or IP).
+There will be a configuration file to listen to requests on port 80 and rewrite them all to port 443. If you already have Mconf-Web running, you will already have a configuration file that should be at `/etc/apache2/sites-enabled/mconf-web`. Edit this file to include the contents of: https://github.com/mconf/mconf-web/blob/v2.0.0/config/webserver/apache2_ssl_80.example (replace `YOUR_HOST` by your server's name or IP).
 
 You can also download the new file and replace the old one -- **be careful!** -- with:
 
 ```bash
-$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2_ssl_80.example -O /etc/apache2/sites-available/mconf-web.conf
+$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.0/config/webserver/apache2_ssl_80.example -O /etc/apache2/sites-available/mconf-web.conf
 ```
 
 Then install the configuration file that will respond to requests on port 443:
 
 ```bash
-$ sudo wget https://raw.github.com/mconf/mconf-web/master/config/webserver/apache2_ssl_443.example -O /etc/apache2/sites-available/mconf-web-ssl.conf
+$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.0/config/webserver/apache2_ssl_443.example -O /etc/apache2/sites-available/mconf-web-ssl.conf
 ```
 
 In this file (`/etc/apache2/sites-available/mconf-web-ssl`) you will have to edit all occurrences of `YOUR_IP`, `YOUR_HOST`, `YOUR_CERT` and `/somewhere/public` by the appropriate values.

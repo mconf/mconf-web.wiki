@@ -1,7 +1,3 @@
-&rarr; _This is currently a **draft** and might change before a version of Mconf-Web is relased._
-
-&rarr; _For the development version of Mconf-Web from the branch `master`._
-
 This guide will show you how to migrate from Mconf-Web 0.8.1 to Mconf-Web 2.0 by installing a new server with Mconf-Web 2.0 and migrating the data from the old server to the new server server. So the first step in this guide is to create a new server where your new Mconf-Web will be installed. If, for any reason, you can't create a new server and just wish to update your current server, follow this guide: [[Migrate from 0.8.1 to 2.0 by upgrading your server]].
 
 

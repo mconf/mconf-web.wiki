@@ -31,7 +31,7 @@ Also, sometimes `god` might start but `delayed_job` won't. You can see the `dela
 ~/mconf-web/current/log/god_delayed_job.1.log
 ```
 
-The directories where these files are located are defined in `delayed_job`'s config file. You can see this file [on our GitHub page](https://github.com/mconf/mconf-web/blob/master/config/god/delayed_job.god) and in your machine it should be at:
+The directories where these files are located are defined in `delayed_job`'s config file. You can see this file [on our GitHub page](https://github.com/mconf/mconf-web/blob/v0.8/config/god/delayed_job.god) and in your machine it should be at:
 
 ```bash
 /etc/god/conf.d/delayed_job.god
@@ -92,7 +92,7 @@ To start, try to understand how emails are sent in Mconf-Web.
 
 The `site` table has several columns that store the information about your SMTP account. You can configure them in the [[management page|Configuring-the-Website]]. These configurations will be used to send all emails from within Mconf-Web.
 
-When an email needs to be sent, the application will store information internally (using redis) and an external process (Resque) will read the job and deliver the email. This process is monitored by another process called Monit, that is also responsible for starting and stopping it. To know how to use Monit, see [[this page|Deployment-Install-Monit]]. 
+When an email needs to be sent, the application will store information internally (using redis) and an external process (Resque) will read the job and deliver the email. This process is monitored by another process called Monit, that is also responsible for starting and stopping it. To know how to use Monit, see [[this page|Deployment-Install-Monit]].
 
 So, unless you have Monit and Resque running on your servers, no emails will be delivered. You can check if they are running with:
 

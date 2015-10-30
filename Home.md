@@ -1,6 +1,6 @@
 ## Mconf-Web
 
-Mconf-Web is web portal that provides access to Mconf. It connects to a Mconf-Live/BigBlueButton (works with both applications) server and allows the users to create and participate in web conferences. It provides features that are (by design) not implemented in the core of Mconf-Live/BigBlueButton, such as:
+Mconf-Web is web portal that provides access to Mconf. It connects to a Mconf-Live/BigBlueButton server (works with both applications) and allows the users to create and participate in web conferences. It provides features that are (by design) not implemented in the core of Mconf-Live/BigBlueButton, such as:
 
 * User authentication;
 * Permission control to access web conference rooms;
@@ -11,13 +11,13 @@ Mconf-Web is web portal that provides access to Mconf. It connects to a Mconf-Li
 
 ## Try it!
 
-The latest stable version of Mconf-Web runs at: http://mconf.org/. This server is free for everyone to register and use to explore Mconf.
+The latest version of Mconf-Web runs at: http://mconf.org/. This server is free for everyone to register and use to explore Mconf.
 
 ## Integration with Mconf-Live/BigBlueButton
 
-Mconf-Web will always support the latest version of Mconf-Live. As for BigBlueButton, it currently supports versions **0.8** (and 0.81).
+Mconf-Web will always support the latest version of Mconf-Live. As for BigBlueButton, it currently supports versions **0.8** (and 0.81), **0.9.0** (and 0.9.1) and **1.0** (still in beta). Since the changes in BigBlueButton's API are usually backwards compatible, Mconf-Web will possibly also support newer versions of BigBlueButton as they are released.
 
-The integration with Mconf-Live/BigBlueButton is based on two gems (that are also being developed in the Mconf project):
+The integration with Mconf-Live/BigBlueButton is based on two gems:
 
 * **[bigbluebutton-api-ruby](https://github.com/mconf/bigbluebutton-api-ruby)**: A library to access Mconf-Live/BigBlueButton's API in Ruby applications.
 
@@ -31,7 +31,7 @@ For developers:
 
 To install Mconf-Web on a server:
 
-* [[Deploy the latest stable version|Deployment-v0.8]]
+* [[Deploy the latest stable version|Deployment]]
 
 More:
 

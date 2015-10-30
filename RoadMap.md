@@ -1,14 +1,10 @@
 The complete list of tickets tracked for Mconf-Web can be seen in [our Redmine server](http://dev.mconf.org/redmine/projects/mconf-web/issues?sort=fixed_version%3Adesc%2Cpriority%3Adesc).
 
-## Current Development: Release 2.0
-
-Planned for: ?
-
-Features:
+## Release 2.0.0
 
 This release is a completely new version of Mconf-Web, still using the same base and concepts of the 0.x versions, but with a lot of changes, improvements and optimizations in the code and also in the site's design, usability and consistency. Also, the application is in general more configurable, better structured and more optimized than before. We're calling it version 2.0 to make it clear that a lot has changed since the latest stable version. It also includes several new features, that are specified below.
 
-As major features, it includes:
+Released: October 30th, 2015.
 
 * Updated Rails from 3.0 to 4.x
 * Recommended way to install ruby is now with [rbenv](https://github.com/sstephenson/rbenv). We also use a much newer version of ruby.
@@ -128,13 +124,13 @@ Released: Dec 20th, 2012.
 * When logging in via shibboleth, users can now associate their shibboleth account with an account that already exists in Mconf-Web.
 * Users cannot modify their email address after registering.
 * Added a configuration file to use logrotate (see [this commit](https://github.com/mconf/mconf-web/commit/89af50503c22a8f353d856b2e03d60241ced710b)).
-* Added support for guest users in web conferences. Guest users is a feature currently only available in Mconf-Live. 
+* Added support for guest users in web conferences. Guest users is a feature currently only available in Mconf-Live.
 * Several small layout and bug fixes.
 
 Update notes:
 
 * The instructions to install Mconf-Web were updated to:
-  * Use Ubuntu 12.04. 
+  * Use Ubuntu 12.04.
   * Use a user different than `root` to access MySQL. We recommend a user named `mconf`, and the instructions to create this user are [[in the installation guide|Deployment-Manual]].
   * Set up logrotate, see [[this page|Deployment-Install-Logrotate]].
 

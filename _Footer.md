@@ -1,3 +1,1 @@
-This is the technical documentation of Mconf-Web, a component of Mconf.
-
-See more about the project and use it for free at [mconf.org](http://mconf.org).
+This is the technical documentation for Mconf-Web, a component of Mconf. Read more about the project and try it out at [mconf.org](http://mconf.org).

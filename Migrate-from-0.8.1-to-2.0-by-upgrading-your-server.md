@@ -1,10 +1,8 @@
-&rarr; _This is currently a **draft** and might change before a version of Mconf-Web is relased._
-
-&rarr; _For the development version of Mconf-Web from the branch `master`._
-
 ## Notes
 
 This guide shows how to migrate from Mconf-Web 0.8.1 to Mconf-Web 2.0. **A lot** was modified in the application and in the server setup and configurations, so read the instructions carefully and be aware that it might take some time to finish all the steps necessary.
+
+If you have the option to install the application in a brand new server and afterwards migrate your old data to it, we recommend you do it, the migration will probably be easier. To do so, follow the guide at: [[Migrate from 0.8.1 to 2.0 by installing a new server]].
 
 If you run into any issue during the migration, first take a look at the "migration notes" at the end of this page, you might find the help you need there. If you need help, contact us on [our mailing list](https://groups.google.com/forum/#!forum/mconf-dev).
 
@@ -74,8 +72,8 @@ Once RVM is properly removed, proceed to the standard installation of rbenv, rub
 $ cd ~/mconf-web/current
 
 $ git fetch --all
-$ git checkout master
-$ git reset --hard origin/master
+$ git checkout v2.0.0
+$ git reset --hard origin/v2.0.0
 ```
 
 ### Move the application to `/var/www/mconf-web/`
@@ -128,9 +126,9 @@ $ bundle install --without=development test
 
 ### Update your configuration files
 
-The format of the `config/setup_conf.yml` file has changed. Open your file and the [new example file](https://github.com/mconf/mconf-web/blob/master/config/setup_conf.yml.example) and compare them. Change the structure of your file to be like the new example file.
+The format of the `config/setup_conf.yml` file has changed. Open your file and the [new example file](https://github.com/mconf/mconf-web/blob/v2.0.0/config/setup_conf.yml.example) and compare them. Change the structure of your file to be like the new example file.
 
-You can find more information about it [[in this page|Configuration-Files#configuring-the-application-setup_confyml]].
+You can find more information about it [[in this page|Configuration-Files]].
 
 
 ### Update the database
@@ -162,7 +160,7 @@ First remove the old version of Passenger:
 $ gem uninstall passenger
 ```
 
-Then install Passenger and its module for Apache again, following [[this page|Deployment-Install-Passenger#passenger-with-apache]].
+Then install Passenger and its module for Apache again, following [[this page|Deployment#web-server].
 
 With the new version of Passenger installed, you just have to check Apache's configuration files.
 
@@ -170,9 +168,9 @@ Edit the file `/etc/apache2/sites-available/mconf-web` and, if you enabled HTTPS
 
 Also verify if your configuration files are similar to the examples we have for Mconf-Web:
 
-* If using Mconf-Web on port 80, without SSL: [this file](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2.example)
-* If using Mconf-Web on port 443, with SSL: [this file for port 80](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_ssl_80.example), [this file for port 443](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_ssl_443.example)
-* If using Mconf-Web with Shibboleth: [this file](https://github.com/mconf/mconf-web/blob/master/config/webserver/apache2_shibboleth.example)
+* If using Mconf-Web on port 80, without SSL: [this file](https://github.com/mconf/mconf-web/blob/v2.0.0/config/webserver/apache2.example)
+* If using Mconf-Web on port 443, with SSL: [this file for port 80](https://github.com/mconf/mconf-web/blob/v2.0.0/config/webserver/apache2_ssl_80.example), [this file for port 443](https://github.com/mconf/mconf-web/blob/v2.0.0/config/webserver/apache2_ssl_443.example)
+* If using Mconf-Web with Shibboleth: [this file](https://github.com/mconf/mconf-web/blob/v2.0.0/config/webserver/apache2_shibboleth.example)
 
 ### Update Logrotate
 
@@ -182,7 +180,7 @@ Remove the old configuration file:
 $ sudo rm /etc/logrotate.d/mconf-web
 ```
 
-Install it again [[following the updated guide|Deployment-Install-Logrotate]].
+Install it again [[following the updated guide|Deployment#logrotate]].
 
 ### Clean the crontab (`whenever` was removed)
 
@@ -223,7 +221,7 @@ $ sudo update-rc.d -f god remove
 $ sudo rm /etc/init.d/god
 ```
 
-Install and configure Monit [[following this guide|Deployment-Install-Monit]].
+Install and configure Monit [[following this guide|Deployment#monit]].
 
 
 ### Update the recordings
@@ -277,7 +275,3 @@ More information that might help you with the migration:
 * Attachments were moved from `attachments/` to `/private/uploads/attachments/`. There's a migration to migrate from the old files to the new ones that will make the database consistent, but will not remove obsolete attachments from the disk. The migration has a lot of output messages to indicate attachments that are being removed. Search for the string "attachment being removed from the database (but not from the disk!)" when migrating the database if you want to know the files that can be removed.
 * To find possible errors when migrating the logos, search for the string: `error saving the target:`. You shouldn't worry about the warnings `WARN: Migration found a logo without a proper owner, logo will be lost` they are normal (the same logos were stored in several files, one for each resolution; most of them are ignored in the migration, generating this warning).
 * The database migration might take some long minutes to finish, depending on how big is your database. The slowest steps are usually these: `GenerateNewLogos`, `RemoveMetadataFromRooms`, `MigrateEventsToMwebEvents`, `CreateRecentActivities`, and `GenerateNewAttachments`.
-
-# ToDo
-
-* Update https://github.com/mconf/mconf-web-caphub
