@@ -1,6 +1,7 @@
 &rarr; _For Mconf-Web version 2.0.x_.
 
 * [Overview](#overview)
+* [Migrate from 0.8.x](#migrate-from-08x)
 * [Installing Mconf-Web](#installing-mconf-web)
   * [System packages](#system-packages)
   * [Ruby](#ruby)
@@ -33,6 +34,14 @@ The recommended setup for the latest version of Mconf-Web is:
 This guide guide will instruct you on how to set up this environment.
 
 Mconf-Web can also be adapted to your needs. It is a Ruby on Rails application, so the deployment process is very similar to the deployment of any other Rails application. It should work on any operating system that has Ruby available (and most of them do). But be aware that changing any of these components will probably require modifications in the configuration files and scripts (and maybe even some code changes). Some things, such as trying out a new version of Ubuntu, shouldn't be troublesome. Be careful if you're doing it, the instructions here were not tested in other environments than the one described above.
+
+# Migrate from 0.8.x
+
+If you are migrating to Mconf-Web 2.x, check these pages for more information:
+
+* [[Migrate-from-0.8.1-to-2.0-by-installing-a-new-server]]
+* [[Migrate-from-0.8.1-to-2.0-by-upgrading-your-server]]
+
 
 # Installing Mconf-Web
 
@@ -466,6 +475,8 @@ There are also files that are not stored in the database, such as user avatars a
 
 
 ## Update
+
+**Important**: These instructions are only valid if you are updating your version from Mconf-Web 2.0 to newer 2.x versions. If you are upgrading from previous versions of Mconf-Web to 2.x, check the section [Migrate from 0.8.x](#migrate-from-08x).
 
 At first, update your repository and get the version you want:
 
