@@ -39,8 +39,8 @@ Mconf-Web can also be adapted to your needs. It is a Ruby on Rails application, 
 
 If you are migrating to Mconf-Web 2.x, check these pages for more information:
 
-* [[Migrate-from-0.8.1-to-2.0-by-installing-a-new-server]]
-* [[Migrate-from-0.8.1-to-2.0-by-upgrading-your-server]]
+* [[Migrate from 0.8.1 to 2.0 by installing a new server|Migrate-from-0.8.1-to-2.0-by-installing-a-new-server]] (recommended)
+* [[Migrate from 0.8.1 to 2.0 by upgrading your server|Migrate-from-0.8.1-to-2.0-by-upgrading-your-server]]
 
 
 # Installing Mconf-Web
