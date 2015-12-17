@@ -4,7 +4,7 @@
 * [[Translating the application|Localization]]
 * Development version (from branch `master`)
    * [[Development|Development]]
-      * [[Extra information|Development-Tips]]
+      * [[Tips and help|Development-Tips]]
       * [[Configuration files|Configuration-Files]]
       * [[Testing|Testing]]
       * [[Vagrant|Development:-Vagrant]]
