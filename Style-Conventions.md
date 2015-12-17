@@ -62,11 +62,11 @@ See [this guide](http://edgeguides.rubyonrails.org/i18n.html#error-message-scope
 * Hints are defined in `_simple_form.yml`:
 
     ```yaml
-en:
-  simple_form:
-    hints:
-      space:
-        public: "I'm a hint for the attribute public"
+  en:
+    simple_form:
+      hints:
+        space:
+          public: "I'm a hint for the attribute public"
     ```
 
 If you need something else that doesn't fit the items above, follow [Simple Form's definitions for I18n](https://github.com/plataformatec/simple_form#i18n).
@@ -130,6 +130,21 @@ en:
       cancel: "Cancel"
       confirm: "OK"
       title: "Confirmation"
+```
+
+#### Flash messages
+
+Place strings used in flash messages under `flash:controller:`. Examples:
+
+```yaml
+en:
+  flash:
+    users:
+      destroy:
+        notice: "Removed the user"
+        error: "Error removing the user"
+      create:
+        notice: "Created the user"
 ```
 
 ### Migrations
