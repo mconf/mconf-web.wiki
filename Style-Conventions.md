@@ -134,7 +134,7 @@ en:
 
 #### Flash messages
 
-Place strings used in flash messages under `flash:controller:`. Examples:
+Place strings used in flash messages under a hierarchy `flash:<controller>:<action>`. Examples:
 
 ```yaml
 en:
