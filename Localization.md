@@ -16,3 +16,15 @@ All the language files are inside the folder `config/locales` and they use the [
 * Periodically the files for `en` and `pt-br` are uploaded to Transifex.
 * Other languages are translated directly on Transifex.
 * Periodically the files for the other languages is downloaded from Transifex and updated into the repository.
+
+### How to add a new language manually
+
+For French ("fr"), for example:
+
+* Create a directory `config/locales/fr/`;
+* Translate all files in `config/locales/en/` and save them in `config/locales/fr/` using the same filename;
+* Change the first line in all of the locale files to the new "fr" language (it was "en");
+* Add `:fr` to the list of available locales in the application (in [this file](https://github.com/mconf/mconf-web/blob/master/config/application.rb#L52));
+* All `mconf.yml` files in all languages have a `locales:` section with the name of the languages. Add `fr: "French"` to all of them.
+
+Note: Grepping for an existent language might help (e.g. `grep-rails "es.419" . -r`).
