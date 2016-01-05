@@ -35,4 +35,4 @@ To be able to use authentication via LDAP you must set some variables that are g
 
 Once all options are set, the authentication via LDAP will be enabled. Every time a user tries to log in, the application will first try to authenticate him against the LDAP server. If it fails for some reason, it falls back to the local authentication.
 
-If you have problems, check your log for messages starting with `LDAP:`. They are added by the authentication class, that can be found [here](https://github.com/mconf/mconf-web/blob/v2.0.0/lib/devise/strategies/ldap_authenticatable.rb).
+If you have problems, check your log for messages starting with `LDAP:`. They are added by the authentication class, that can be found [here](https://github.com/mconf/mconf-web/blob/v2.0.x/lib/devise/strategies/ldap_authenticatable.rb).

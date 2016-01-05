@@ -6,8 +6,8 @@ The database is configured in the file `config/database.yml`. This is a standard
 
 You can also take a look at the examples in our repository:
 
-* [Default example](https://github.com/mconf/mconf-web/blob/v2.0.0/config/database.yml.example): Uses MySQL for all environments (recommended);
-* [SQLite3 example](https://github.com/mconf/mconf-web/blob/v2.0.0/config/database.yml.sqlite.example): Example on how to use SQLite3.
+* [Default example](https://github.com/mconf/mconf-web/blob/v2.0.x/config/database.yml.example): Uses MySQL for all environments (recommended);
+* [SQLite3 example](https://github.com/mconf/mconf-web/blob/v2.0.x/config/database.yml.sqlite.example): Example on how to use SQLite3.
 
 ## Configuring the application (setup_conf.yml)
 
@@ -15,6 +15,6 @@ This file contains configurations that are used to populate the database the fir
 
 Remember to keep the file indented and formatted as it is. Its format and structure have semantic meaning, so you shouldn't change them.
 
-Read the comments in the [example file](https://github.com/mconf/mconf-web/blob/v2.0.0/config/setup_conf.yml.example). If you don't understand what some of the attributes are used for, don't set them. Setting only the attributes defined in the example file is enough, you can then edit the rest of the configurations in the website interface.
+Read the comments in the [example file](https://github.com/mconf/mconf-web/blob/v2.0.x/config/setup_conf.yml.example). If you don't understand what some of the attributes are used for, don't set them. Setting only the attributes defined in the example file is enough, you can then edit the rest of the configurations in the website interface.
 
 For more information about the available configuration attributes, see [[Mconf-Web's management page|Configuring-the-Website]].

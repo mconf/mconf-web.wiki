@@ -45,16 +45,16 @@ $ sudo a2enmod shib2
 
 ### Configuration
 
-You need to configure your site in Apache to trigger the Shibboleth authentication when users access the path `/secure`. To do that, add the contents of the file [`config/webserver/apache2_shibboleth.example`](https://github.com/mconf/mconf-web/blob/v2.0.0/config/webserver/apache2_shibboleth.example) to the bottom of your `/etc/apache2/sites-available/mconf-web-ssl`, just before the closing `</VirtualHost>` tag.
+You need to configure your site in Apache to trigger the Shibboleth authentication when users access the path `/secure`. To do that, add the contents of the file [`config/webserver/apache2_shibboleth.example`](https://github.com/mconf/mconf-web/blob/v2.0.x/config/webserver/apache2_shibboleth.example) to the bottom of your `/etc/apache2/sites-available/mconf-web-ssl`, just before the closing `</VirtualHost>` tag.
 
 Then configure how the Shibboleth module will communicate with the identity provider. **This step will probably be different for other federations**, this is just and example of what has to be configured.
 
 Download these files (if they already exist, you will be replacing them):
 
 ```bash
-$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.0/config/shibboleth/cafe/shibboleth2.xml -O /etc/shibboleth/shibboleth2.xml
-$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.0/config/shibboleth/cafe/attribute-map.xml -O /etc/shibboleth/attribute-map.xml
-$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.0/config/shibboleth/cafe/attribute-policy.xml -O /etc/shibboleth/attribute-policy.xml
+$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.x/config/shibboleth/cafe/shibboleth2.xml -O /etc/shibboleth/shibboleth2.xml
+$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.x/config/shibboleth/cafe/attribute-map.xml -O /etc/shibboleth/attribute-map.xml
+$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.x/config/shibboleth/cafe/attribute-policy.xml -O /etc/shibboleth/attribute-policy.xml
 ```
 
 Open `/etc/shibboleth/shibboleth2.xml` and replace:
@@ -69,7 +69,7 @@ Create a metadata file that will added in the metadata pool in your identity pro
 To use our example metadata, first download it:
 
 ```bash
-$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.0/config/shibboleth/cafe/metadata-sp.xml -O /root/metadata-sp.xml
+$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.x/config/shibboleth/cafe/metadata-sp.xml -O /root/metadata-sp.xml
 ```
 
 There are several things to be edited in this file. It should be very straightforward, you just have to edit everything that starts with a `$`. Some examples for the values that should be added to this metadata file:
