@@ -24,7 +24,8 @@ For French ("fr"), for example:
 * Create a directory `config/locales/fr/`;
 * Translate all files in `config/locales/en/` and save them in `config/locales/fr/` using the same filename;
 * Change the first line in all of the locale files to the new "fr" language (it was "en");
-* Add `:fr` to the list of available locales in the application (in [this file](https://github.com/mconf/mconf-web/blob/master/config/application.rb#L52));
-* All `mconf.yml` files in all languages have a `locales:` section with the name of the languages. Add `fr: "French"` to all of them.
+* Add `:fr` to the list of available locales in the application in [config/application.rb](https://github.com/mconf/mconf-web/blob/master/config/application.rb#L52);
+* Add the new language and its name to [config/configatron/defaults.rb](https://github.com/mconf/mconf-web/blob/master/config/configatron/defaults.rb#L42).
+* Add the `.js` with the locale for moment.js in [app/assets/javascripts/application.js](https://github.com/mconf/mconf-web/blob/master/app/assets/javascripts/application.js#L31).
 
 Note: Grepping for an existent language might help (e.g. `grep-rails "es.419" . -r`).
