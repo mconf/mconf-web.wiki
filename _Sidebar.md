@@ -1,5 +1,6 @@
 * [[Home]]
-* [[Road Map and changelog|RoadMap]]
+* [Releases](https://github.com/mconf/mconf-web/releases)
+* [Changelog](https://github.com/mconf/mconf-web/blob/master/CHANGELOG.md)
 * [[FAQ]]
 * [[Translating the application|Localization]]
 * Development version (from branch `master`)

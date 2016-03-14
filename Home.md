@@ -35,7 +35,8 @@ To install Mconf-Web on a server:
 
 More:
 
-* [[RoadMap|RoadMap]]
+* [Releases](https://github.com/mconf/mconf-web/releases)
+* [Changelog](https://github.com/mconf/mconf-web/blob/master/CHANGELOG.md)
 * [[Want to translate Mconf-Web to another language?|Localization]]
 
 
