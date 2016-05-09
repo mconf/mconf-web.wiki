@@ -2,7 +2,7 @@
 
 Mconf-Web stores all its configurations in a database and provides a management interface in the website where the admin user can edit most of these configurations.
 
-All important site-wide configurations **should** be available in this management page. If they are not, feel free to require a change posting an issue in our [issue tracker](http://dev.mconf.org/redmine/projects/mconf-web/issues).
+All important site-wide configurations **should** be available in this management page. If they are not, feel free to require a change posting an issue in our [issue tracker](https://github.com/mconf/mconf-web/issues).
 
 There are basically 3 ways to configure the website:
 
