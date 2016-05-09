@@ -1,6 +1,6 @@
 # Migrating Shibboleth users
 
-There are two big changes included by [#1404](http://dev.mconf.org/redmine/issues/1404):
+There are two big changes included by [#674](https://github.com/mconf/mconf-web/issues/674):
 
 1. Now Mconf-Web uses the value of the EPPN field (abbreviation of "**e**du**P**erson-**p**rincipal**N**ame") provided by the federation to identify Shibboleth users uniquely.
 2. Now Shibboleth tokens have an attribute called `new_account`, that is set to true for all user accounts created by Shibboleth.
@@ -13,7 +13,7 @@ The migration files for these changes are:
 
 ## 1. EPPN
 
-Previously it used the user's email for the same purpose, but the EPPN is usually more guaranteed to be unique and tends to change less than the email. This change was made as part of ticket [#1404](http://dev.mconf.org/redmine/issues/1404).
+Previously it used the user's email for the same purpose, but the EPPN is usually more guaranteed to be unique and tends to change less than the email. This change was made as part of ticket [#674](https://github.com/mconf/mconf-web/issues/674).
 
 Note that even if your federation doesn't use the EPPN field, you can simply configure any other field in as if it were the EPPN, as long as it is unique in your federation.
 
