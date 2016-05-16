@@ -1,4 +1,4 @@
-&rarr; _For Mconf-Web version 2.0.x_.
+&rarr; _For Mconf-Web version 2.x.x_.
 
 * [Overview](#overview)
 * [Migrate from 0.8.x](#migrate-from-08x)
@@ -137,7 +137,7 @@ $ bundle install --path vendor/bundle --without=development test
 
 ## Configuration files
 
-There are two files that need to be configured. At first, copy the example files:
+There are two files that need to be configured and **they are both required**. At first, copy the example files:
 
 ```bash
 $ cp /var/www/mconf-web/current/config/setup_conf.yml.example /var/www/mconf-web/current/config/setup_conf.yml
@@ -146,9 +146,9 @@ $ cp /var/www/mconf-web/current/config/database.yml.example /var/www/mconf-web/c
 
 See below what you have to edit in `setup_conf.yml` and `database.yml`:
 
-* `database.yml` configures the database and **it must be configured now**. By default, MySQL will be used. You only need to set the variables `username` and `password` (for all environments) with the user that will be used to access MySQL and his password. We recommend a user other than `root` (usually `mconf`). See in the section 4.1. below how to create this user.
+* `database.yml` configures the database, using MySQL by default. You only need to set the variables `username` and `password` (for all environments) with the user that will be used to access MySQL and his password. We recommend a user other than `root` (usually `mconf`). See in the section 4.1. below how to create this user.
 
-* `setup_conf.yml` has general configurations for the web application and **it's optional right now**: if you don't edit it now you can later use Mconf-Web's management interface (see [[this page|Configuring-the-Website]]). Note: if you don't edit this file, by default the administrator account will use the email `admin@default.com`, login `admin` and password `admin`.
+* `setup_conf.yml` has general configurations for the web application, some are required when the application is started and some are only used once when creating the database. For the latter, you can also later use Mconf-Web's management interface (see [[this page|Configuring-the-Website]]) to edit them. If you don't edit this file, the default administrator account will have username `admin` and password `admin`.
 
 We suggest that you restrict the permissions to these files, since they will contain sensitive information:
 
