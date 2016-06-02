@@ -120,11 +120,11 @@ $ sudo chown mconf:www-data /var/www/mconf-web/current # www-data is for Apache
 $ git clone git://github.com/mconf/mconf-web.git /var/www/mconf-web/current
 ```
 
-Next, change your repository to the version you want to deploy:
+Next, change your repository to the version you want to deploy (replace `v2.1.0` by the desired version):
 
 ```bash
 $ cd /var/www/mconf-web/current
-$ git checkout v2.0.x
+$ git checkout v2.1.0
 ```
 
 The versions available are the tags available. To see all versions, go to [this page](https://github.com/mconf/mconf-web/tags).
@@ -264,7 +264,7 @@ $ sudo rm /etc/apache2/sites-enabled/*  # be careful if you have something insta
 Now you need to add a configuration file for Mconf-Web. You might just download our example and edit it:
 
 ```bash
-$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.x/config/webserver/apache2.example -O /etc/apache2/sites-available/mconf-web.conf
+$ sudo cp /var/www/mconf-web/current/config/webserver/apache2.example /etc/apache2/sites-available/mconf-web.conf
 ```
 
 The file will be saved at `/etc/apache2/sites-available/mconf-web.conf`.
@@ -331,7 +331,7 @@ set httpd port 2812 and
 Then install the configuration file:
 
 ```bash
-sudo wget https://raw.github.com/mconf/mconf-web/v2.0.x/config/monit/resque_workers.monitrc -O /etc/monit/conf.d/resque_workers.monitrc
+sudo cp /var/www/mconf-web/current/config/monit/resque_workers.monitrc /etc/monit/conf.d/resque_workers.monitrc
 ```
 
 Notice that this file contains the path to the application and the user/group that should be used to run the processes. They are set to use the default folder (`/var/www/mconf-web/current`) and user/group (`mconf:mconf`), but **you should always check them to see if they fit your environment**!
@@ -410,7 +410,7 @@ $ sudo apt-get install logrotate
 The configuration file for logrotate can be copied from Mconf-Web's repository with:
 
 ```bash
-$ sudo wget https://raw.github.com/mconf/mconf-web/v2.0.x/config/logrotate/mconf-web -O /etc/logrotate.d/mconf-web
+$ sudo wget /var/www/mconf-web/current/config/logrotate/mconf-web -O /etc/logrotate.d/mconf-web
 ```
 
 If you have Mconf-Web installed in a path other than `/var/www/mconf-web/current`, you will have to edit the  application path in the configuration file above.
@@ -483,7 +483,7 @@ At first, update your repository and get the version you want:
 ```bash
 $ cd /var/www/mconf-web/current
 $ git pull
-$ git checkout v2.0.x
+$ git checkout v2.1.0
 ```
 
 Update the dependencies:
