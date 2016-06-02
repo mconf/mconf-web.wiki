@@ -478,7 +478,7 @@ There are also files that are not stored in the database, such as user avatars a
 
 **Important**: These instructions are only valid if you are updating your version from Mconf-Web 2.0 to newer 2.x versions. If you are upgrading from previous versions of Mconf-Web to 2.x, check the section [Migrate from 0.8.x](#migrate-from-08x).
 
-At first, update your repository and get the version you want:
+At first, update your repository and get the version you want (replace `v2.1.0` by the desired version):
 
 ```bash
 $ cd /var/www/mconf-web/current
