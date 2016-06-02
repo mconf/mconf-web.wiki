@@ -10,7 +10,7 @@
       * [[Testing|Testing]]
       * [[Vagrant|Development:-Vagrant]]
       * [[Style conventions|Style-Conventions]]
-* Latest stable version (2.0.x)
+* Latest stable version (2.x.x)
    * [[Deployment|Deployment]]
    * More on deployment:
       * [[Configuration files|Configuration-Files]]
