@@ -26,7 +26,7 @@ Mconf-Web is developed in and targeted to Ubuntu systems. We recommend the use o
 The recommended setup for the latest version of Mconf-Web is:
 
 1. [Ubuntu](http://www.ubuntu.com/) 14.04 operating system with a user named `mconf`.
-2. Ruby is installed with [rbenv](https://github.com/sstephenson/rbenv).
+2. Ruby is installed with [rbenv](https://github.com/rbenv/rbenv).
 3. [Phusion Passenger](http://www.modrails.com/) (ruby app server).
 4. [Apache 2.4](http://httpd.apache.org/).
 5. [MySQL](http://www.mysql.com/) database.
@@ -65,7 +65,7 @@ You will be prompted to type a password for MySQL's root user in case you don't 
 
 ## Ruby
 
-Mconf-web uses Ruby **2.2.0**. To install Ruby, we suggest the use of [rbenv](https://github.com/sstephenson/rbenv).
+Mconf-web uses Ruby **2.2.0**. To install Ruby, we suggest the use of [rbenv](https://github.com/rbenv/rbenv).
 
 But you have other options:
 
@@ -78,7 +78,7 @@ From now on, we will assume you will use rbenv, so if you decide for another met
 The commands below will show you how to install rbenv. In short, this is what you will be doing:
 
 * Install rbenv
-* Install the plugin [ruby-build plugin](https://github.com/sstephenson/ruby-build), that will actually be used to install ruby
+* Install the plugin [ruby-build plugin](https://github.com/rbenv/ruby-build), that will actually be used to install ruby
 * Install the target ruby
 * Install bundler
 
@@ -86,13 +86,13 @@ The commands below will show you how to install rbenv. In short, this is what yo
 
 ```bash
 # Install rbenv
-$ git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
+$ git clone git://github.com/rbenv/rbenv.git ~/.rbenv
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
 $ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
 $ source ~/.bash_profile
 
 # install ruby build
-$ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+$ git clone git://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 
 # install ruby
 $ rbenv install 2.2.0
