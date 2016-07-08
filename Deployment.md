@@ -230,6 +230,8 @@ $ gem install rack:1.5.5 passenger:4.0.59
 $ rbenv rehash
 $ passenger-install-apache2-module
 ```
+_(Note: we install rack also because newer versions of it require ruby > 2.2.0.)_
+
 The application `passenger-install-apache2-module` is interactive and has the following steps:
 
 1. Check for dependencies: If your system is missing any required software, it will warn you and tell you how to install them. You have to install **all packages suggested!** Simply exit the passenger installer, install the packages and then run the passenger installer again;
