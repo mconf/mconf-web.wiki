@@ -226,16 +226,17 @@ The web server we use to host Mconf-Web is Apache. We also use [Passenger](http:
 Install Passenger (it's a ruby gem) and its module for Apache. Passenger has a nice installer that will compile the Apache module and install it for you. If some dependency is missing it will warn you and help you install it. Run the following commands:
 
 ```bash
-$ gem install passenger -v 4.0.59
+$ gem install rack:1.5.5 passenger:4.0.59
 $ rbenv rehash
 $ passenger-install-apache2-module
 ```
 The application `passenger-install-apache2-module` is interactive and has the following steps:
 
 1. Check for dependencies: If your system is missing any required software, it will warn you and tell you how to install them. You have to install **all packages suggested!** Simply exit the passenger installer, install the packages and then run the passenger installer again;
-2. Automatically compile and install the module for Apache;
-3. It will show you some lines that must be added the you Apache configuration file. Ignore this for now, the next step of this guide will show you how to configure it.
-4. In the last step it will give you an example of how to deploy an application. Ignore the example for now, the next step of this guide will show you the specific configurations for Mconf-web.
+2. Ask you which languages you're interested in using Passenger with. You can leave only **ruby** checked.
+3. Automatically compile and install the module for Apache;
+4. It will show you some lines that must be added the you Apache configuration file. Ignore this for now, the next step of this guide will show you how to configure it.
+5. In the last step it will give you an example of how to deploy an application. Ignore the example for now, the next step of this guide will show you the specific configurations for Mconf-web.
 
 Once Passenger has finished installing, enable its module in Apache with:
 
