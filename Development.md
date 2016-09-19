@@ -1,6 +1,6 @@
 &rarr; _For the development version of Mconf-Web from the branch `master`._
 
-&rarr; _This version uses uses **Rails 4** and **Ruby 2.2.0**._
+&rarr; _This version uses uses **Rails 4** and **Ruby 2.2.5**._
 
 
 ## Setting up the development environment
@@ -16,27 +16,27 @@ $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxm
         libsqlite3-dev libssl-dev libffi-dev redis-server 
     ```
 
-* Then install Ruby. We recommend the use of [rbenv](https://github.com/sstephenson/rbenv). You can see below the commands to install everything you need, but first please look at the links pointed below to learn what those tools are used for and how they work:
+* Then install Ruby. We recommend the use of [rbenv](https://github.com/rbenv/rbenv). You can see below the commands to install everything you need, but first please look at the links pointed below to learn what those tools are used for and how they work:
 
-    * rbenv's [README file](https://github.com/sstephenson/rbenv#readme) describes what it is and has instructions on how to install it
-    * [ruby-build](https://github.com/sstephenson/ruby-build) is a plugin for rbenv used to install rubies. 
+    * rbenv's [README file](https://github.com/rbenv/rbenv#readme) describes what it is and has instructions on how to install it
+    * [ruby-build](https://github.com/rbenv/ruby-build) is a plugin for rbenv used to install rubies. 
 
     (Note that if you have RVM installed, **you should remove it first!**)
 
     ```bash
 # Install rbenv
-$ git clone git://github.com/sstephenson/rbenv.git ~/.rbenv
+$ git clone git://github.com/rbenv/rbenv.git ~/.rbenv
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 $ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 $ source ~/.bashrc
 # install ruby build
-$ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+$ git clone git://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 # install ruby
-$ rbenv install 2.2.0
+$ rbenv install 2.2.5
 $ rbenv rehash
 # set this version of ruby as the default (optional) and check it is correct
-$ rbenv global 2.2.0
-$ rbenv version # > 2.2.0 (set by /home/mconf/.rbenv/version)
+$ rbenv global 2.2.5
+$ rbenv version # > 2.2.5 (set by /home/mconf/.rbenv/version)
 # install bundler
 $ gem install bundler -v '1.3.5'
 $ rbenv rehash
