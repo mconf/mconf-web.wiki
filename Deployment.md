@@ -65,7 +65,7 @@ You will be prompted to type a password for MySQL's root user in case you don't 
 
 ## Ruby
 
-Mconf-web uses Ruby **2.2.0**. To install Ruby, we suggest the use of [rbenv](https://github.com/rbenv/rbenv).
+Mconf-web uses Ruby **2.2.5**. To install Ruby, we suggest the use of [rbenv](https://github.com/rbenv/rbenv).
 
 But you have other options:
 
@@ -95,13 +95,13 @@ $ source ~/.bash_profile
 $ git clone git://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 
 # install ruby
-$ rbenv install 2.2.0
+$ rbenv install 2.2.5
 $ rbenv rehash
 
 # set this version of ruby as the default and check it is correct
-$ rbenv global 2.2.0
+$ rbenv global 2.2.5
 $ rbenv version
-> 2.2.0 (set by /home/mconf/.rbenv/version)
+> 2.2.5 (set by /home/mconf/.rbenv/version)
 
 # install bundler
 $ gem install bundler -v '1.7.2'
@@ -120,11 +120,11 @@ $ sudo chown mconf:www-data /var/www/mconf-web/current # www-data is for Apache
 $ git clone git://github.com/mconf/mconf-web.git /var/www/mconf-web/current
 ```
 
-Next, change your repository to the version you want to deploy (replace `v2.2.0` by the desired version):
+Next, change your repository to the version you want to deploy (replace `v2.3.0` by the desired version):
 
 ```bash
 $ cd /var/www/mconf-web/current
-$ git checkout v2.2.0
+$ git checkout v2.3.0
 ```
 
 The versions available are the tags available. To see all versions, go to [this page](https://github.com/mconf/mconf-web/tags).
@@ -481,12 +481,12 @@ There are also files that are not stored in the database, such as user avatars a
 
 **Important**: These instructions are only valid if you are updating your version from Mconf-Web 2.0 to newer 2.x versions. If you are upgrading from previous versions of Mconf-Web to 2.x, check the section [Migrate from 0.8.x](#migrate-from-08x).
 
-At first, update your repository and get the version you want (replace `v2.2.0` by the desired version):
+At first, update your repository and get the version you want (replace `v2.3.0` by the desired version):
 
 ```bash
 $ cd /var/www/mconf-web/current
 $ git pull
-$ git checkout v2.2.0
+$ git checkout v2.3.0
 ```
 
 Update the dependencies:
