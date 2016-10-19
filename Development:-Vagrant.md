@@ -8,6 +8,7 @@ Use `1.7.1`. `1.7.2` results in: "Shared folders that Chef requires are missing 
 
 ```bash
 sudo apt-get install redir
+sudo apt-get install lxc
 ```
 
 ### Install plugins for vagrant
@@ -32,7 +33,7 @@ librarian-chef install
 #### Create the VM (~30mins):
 
 ```bash
-vagrant up --provider virtualbox
+vagrant up
 ```
 
 ### Log into the VM
