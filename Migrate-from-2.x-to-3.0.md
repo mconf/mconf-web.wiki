@@ -12,7 +12,7 @@ The configuration files moved from:
 To:
 
 * `config/seeds.yml`: Seed data only.
-* `.env.*`: Application configurations, including database. `.env` is used in all environments, while `.env.development` is used only in development, `.env.test` only in test, and `.env.production` only in production.
+* Environment variables or `.env.*` files: Application configurations, including database. `.env` is used in all environments, while `.env.development` is used only in development, `.env.test` only in test, and `.env.production` only in production. If you don't want to use `.env` files you can simply set the environment variables when running the application.
 
 Open the new files and move the configurations from the old files accordingly.
 
