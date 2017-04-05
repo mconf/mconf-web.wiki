@@ -9,12 +9,12 @@
 
 * First, you need to install some system packages used by Mconf-Web:
 
-    ```bash
+```bash
 $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxml2-dev \
         libxslt1-dev libmagickcore-dev libmagickwand-dev imagemagick libmysqlclient-dev \
         mysql-server zlib1g-dev build-essential libqtwebkit-dev libreadline-dev \
         libsqlite3-dev libssl-dev libffi-dev redis-server 
-    ```
+```
 
 * Then install Ruby. We recommend the use of [rbenv](https://github.com/rbenv/rbenv). You can see below the commands to install everything you need, but first please look at the links pointed below to learn what those tools are used for and how they work:
 
@@ -23,7 +23,7 @@ $ sudo apt-get install wget make curl git-core libruby aspell-es aspell-en libxm
 
     (Note that if you have RVM installed, **you should remove it first!**)
 
-    ```bash
+```bash
 # Install rbenv
 $ git clone git://github.com/rbenv/rbenv.git ~/.rbenv
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
@@ -40,29 +40,29 @@ $ rbenv version # > 2.2.5 (set by /home/mconf/.rbenv/version)
 # install bundler
 $ gem install bundler -v '1.3.5'
 $ rbenv rehash
-    ```
+```
 
 * Clone mconf-web:
 
-    ```bash
+```bash
 $ git clone git://github.com/mconf/mconf-web.git
-    ```
+```
 
 * Install the dependencies:
 
-    ```bash
+```bash
 $ bundle install
-    ```
+```
 
 * Open MySQL's console (`mysql -u root -p`) to setup your MySQL user and password:
 
-    ```sql
+```sql
 # change the passwords in the commands below!
 CREATE USER "mconf"@"localhost" IDENTIFIED BY "password";
 GRANT ALL PRIVILEGES ON mconf_development.* TO "mconf"@"localhost" IDENTIFIED BY "password";
 GRANT ALL PRIVILEGES ON mconf_test.* TO "mconf"@"localhost" IDENTIFIED BY "password";
 FLUSH PRIVILEGES;
-    ```
+```
 
 * Configuration files. You need to create and edit the files below. They don't exist yet in your repository, but they all have example files in the same directory that can be copied and used. The files are:
   * `config/database.yml`: Configures the database. Use the user `mconf` and the password you configured on MySQL in the step below. See [[this page|Configuration-Files#configuring-the-database-databaseyml]] for more details about it.
@@ -70,15 +70,15 @@ FLUSH PRIVILEGES;
 
 * Setup the database. It will drop and recreate your **development** database and create the seeding data you need to run the application.
 
-    ```bash
+```bash
 $ bundle exec rake db:setup
-    ```
+```
 
 * Run the command below to start the server:
 
-    ```bash
+```bash
 $ bundle exec rails server
-    ```
+```
 
 * Open your browser and go to `localhost:3000` to access the application. Log in with the admin user you configured on you `setup_conf.yml`.
 
