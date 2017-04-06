@@ -65,7 +65,7 @@ $ bundle exec rake ldap:setup_site # configure the LDAP attributes in your site
 $ bundle exec rake ldap:server
 ```
 
-By default there's only one registered user with login `mconf` and password `mconf`.
+By default there's only one registered user with login `mconf-user` and password `mconf`.
 
 You can supply a port number with:
 
