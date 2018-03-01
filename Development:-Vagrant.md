@@ -4,6 +4,8 @@ Download and install from https://www.vagrantup.com/downloads.html
 
 Use `1.7.1`. `1.7.2` results in: "Shared folders that Chef requires are missing on the virtual machine". See https://github.com/mitchellh/vagrant/issues/5200
 
+There is a known issue on 1.8.1 that can be averted by patching vagrant [Patch for Ubuntu 16.04 vagrant 1.8.1](https://stackoverflow.com/questions/36811863/cant-install-vagrant-plugins-in-ubuntu/36991648#36991648)
+
 ### Dependencies
 
 ```bash
